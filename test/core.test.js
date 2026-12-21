@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as C from '../js/core.js';
+import { makeZip, readZip } from '../js/zip.js';
+import { buildSight } from '../js/preview.js';
+
+const setup = (name, sight, extra = '') => `        ${name}{\n          crosshair:t="${sight}"\n          crosshairColor:c=0, 0, 0, 255\n${extra}        }\n`;
+const file = (body) => `version:i=7\n\ncontent{\n  profile{\n    a:t='{"pos":[1,2]}'\n  }\n\n  settings{\n    customSettings{\n${body}      wnd{\n        x:i=1\n      }\n    }\n  }\n}\n`.replaceAll('\n', '\r\n');
+const section = (s) => `      tankSightSettings{\n${s}      }\n\n`;
+const nested = '\n          rangefinder{\n            visible:b=no\n            position:p2=1, 2\n          }\n';
+const settings = file(section([setup('country_usa_1', 'mine', nested), setup('us_m2a4', 'short_range_sight'), setup('ussr_new_tank', 'mine')].join('\n')));
+const map = (bin) => new Map(C.openSettings(bin).setups.map((s) => [s.name, C.setupOf(s)]));
+const red = new Map([['crosshairColor:c', '255, 0, 0, 255'], ['rangefinder/visible:b', 'yes']]);
+const slots = new Set(['country_usa_1', 'country_ussr_3']);
+
+test('an unchanged file keeps every byte', () => {
+  const d = C.openSettings(settings);
+  assert.equal(C.closeSettings(d, d.setups), settings);
+  assert.equal(C.applyChange(settings, { fields: new Map(), slots }).text, settings);
+});
+
+test('changes selected ranks, creates missing ones and keeps other settings', () => {
+  const r = C.applyChange(settings, { fields: red, slots }), m = map(r.text);
+  assert.deepEqual([r.stats.changed, r.stats.created, r.stats.vehiclesKept], [1, 1, 1]);
+  assert.equal(m.get('country_usa_1').get('crosshairColor:c'), '255, 0, 0, 255');
+  assert.equal(m.get('country_usa_1').get('rangefinder/position:p2'), '1, 2');
+  assert.equal(m.get('country_ussr_3').get('rangefinder/visible:b'), 'yes');
+  assert.equal(m.get('us_m2a4').get('crosshairColor:c'), '0, 0, 0, 255');
+  assert.equal(C.applyChange(r.text, { fields: red, slots }).touched, false);
+  const cut = (s) => s.replace(/ {6}tankSightSettings\{[^]*?\r\n {6}\}/, '');
+  assert.equal(cut(r.text), cut(settings));
+});
+
+test('vehicles follow their own nation and rank, and unknown ones are left alone', () => {
+  const up = C.applyChange(settings, { fields: red, slots, vehicles: 'update' });
+  assert.deepEqual([up.stats.vehiclesChanged, up.stats.vehiclesUnknown], [1, 1]);
+  const gone = map(C.applyChange(settings, { fields: red, slots, vehicles: 'remove' }).text);
+  assert.equal(gone.has('us_m2a4'), false);
+  assert.equal(gone.has('ussr_new_tank'), true);
+});
+
+test('a filter changes only matching setups and creates none', () => {
+  const r = C.applyChange(settings, { fields: red, slots, filter: (n) => n === 'other', vehicles: 'update' });
+  assert.equal(r.touched, false);
+});
+
+test('adds the section when an account has none', () => {
+  const r = C.applyChange(file(''), { fields: red, slots });
+  assert.equal(map(r.text).size, 2);
+});
+
+test('rejects a damaged file', () => {
+  assert.throws(() => C.openSettings(settings.slice(0, -20)));
+});
+
+test('reads sight files in every common style', () => {
+  const s = buildSight('drawCentralLineVert:b = no // note\nmatchExpClass {\nexp_tank:b = yes\n}drawLines{\n line {line:p4=0.1,0,0.2,0;move:b=false;}\n line { line:p4=1, 0, 2, 0; thousandth:b=yes; }\n}\ndrawTexts{ text{text:t="a;{b";pos:p2=0,0;color:c=1,2,3,255;} }\ncrosshair_hor_ranges{\n range:p2=-32, 32\n}');
+  assert.equal(s.top.drawCentralLineVert, 'no');
+  assert.deepEqual(s.shapes.map((x) => x.kind), ['line', 'line', 'text']);
+  assert.equal(s.shapes[0].unit, 1);
+  assert.ok(s.shapes[1].unit < 1);
+  assert.equal(s.shapes[2].text, 'a;{b');
+  assert.deepEqual(s.hor, [[-32, 32]]);
+});
+
+test('ZIP files survive a round trip', async () => {
+  const bytes = new TextEncoder().encode('hello');
+  const [f] = readZip(new Uint8Array(await makeZip([{ path: 'a/ä.blk', bytes }]).arrayBuffer()));
+  assert.equal(f.path, 'a/ä.blk');
+  assert.deepEqual(await f.bytes(), bytes);
+});
