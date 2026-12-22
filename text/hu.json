@@ -77,7 +77,7 @@
  "same": "Már minden így van beállítva.",
  "howTitle": "Tedd be a játékba",
  "download": "ZIP letöltése",
- "extract": "Nyisd meg a ZIP-et. Fiókonként egy számozott mappa van benne, és csak a módosított fájlok. Ne nevezd át, és ne cseréld le vele a {saves} mappát.",
+ "extract": "Csomagold ki: kattints jobb gombbal a ZIP-re, és válaszd a kibontást. Kapsz egy SightSyncer-… nevű mappát, benne fiókonként egy számozott mappával.",
  "startGame": "Indítsd el a War Thundert.",
  "zipDone": "A ZIP letöltve. Most kövesd a gomb alatti lépéseket.",
  "loaded": "Betöltött fiókok: {a}. Új célzókák: {s}.",
@@ -130,12 +130,12 @@
  "noLinks": "Nem található bejegyzéslink.",
  "errLive": "A WT Live nem válaszol. Próbáld újra később.",
  "errPost": "Nem sikerült célzókát olvasni ebből a bejegyzésből: {id}.",
- "move": "Helyezd át az összes számozott mappát a ZIP-ből a {saves} mappába. Ugyanezek a számok már ott vannak, így a mappák egyesülnek.",
- "overwrite": "Ha egy ablak erről a fájlról kérdez: {blk}, válaszd a felülírást minden fájlra. Ha mappákról kérdez, válaszd az egyesítést.",
- "checkFolder": "Nézz bele a {saves} mappába. Ha van benne egy új, SightSyncer-… nevű mappa, helyezd át belőle a számozott mappákat ide: {saves}, majd töröld.",
+ "move": "Nyisd meg ezt a mappát, jelöld ki az összes számozott mappát, és helyezd át őket ide: {saves}. Ne magát a SightSyncer-… mappát helyezd át, és ne cseréld le vele ezt: {saves}.",
+ "overwrite": "Ezután egy ablak erről kérdez: {blk}, mert minden fióknak van ilyen fájlja. Jelöld be az „Alkalmazás mindre” lehetőséget, és válaszd a felülírást. Enélkül minden fióknál újra megkérdezi.",
  "inZip": "Mi van a ZIP-ben",
  "isBlk": "A játék beállításfájlja egy fiókhoz. Ez tárolja az egyes rangok célzókáját és színeit is. Az új fájlban benne vannak a módosításaid, minden más változatlan.",
  "isBak": "A régi beállításaid biztonsági mentése. A visszavonáshoz zárd be a játékot, töröld ezt: {blk}, majd nevezd át: {bak} → {blk}. Addig a játék figyelmen kívül hagyja ezt a fájlt.",
  "isSights": "A célzókafájlok. Csak azokhoz a fiókokhoz vannak a ZIP-ben, amelyekben még nincsenek meg a kiválasztott célzókák.",
- "noChange": "Változatlan"
+ "noChange": "Változatlan",
+ "askFolders": "Egy ablak rákérdezhet a már létező mappákra. Jelöld be az „Alkalmazás mindre” lehetőséget, és válaszd az egyesítést. A mappákból semmi sem törlődik."
 }

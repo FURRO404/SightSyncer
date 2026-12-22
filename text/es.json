@@ -77,7 +77,7 @@
  "same": "Todo está ya configurado así.",
  "howTitle": "Ponerlo en el juego",
  "download": "Descargar ZIP",
- "extract": "Abre el ZIP. Contiene una carpeta numerada por cuenta y solo los archivos que cambian. No le cambies el nombre ni reemplaces tu carpeta {saves} con él.",
+ "extract": "Descomprímelo: haz clic derecho en el ZIP y elige Extraer. Obtienes una carpeta llamada SightSyncer-… con una carpeta numerada por cuenta.",
  "startGame": "Inicia War Thunder.",
  "zipDone": "ZIP descargado. Ahora sigue los pasos debajo del botón.",
  "loaded": "Cuentas cargadas: {a}. Miras nuevas: {s}.",
@@ -141,12 +141,12 @@
  "noLinks": "No se encontraron enlaces a publicaciones.",
  "errLive": "WT Live no responde. Inténtalo más tarde.",
  "errPost": "No se pudo leer ninguna mira de la publicación {id}.",
- "move": "Mueve todas las carpetas numeradas del ZIP a tu carpeta {saves}. Los mismos números ya están ahí, así que las carpetas se combinan.",
- "overwrite": "Si una ventana pregunta por {blk}, elige sobrescribirlo, para todos los archivos. Si pregunta por carpetas, elige combinarlas.",
- "checkFolder": "Mira dentro de {saves}. Si hay una carpeta nueva llamada SightSyncer-…, mueve sus carpetas numeradas a {saves} y bórrala.",
+ "move": "Abre esa carpeta, selecciona todas las carpetas numeradas y muévelas a tu carpeta {saves}. No muevas la propia carpeta SightSyncer-… ni reemplaces {saves} con ella.",
+ "overwrite": "Después una ventana pregunta por {blk}, porque cada cuenta tiene uno. Marca «Aplicar a todo» y elige Sobrescribir. Sin la marca, vuelve a preguntar por cada cuenta.",
  "inZip": "Qué hay en el ZIP",
  "isBlk": "El archivo de ajustes del juego para una cuenta. También guarda la mira y los colores de cada rango. El nuevo tiene tus cambios y todo lo demás sigue igual.",
  "isBak": "Tus ajustes anteriores, como copia de seguridad. Para deshacer un cambio, cierra el juego, borra {blk} y cambia el nombre de {bak} a {blk}. Hasta entonces, el juego ignora este archivo.",
  "isSights": "Los archivos de las miras. Solo están en el ZIP para las cuentas que aún no tienen las miras seleccionadas.",
- "noChange": "Sin cambios"
+ "noChange": "Sin cambios",
+ "askFolders": "Puede que una ventana pregunte por carpetas que ya existen. Marca «Aplicar a todo» y elige Combinar. No se borra nada en las carpetas."
 }

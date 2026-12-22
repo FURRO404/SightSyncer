@@ -77,7 +77,7 @@
  "same": "Tudo já está configurado assim.",
  "howTitle": "Colocar no jogo",
  "download": "Baixar ZIP",
- "extract": "Abra o ZIP. Ele contém uma pasta numerada por conta e só os arquivos que mudam. Não o renomeie nem substitua sua pasta {saves} por ele.",
+ "extract": "Descompacte: clique com o botão direito no ZIP e escolha Extrair. Você obtém uma pasta chamada SightSyncer-… com uma pasta numerada por conta.",
  "startGame": "Inicie o War Thunder.",
  "zipDone": "ZIP baixado. Agora siga os passos abaixo do botão.",
  "loaded": "Contas carregadas: {a}. Miras novas: {s}.",
@@ -145,12 +145,12 @@
  "noLinks": "Nenhum link de publicação encontrado.",
  "errLive": "O WT Live não respondeu. Tente de novo mais tarde.",
  "errPost": "Não foi possível ler nenhuma mira da publicação {id}.",
- "move": "Mova todas as pastas numeradas do ZIP para a sua pasta {saves}. Os mesmos números já estão lá, então as pastas se mesclam.",
- "overwrite": "Se uma janela perguntar sobre {blk}, escolha substituir, para todos os arquivos. Se perguntar sobre pastas, escolha mesclar.",
- "checkFolder": "Olhe dentro de {saves}. Se houver uma pasta nova chamada SightSyncer-…, mova as pastas numeradas dela para {saves} e exclua-a.",
+ "move": "Abra essa pasta, selecione todas as pastas numeradas e mova-as para a sua pasta {saves}. Não mova a própria pasta SightSyncer-… nem substitua {saves} por ela.",
+ "overwrite": "Depois uma janela pergunta sobre {blk}, porque cada conta tem um. Marque \"Aplicar a todos\" e escolha Substituir. Sem a marca, ela pergunta de novo para cada conta.",
  "inZip": "O que há no ZIP",
  "isBlk": "O arquivo de configurações do jogo para uma conta. Ele também guarda a mira e as cores de cada nível. O novo tem suas alterações, e todo o resto continua igual.",
  "isBak": "Suas configurações antigas, como backup. Para desfazer uma alteração, feche o jogo, exclua {blk} e renomeie {bak} para {blk}. Até lá, o jogo ignora este arquivo.",
  "isSights": "Os arquivos das miras. Só estão no ZIP para contas que ainda não têm as miras selecionadas.",
- "noChange": "Sem alteração"
+ "noChange": "Sem alteração",
+ "askFolders": "Uma janela pode perguntar sobre pastas que já existem. Marque \"Aplicar a todos\" e escolha Mesclar. Nada nas pastas é excluído."
 }

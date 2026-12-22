@@ -77,7 +77,7 @@
  "same": "Wszystko jest już tak ustawione.",
  "howTitle": "Przenieś do gry",
  "download": "Pobierz ZIP",
- "extract": "Otwórz ZIP. Zawiera po jednym folderze z numerem na konto i tylko zmienione pliki. Nie zmieniaj jego nazwy i nie zastępuj nim folderu {saves}.",
+ "extract": "Rozpakuj go: kliknij ZIP prawym przyciskiem i wybierz Wyodrębnij. Powstanie folder o nazwie SightSyncer-… z jednym folderem z numerem na konto.",
  "startGame": "Uruchom War Thunder.",
  "zipDone": "Pobrano ZIP. Teraz wykonaj kroki pod przyciskiem.",
  "loaded": "Wczytane konta: {a}. Nowe celowniki: {s}.",
@@ -146,12 +146,12 @@
  "noLinks": "Nie znaleziono linków do postów.",
  "errLive": "WT Live nie odpowiada. Spróbuj później.",
  "errPost": "Nie udało się odczytać celownika z posta {id}.",
- "move": "Przenieś wszystkie foldery z numerami z ZIP do folderu {saves}. Te same numery już tam są, więc foldery się scalą.",
- "overwrite": "Jeśli okno zapyta o {blk}, wybierz zastąpienie dla wszystkich plików. Jeśli zapyta o foldery, wybierz scalenie.",
- "checkFolder": "Zajrzyj do {saves}. Jeśli jest tam nowy folder o nazwie SightSyncer-…, przenieś z niego foldery z numerami do {saves} i usuń go.",
+ "move": "Otwórz ten folder, zaznacz wszystkie foldery z numerami i przenieś je do folderu {saves}. Nie przenoś samego folderu SightSyncer-… i nie zastępuj nim {saves}.",
+ "overwrite": "Potem okno zapyta o {blk}, bo każde konto ma taki plik. Zaznacz „Zastosuj do wszystkich” i wybierz zastąpienie. Bez zaznaczenia pytanie wróci dla każdego konta.",
  "inZip": "Co jest w ZIP",
  "isBlk": "Plik ustawień gry dla jednego konta. Przechowuje też celownik i kolory każdej rangi. Nowy zawiera twoje zmiany, a cała reszta pozostaje taka sama.",
  "isBak": "Twoje stare ustawienia jako kopia zapasowa. Aby cofnąć zmianę, zamknij grę, usuń {blk} i zmień nazwę {bak} na {blk}. Do tego czasu gra ignoruje ten plik.",
  "isSights": "Pliki celowników. Są w ZIP tylko dla kont, które nie mają jeszcze wybranych celowników.",
- "noChange": "Bez zmian"
+ "noChange": "Bez zmian",
+ "askFolders": "Okno może zapytać o foldery, które już istnieją. Zaznacz „Zastosuj do wszystkich” i wybierz scalenie. Nic w folderach nie zostanie usunięte."
 }

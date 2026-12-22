@@ -77,7 +77,7 @@
  "same": "Vše už je takto nastaveno.",
  "howTitle": "Přenes do hry",
  "download": "Stáhnout ZIP",
- "extract": "Otevři ZIP. Obsahuje jednu očíslovanou složku na účet a jen změněné soubory. Nepřejmenovávej ho a nenahrazuj jím složku {saves}.",
+ "extract": "Rozbal ho: klikni na ZIP pravým tlačítkem a zvol Extrahovat. Vznikne složka s názvem SightSyncer-… a v ní jedna očíslovaná složka na účet.",
  "startGame": "Spusť War Thunder.",
  "zipDone": "ZIP stažen. Teď postupuj podle kroků pod tlačítkem.",
  "loaded": "Načtené účty: {a}. Nové zaměřovače: {s}.",
@@ -146,12 +146,12 @@
  "noLinks": "Žádné odkazy na příspěvky nenalezeny.",
  "errLive": "WT Live neodpovídá. Zkus to později.",
  "errPost": "Z příspěvku {id} se nepodařilo načíst zaměřovač.",
- "move": "Přesuň všechny očíslované složky ze ZIPu do složky {saves}. Stejná čísla tam už jsou, takže se složky sloučí.",
- "overwrite": "Pokud se okno zeptá na {blk}, zvol přepsání pro všechny soubory. Pokud se zeptá na složky, zvol sloučení.",
- "checkFolder": "Podívej se do {saves}. Pokud je tam nová složka s názvem SightSyncer-…, přesuň z ní očíslované složky do {saves} a smaž ji.",
+ "move": "Otevři tuto složku, vyber všechny očíslované složky a přesuň je do složky {saves}. Nepřesouvej samotnou složku SightSyncer-… a nenahrazuj jí {saves}.",
+ "overwrite": "Pak se okno zeptá na {blk}, protože ho má každý účet. Zaškrtni „Použít na vše“ a zvol přepsání. Bez zaškrtnutí se zeptá znovu u každého účtu.",
  "inZip": "Co je v ZIPu",
  "isBlk": "Soubor nastavení hry pro jeden účet. Ukládá také zaměřovač a barvy každé úrovně. Nový obsahuje tvoje úpravy, vše ostatní v něm zůstává stejné.",
  "isBak": "Tvoje staré nastavení jako záloha. Chceš-li změnu vrátit, zavři hru, smaž {blk} a přejmenuj {bak} na {blk}. Do té doby hra tento soubor ignoruje.",
  "isSights": "Soubory zaměřovačů. V ZIPu jsou jen pro účty, které vybrané zaměřovače ještě nemají.",
- "noChange": "Beze změny"
+ "noChange": "Beze změny",
+ "askFolders": "Okno se může zeptat na složky, které už existují. Zaškrtni „Použít na vše“ a zvol sloučení. Ve složkách se nic nesmaže."
 }

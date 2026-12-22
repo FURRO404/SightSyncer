@@ -77,7 +77,7 @@
  "same": "Everything is already set like this.",
  "howTitle": "Put it into the game",
  "download": "Download ZIP",
- "extract": "Open the ZIP. It holds one numbered folder per account, and only the files that change. Do not rename it, and do not replace your {saves} folder with it.",
+ "extract": "Unzip it: right-click the ZIP and choose Extract. You get a folder named SightSyncer-… with one numbered folder per account inside.",
  "startGame": "Start War Thunder.",
  "zipDone": "ZIP downloaded. Now follow the steps below the button.",
  "loaded": "Loaded accounts: {a}. New sights: {s}.",
@@ -157,12 +157,12 @@
  "noLinks": "No post links found.",
  "errLive": "WT Live did not answer. Try again later.",
  "errPost": "No sight could be read from post {id}.",
- "move": "Move all the numbered folders from the ZIP into your {saves} folder. The same numbers are already there, so the folders merge.",
- "overwrite": "If a window asks about {blk}, choose to overwrite it, for all files. If it asks about folders, choose to merge them.",
- "checkFolder": "Look inside {saves}. If there is a new folder named SightSyncer-…, move the numbered folders out of it into {saves} and delete it.",
+ "move": "Open that folder, select all the numbered folders, and move them into your {saves} folder. Do not move the SightSyncer-… folder itself, and do not replace {saves} with it.",
+ "overwrite": "Then a window asks about {blk}, because every account has one. Tick \"Apply to all\" and choose Overwrite. Without the tick it asks again for each account.",
  "inZip": "What is in the ZIP",
  "isBlk": "The game's settings file for one account. It also stores the sight and the colors of every rank. The new one has your edits, and everything else in it stays the same.",
  "isBak": "Your old settings, as a backup. To undo a change, close the game, delete {blk} and rename {bak} to {blk}. The game ignores this file until then.",
  "isSights": "The sight files. They are in the ZIP only for accounts that do not have the selected sights yet.",
- "noChange": "No change"
+ "noChange": "No change",
+ "askFolders": "A window may ask about folders that already exist. Tick \"Apply to all\" and choose Merge (in KDE it is called Write Into). Nothing in the folders gets deleted."
 }

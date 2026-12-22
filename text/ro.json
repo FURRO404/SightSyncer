@@ -77,7 +77,7 @@
  "same": "Totul este deja setat așa.",
  "howTitle": "Pune-l în joc",
  "download": "Descarcă ZIP",
- "extract": "Deschide ZIP-ul. Conține câte un dosar numerotat pentru fiecare cont și doar fișierele modificate. Nu îl redenumi și nu înlocui cu el dosarul {saves}.",
+ "extract": "Dezarhivează-l: clic dreapta pe ZIP și alege Extrage. Obții un dosar numit SightSyncer-… cu câte un dosar numerotat pentru fiecare cont.",
  "startGame": "Pornește War Thunder.",
  "zipDone": "ZIP descărcat. Acum urmează pașii de sub buton.",
  "loaded": "Conturi încărcate: {a}. Vizoare noi: {s}.",
@@ -128,12 +128,12 @@
  "noLinks": "Nu s-au găsit linkuri către postări.",
  "errLive": "WT Live nu răspunde. Încearcă mai târziu.",
  "errPost": "Nu s-a putut citi niciun vizor din postarea {id}.",
- "move": "Mută toate dosarele numerotate din ZIP în dosarul tău {saves}. Aceleași numere sunt deja acolo, așa că dosarele se îmbină.",
- "overwrite": "Dacă o fereastră întreabă despre {blk}, alege suprascrierea pentru toate fișierele. Dacă întreabă despre dosare, alege îmbinarea.",
- "checkFolder": "Uită-te în {saves}. Dacă există un dosar nou numit SightSyncer-…, mută dosarele numerotate din el în {saves} și șterge-l.",
+ "move": "Deschide acel dosar, selectează toate dosarele numerotate și mută-le în dosarul tău {saves}. Nu muta dosarul SightSyncer-… în sine și nu înlocui {saves} cu el.",
+ "overwrite": "Apoi o fereastră întreabă despre {blk}, pentru că fiecare cont are unul. Bifează „Aplică la toate” și alege suprascrierea. Fără bifă, întreabă din nou pentru fiecare cont.",
  "inZip": "Ce conține ZIP-ul",
  "isBlk": "Fișierul de setări al jocului pentru un cont. Păstrează și vizorul și culorile fiecărui rang. Cel nou conține modificările tale, iar restul rămâne la fel.",
  "isBak": "Setările tale vechi, ca rezervă. Ca să anulezi o modificare, închide jocul, șterge {blk} și redenumește {bak} în {blk}. Până atunci, jocul ignoră acest fișier.",
  "isSights": "Fișierele vizoarelor. Sunt în ZIP doar pentru conturile care nu au încă vizoarele selectate.",
- "noChange": "Neschimbat"
+ "noChange": "Neschimbat",
+ "askFolders": "O fereastră poate întreba despre dosare care există deja. Bifează „Aplică la toate” și alege îmbinarea. Nimic din dosare nu se șterge."
 }

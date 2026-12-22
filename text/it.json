@@ -77,7 +77,7 @@
  "same": "È già tutto impostato così.",
  "howTitle": "Mettilo nel gioco",
  "download": "Scarica ZIP",
- "extract": "Apri lo ZIP. Contiene una cartella numerata per account e solo i file modificati. Non rinominarlo e non sostituire con esso la cartella {saves}.",
+ "extract": "Decomprimilo: clic destro sullo ZIP e scegli Estrai. Ottieni una cartella chiamata SightSyncer-… con una cartella numerata per ogni account.",
  "startGame": "Avvia War Thunder.",
  "zipDone": "ZIP scaricato. Ora segui i passaggi sotto il pulsante.",
  "loaded": "Account caricati: {a}. Nuovi mirini: {s}.",
@@ -143,12 +143,12 @@
  "noLinks": "Nessun link a post trovato.",
  "errLive": "WT Live non risponde. Riprova più tardi.",
  "errPost": "Nessun mirino leggibile nel post {id}.",
- "move": "Sposta tutte le cartelle numerate dallo ZIP nella tua cartella {saves}. Gli stessi numeri ci sono già, quindi le cartelle si uniscono.",
- "overwrite": "Se una finestra chiede di {blk}, scegli di sovrascriverlo, per tutti i file. Se chiede delle cartelle, scegli di unirle.",
- "checkFolder": "Guarda dentro {saves}. Se c'è una nuova cartella chiamata SightSyncer-…, sposta le cartelle numerate da lì a {saves} ed eliminala.",
+ "move": "Apri quella cartella, seleziona tutte le cartelle numerate e spostale nella tua cartella {saves}. Non spostare la cartella SightSyncer-… stessa e non sostituire {saves} con essa.",
+ "overwrite": "Poi una finestra chiede di {blk}, perché ogni account ne ha uno. Spunta \"Applica a tutti\" e scegli Sovrascrivi. Senza la spunta lo chiede di nuovo per ogni account.",
  "inZip": "Cosa contiene lo ZIP",
  "isBlk": "Il file delle impostazioni del gioco per un account. Contiene anche il mirino e i colori di ogni rango. Quello nuovo ha le tue modifiche, tutto il resto rimane uguale.",
  "isBak": "Le tue vecchie impostazioni, come backup. Per annullare una modifica, chiudi il gioco, elimina {blk} e rinomina {bak} in {blk}. Fino ad allora il gioco ignora questo file.",
  "isSights": "I file dei mirini. Sono nello ZIP solo per gli account che non hanno ancora i mirini selezionati.",
- "noChange": "Invariato"
+ "noChange": "Invariato",
+ "askFolders": "Una finestra può chiedere delle cartelle già esistenti. Spunta \"Applica a tutti\" e scegli Unisci. Nelle cartelle non viene eliminato nulla."
 }

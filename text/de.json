@@ -77,7 +77,7 @@
  "same": "Alles ist bereits so eingestellt.",
  "howTitle": "Ins Spiel übernehmen",
  "download": "ZIP herunterladen",
- "extract": "Öffne das ZIP. Es enthält einen nummerierten Ordner pro Konto und nur die geänderten Dateien. Benenne es nicht um und ersetze deinen Ordner {saves} nicht damit.",
+ "extract": "Entpacke es: Klicke mit der rechten Maustaste auf das ZIP und wähle Entpacken. Du bekommst einen Ordner namens SightSyncer-… mit einem nummerierten Ordner pro Konto.",
  "startGame": "Starte War Thunder.",
  "zipDone": "ZIP heruntergeladen. Folge jetzt den Schritten unter der Schaltfläche.",
  "loaded": "Geladene Konten: {a}. Neue Visiere: {s}.",
@@ -143,12 +143,12 @@
  "noLinks": "Keine Links zu Beiträgen gefunden.",
  "errLive": "WT Live antwortet nicht. Versuche es später erneut.",
  "errPost": "Aus Beitrag {id} konnte kein Visier gelesen werden.",
- "move": "Verschiebe alle nummerierten Ordner aus dem ZIP in deinen Ordner {saves}. Dieselben Nummern gibt es dort schon, die Ordner werden also zusammengeführt.",
- "overwrite": "Wenn ein Fenster nach {blk} fragt, wähle Überschreiben für alle Dateien. Wenn es nach Ordnern fragt, wähle Zusammenführen.",
- "checkFolder": "Sieh in {saves} nach. Gibt es dort einen neuen Ordner namens SightSyncer-…, verschiebe die nummerierten Ordner daraus nach {saves} und lösche ihn.",
+ "move": "Öffne diesen Ordner, wähle alle nummerierten Ordner aus und verschiebe sie in deinen Ordner {saves}. Verschiebe nicht den Ordner SightSyncer-… selbst und ersetze {saves} nicht damit.",
+ "overwrite": "Danach fragt ein Fenster nach {blk}, denn jedes Konto hat eine solche Datei. Setze den Haken bei „Auf alle anwenden“ und wähle Überschreiben. Ohne den Haken kommt die Frage für jedes Konto erneut.",
  "inZip": "Was im ZIP ist",
  "isBlk": "Die Einstellungsdatei des Spiels für ein Konto. Sie speichert auch das Visier und die Farben jedes Rangs. Die neue enthält deine Änderungen, alles andere darin bleibt gleich.",
  "isBak": "Deine alten Einstellungen als Sicherung. Um eine Änderung rückgängig zu machen, schließ das Spiel, lösche {blk} und benenne {bak} in {blk} um. Bis dahin ignoriert das Spiel diese Datei.",
  "isSights": "Die Visierdateien. Sie sind nur für Konten im ZIP, die die ausgewählten Visiere noch nicht haben.",
- "noChange": "Unverändert"
+ "noChange": "Unverändert",
+ "askFolders": "Vielleicht fragt ein Fenster nach bereits vorhandenen Ordnern. Setze den Haken bei „Auf alle anwenden“ und wähle Zusammenführen. In den Ordnern wird nichts gelöscht."
 }

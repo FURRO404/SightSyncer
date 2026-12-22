@@ -77,7 +77,7 @@
  "same": "Sve je već tako podešeno.",
  "howTitle": "Prebaci u igru",
  "download": "Preuzmi ZIP",
- "extract": "Otvori ZIP. Sadrži po jednu numerisanu fasciklu za svaki nalog i samo izmenjene datoteke. Ne menjaj mu ime i ne zamenjuj njime fasciklu {saves}.",
+ "extract": "Raspakuj ga: klikni desnim tasterom na ZIP i izaberi Raspakuj. Dobijaš fasciklu po imenu SightSyncer-…, a u njoj po jednu numerisanu fasciklu za svaki nalog.",
  "startGame": "Pokreni War Thunder.",
  "zipDone": "ZIP je preuzet. Sada prati korake ispod dugmeta.",
  "loaded": "Učitani nalozi: {a}. Novi nišani: {s}.",
@@ -130,12 +130,12 @@
  "noLinks": "Nema pronađenih linkova objava.",
  "errLive": "WT Live ne odgovara. Pokušaj kasnije.",
  "errPost": "Nijedan nišan nije mogao da se pročita iz objave {id}.",
- "move": "Premesti sve numerisane fascikle iz ZIP-a u svoju fasciklu {saves}. Isti brojevi su već tamo, pa se fascikle spajaju.",
- "overwrite": "Ako prozor pita za {blk}, izaberi zamenu za sve datoteke. Ako pita za fascikle, izaberi spajanje.",
- "checkFolder": "Pogledaj u {saves}. Ako postoji nova fascikla po imenu SightSyncer-…, premesti numerisane fascikle iz nje u {saves} i obriši je.",
+ "move": "Otvori tu fasciklu, izaberi sve numerisane fascikle i premesti ih u svoju fasciklu {saves}. Ne premeštaj samu fasciklu SightSyncer-… i ne zamenjuj njome {saves}.",
+ "overwrite": "Zatim prozor pita za {blk}, jer ga ima svaki nalog. Označi „Primeni na sve“ i izaberi zamenu. Bez oznake pita ponovo za svaki nalog.",
  "inZip": "Šta je u ZIP-u",
  "isBlk": "Datoteka podešavanja igre za jedan nalog. Čuva i nišan i boje svakog ranga. Nova sadrži tvoje izmene, a sve ostalo u njoj ostaje isto.",
  "isBak": "Tvoja stara podešavanja kao rezervna kopija. Da poništiš izmenu, zatvori igru, obriši {blk} i preimenuj {bak} u {blk}. Do tada igra zanemaruje ovu datoteku.",
  "isSights": "Datoteke nišana. U ZIP-u su samo za naloge koji još nemaju izabrane nišane.",
- "noChange": "Bez izmene"
+ "noChange": "Bez izmene",
+ "askFolders": "Prozor može da pita za fascikle koje već postoje. Označi „Primeni na sve“ i izaberi spajanje. Ništa se u fasciklama ne briše."
 }

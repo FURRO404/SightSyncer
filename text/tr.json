@@ -77,7 +77,7 @@
  "same": "Her şey zaten böyle ayarlı.",
  "howTitle": "Oyuna aktar",
  "download": "ZIP indir",
- "extract": "ZIP dosyasını aç. İçinde her hesap için numaralı bir klasör ve yalnızca değişen dosyalar var. Adını değiştirme ve {saves} klasörünün yerine koyma.",
+ "extract": "Arşivi çıkar: ZIP dosyasına sağ tıkla ve Çıkar seçeneğini seç. İçinde her hesap için numaralı bir klasör olan SightSyncer-… adlı bir klasör oluşur.",
  "startGame": "War Thunder'ı başlat.",
  "zipDone": "ZIP indirildi. Şimdi düğmenin altındaki adımları izle.",
  "loaded": "Yüklenen hesaplar: {a}. Yeni nişangahlar: {s}.",
@@ -146,12 +146,12 @@
  "noLinks": "Gönderi bağlantısı bulunamadı.",
  "errLive": "WT Live yanıt vermiyor. Daha sonra tekrar dene.",
  "errPost": "{id} numaralı gönderiden nişangah okunamadı.",
- "move": "ZIP içindeki tüm numaralı klasörleri {saves} klasörüne taşı. Aynı numaralar orada zaten var, bu yüzden klasörler birleşir.",
- "overwrite": "Bir pencere {blk} hakkında sorarsa tüm dosyalar için üzerine yazmayı seç. Klasörler hakkında sorarsa birleştirmeyi seç.",
- "checkFolder": "{saves} klasörünün içine bak. SightSyncer-… adlı yeni bir klasör varsa içindeki numaralı klasörleri {saves} klasörüne taşı ve onu sil.",
+ "move": "O klasörü aç, tüm numaralı klasörleri seç ve {saves} klasörüne taşı. SightSyncer-… klasörünün kendisini taşıma ve {saves} klasörünün yerine koyma.",
+ "overwrite": "Ardından bir pencere {blk} hakkında sorar, çünkü her hesapta bir tane vardır. \"Tümüne uygula\" kutusunu işaretle ve üzerine yazmayı seç. İşaretlemezsen her hesap için yeniden sorar.",
  "inZip": "ZIP içinde ne var",
  "isBlk": "Bir hesabın oyun ayarları dosyası. Her seviyenin nişangahını ve renklerini de saklar. Yenisinde senin değişikliklerin var, geri kalan her şey aynı kalır.",
  "isBak": "Eski ayarlarının yedeği. Değişikliği geri almak için oyunu kapat, {blk} dosyasını sil ve yeniden adlandır: {bak} → {blk}. O zamana kadar oyun bu dosyayı yok sayar.",
  "isSights": "Nişangah dosyaları. Yalnızca seçilen nişangahlara henüz sahip olmayan hesaplar için ZIP içindedir.",
- "noChange": "Değişiklik yok"
+ "noChange": "Değişiklik yok",
+ "askFolders": "Bir pencere zaten var olan klasörleri sorabilir. \"Tümüne uygula\" kutusunu işaretle ve birleştirmeyi seç. Klasörlerdeki hiçbir şey silinmez."
 }
