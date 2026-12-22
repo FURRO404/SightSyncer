@@ -24,7 +24,6 @@
  "editHelp": "As alterações valem para todas as miras selecionadas. O que você não alterar fica como está no jogo.",
  "settings": "Configurações",
  "options": "Opções",
- "mixed": "Vários",
  "opacity": "Opacidade em porcentagem. 0 é invisível.",
  "invisible": "invisível",
  "reticle": "Retícula",
@@ -152,5 +151,6 @@
  "inZip": "O que há no ZIP",
  "isBlk": "O arquivo de configurações do jogo para uma conta. Ele também guarda a mira e as cores de cada nível. O novo tem suas alterações, e todo o resto continua igual.",
  "isBak": "Suas configurações antigas, como backup. Para desfazer uma alteração, feche o jogo, exclua {blk} e renomeie {bak} para {blk}. Até lá, o jogo ignora este arquivo.",
- "isSights": "Os arquivos das miras. Só estão no ZIP para contas que ainda não têm as miras selecionadas."
+ "isSights": "Os arquivos das miras. Só estão no ZIP para contas que ainda não têm as miras selecionadas.",
+ "noChange": "Sem alteração"
 }

@@ -24,7 +24,6 @@
  "editHelp": "A módosítások minden kiválasztott célzókára érvényesek. A többi úgy marad, ahogy a játékban van.",
  "settings": "Beállítások",
  "options": "Lehetőségek",
- "mixed": "Vegyes",
  "opacity": "Átlátszatlanság százalékban. A 0 láthatatlan.",
  "invisible": "láthatatlan",
  "reticle": "Szálkereszt",
@@ -137,5 +136,6 @@
  "inZip": "Mi van a ZIP-ben",
  "isBlk": "A játék beállításfájlja egy fiókhoz. Ez tárolja az egyes rangok célzókáját és színeit is. Az új fájlban benne vannak a módosításaid, minden más változatlan.",
  "isBak": "A régi beállításaid biztonsági mentése. A visszavonáshoz zárd be a játékot, töröld ezt: {blk}, majd nevezd át: {bak} → {blk}. Addig a játék figyelmen kívül hagyja ezt a fájlt.",
- "isSights": "A célzókafájlok. Csak azokhoz a fiókokhoz vannak a ZIP-ben, amelyekben még nincsenek meg a kiválasztott célzókák."
+ "isSights": "A célzókafájlok. Csak azokhoz a fiókokhoz vannak a ZIP-ben, amelyekben még nincsenek meg a kiválasztott célzókák.",
+ "noChange": "Változatlan"
 }

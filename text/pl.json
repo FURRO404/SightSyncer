@@ -24,7 +24,6 @@
  "editHelp": "Zmiany dotyczą wszystkich wybranych celowników. Reszta pozostaje taka jak w grze.",
  "settings": "Ustawienia",
  "options": "Opcje",
- "mixed": "Różne",
  "opacity": "Krycie w procentach. 0 oznacza niewidoczny.",
  "invisible": "niewidoczny",
  "reticle": "Siatka celownicza",
@@ -153,5 +152,6 @@
  "inZip": "Co jest w ZIP",
  "isBlk": "Plik ustawień gry dla jednego konta. Przechowuje też celownik i kolory każdej rangi. Nowy zawiera twoje zmiany, a cała reszta pozostaje taka sama.",
  "isBak": "Twoje stare ustawienia jako kopia zapasowa. Aby cofnąć zmianę, zamknij grę, usuń {blk} i zmień nazwę {bak} na {blk}. Do tego czasu gra ignoruje ten plik.",
- "isSights": "Pliki celowników. Są w ZIP tylko dla kont, które nie mają jeszcze wybranych celowników."
+ "isSights": "Pliki celowników. Są w ZIP tylko dla kont, które nie mają jeszcze wybranych celowników.",
+ "noChange": "Bez zmian"
 }

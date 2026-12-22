@@ -24,7 +24,6 @@
  "editHelp": "Değişiklikler seçtiğin tüm nişangahlara uygulanır. Değiştirmediklerin oyundaki gibi kalır.",
  "settings": "Ayarlar",
  "options": "Seçenekler",
- "mixed": "Karışık",
  "opacity": "Yüzde olarak opaklık. 0 görünmezdir.",
  "invisible": "görünmez",
  "reticle": "Retikül",
@@ -153,5 +152,6 @@
  "inZip": "ZIP içinde ne var",
  "isBlk": "Bir hesabın oyun ayarları dosyası. Her seviyenin nişangahını ve renklerini de saklar. Yenisinde senin değişikliklerin var, geri kalan her şey aynı kalır.",
  "isBak": "Eski ayarlarının yedeği. Değişikliği geri almak için oyunu kapat, {blk} dosyasını sil ve yeniden adlandır: {bak} → {blk}. O zamana kadar oyun bu dosyayı yok sayar.",
- "isSights": "Nişangah dosyaları. Yalnızca seçilen nişangahlara henüz sahip olmayan hesaplar için ZIP içindedir."
+ "isSights": "Nişangah dosyaları. Yalnızca seçilen nişangahlara henüz sahip olmayan hesaplar için ZIP içindedir.",
+ "noChange": "Değişiklik yok"
 }

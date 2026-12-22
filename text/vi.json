@@ -24,7 +24,6 @@
  "editHelp": "Thay đổi áp dụng cho mọi thước ngắm đã chọn. Những gì bạn không sửa sẽ giữ nguyên như trong trò chơi.",
  "settings": "Cài đặt",
  "options": "Tùy chọn",
- "mixed": "Khác nhau",
  "opacity": "Độ mờ đục theo phần trăm. 0 là vô hình.",
  "invisible": "vô hình",
  "reticle": "Tâm ngắm",
@@ -152,5 +151,6 @@
  "inZip": "Trong ZIP có gì",
  "isBlk": "Tệp cài đặt trò chơi của một tài khoản. Tệp này cũng lưu thước ngắm và màu của từng bậc. Tệp mới có các chỉnh sửa của bạn, mọi thứ khác giữ nguyên.",
  "isBak": "Cài đặt cũ của bạn, dùng làm bản sao lưu. Để hoàn tác, hãy đóng trò chơi, xóa {blk} và đổi tên {bak} thành {blk}. Cho đến lúc đó, trò chơi bỏ qua tệp này.",
- "isSights": "Các tệp thước ngắm. Chúng chỉ có trong ZIP cho những tài khoản chưa có thước ngắm đã chọn."
+ "isSights": "Các tệp thước ngắm. Chúng chỉ có trong ZIP cho những tài khoản chưa có thước ngắm đã chọn.",
+ "noChange": "Không đổi"
 }

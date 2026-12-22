@@ -24,7 +24,6 @@
  "editHelp": "Le modifiche valgono per tutti i mirini selezionati. Ciò che non modifichi resta com'è in gioco.",
  "settings": "Impostazioni",
  "options": "Opzioni",
- "mixed": "Vari",
  "opacity": "Opacità in percentuale. 0 è invisibile.",
  "invisible": "invisibile",
  "reticle": "Reticolo",
@@ -150,5 +149,6 @@
  "inZip": "Cosa contiene lo ZIP",
  "isBlk": "Il file delle impostazioni del gioco per un account. Contiene anche il mirino e i colori di ogni rango. Quello nuovo ha le tue modifiche, tutto il resto rimane uguale.",
  "isBak": "Le tue vecchie impostazioni, come backup. Per annullare una modifica, chiudi il gioco, elimina {blk} e rinomina {bak} in {blk}. Fino ad allora il gioco ignora questo file.",
- "isSights": "I file dei mirini. Sono nello ZIP solo per gli account che non hanno ancora i mirini selezionati."
+ "isSights": "I file dei mirini. Sono nello ZIP solo per gli account che non hanno ancora i mirini selezionati.",
+ "noChange": "Invariato"
 }

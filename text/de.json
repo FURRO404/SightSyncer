@@ -24,7 +24,6 @@
  "editHelp": "Änderungen gelten für alle ausgewählten Visiere. Was du nicht änderst, bleibt wie im Spiel.",
  "settings": "Einstellungen",
  "options": "Optionen",
- "mixed": "Verschieden",
  "opacity": "Deckkraft in Prozent. 0 ist unsichtbar.",
  "invisible": "unsichtbar",
  "reticle": "Fadenkreuz",
@@ -150,5 +149,6 @@
  "inZip": "Was im ZIP ist",
  "isBlk": "Die Einstellungsdatei des Spiels für ein Konto. Sie speichert auch das Visier und die Farben jedes Rangs. Die neue enthält deine Änderungen, alles andere darin bleibt gleich.",
  "isBak": "Deine alten Einstellungen als Sicherung. Um eine Änderung rückgängig zu machen, schließ das Spiel, lösche {blk} und benenne {bak} in {blk} um. Bis dahin ignoriert das Spiel diese Datei.",
- "isSights": "Die Visierdateien. Sie sind nur für Konten im ZIP, die die ausgewählten Visiere noch nicht haben."
+ "isSights": "Die Visierdateien. Sie sind nur für Konten im ZIP, die die ausgewählten Visiere noch nicht haben.",
+ "noChange": "Unverändert"
 }

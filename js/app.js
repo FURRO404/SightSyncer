@@ -23,7 +23,7 @@ const S = {
   chosen: [],           // names of the selected sights
   slots: new Set(),     // the ranks to change, as "country_usa_1"
   edits: new Map(),     // setup key -> new value
-  base: new Map(),      // setup key -> { value, mixed } as saved now
+  base: new Map(),      // setup key -> the most common saved value, shown until it is edited
   hud: new Map(),       // the most common setup, for the preview
   tab: 0,
   mode: 'day',
@@ -121,7 +121,7 @@ $('pathList').addEventListener('click', async (e) => {
 // ---- sights and preview ----
 
 const model = (s) => (s.model ??= buildSight(new TextDecoder().decode(s.bytes)));
-const value = (key) => S.edits.get(key) ?? S.base.get(key)?.value ?? DEFAULTS.get(key);
+const value = (key) => S.edits.get(key) ?? S.base.get(key) ?? DEFAULTS.get(key);
 const colorOf = (key) => value(key).split(',').map(Number);
 
 const seen = new IntersectionObserver((list) => {
@@ -337,12 +337,6 @@ const hex = (v) => '#' + v.split(',').slice(0, 3).map((n) => Math.max(0, Math.mi
 const alpha = (v) => Number(v.split(',')[3] ?? 255);
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ');
 
-/** "Default – Off" for a setting that is not saved, "Mixed" when the ranks differ, else nothing. */
-function unsaved(key, text = '') {
-  const base = S.base.get(key), word = T('standard');
-  return base ? (base.mixed ? T('mixed') : '') : text && text !== word ? `${word} – ${text}` : word;
-}
-
 function control(key, name, kind, opacity) {
   const v = value(key), set = (x) => { if (x === '') S.edits.delete(key); else S.edits.set(key, x); edited(key); };
   if (kind === 'color') {
@@ -360,40 +354,29 @@ function control(key, name, kind, opacity) {
     return ['X', X, 'Y', Y];
   }
   if (kind === 'int') {
-    // Empty while nothing is set, so that typing the default counts as an edit.
-    const known = S.edits.has(key) || (S.base.has(key) && !S.base.get(key).mixed);
-    const n = el('input', { type: 'number', step: 1, value: known ? v : '', placeholder: v, ariaLabel: name, onchange: () => set(n.value === '' ? '' : String(Math.round(+n.value || 0))) });
+    const n = el('input', { type: 'number', step: 1, value: S.edits.get(key) ?? '', placeholder: v, ariaLabel: name, onchange: () => set(n.value === '' ? '' : String(Math.round(+n.value || 0))) });
     return [n];
   }
   const opts = kind === 'bool' ? [['yes', 'on'], ['no', 'off']] : [...kind];
   if (!opts.some(([o]) => o === v)) opts.push([v, C.unquote(v) || 'standard']);
-  const hint = unsaved(key, T(opts.find(([o]) => o === v)[1]));
-  const s = el('select', { ariaLabel: name, onchange: () => set(s.value) }, ...(hint ? [el('option', { value: '', textContent: hint })] : []), ...opts.map(([o, t]) => el('option', { value: o, textContent: T(t) })));
-  s.value = hint && !S.edits.has(key) ? '' : v;
+  const s = el('select', { ariaLabel: name, onchange: () => set(s.value) }, el('option', { value: '', textContent: T('noChange') }), ...opts.map(([o, t]) => el('option', { value: o, textContent: T(t) })));
+  s.value = S.edits.get(key) ?? '';
   return [s];
 }
 
-/** What the selected ranks and accounts have saved now, and whether they differ. */
+/** The most common saved values of all accounts. They do not depend on what is selected, so the settings never move on their own. */
 function readBase() {
-  const count = new Map(), slots = S.slots.size ? [...S.slots] : C.ALL_SLOTS;
-  const kinds = new Map();
-  let total = 0;
-  for (const a of picked()) {
-    for (const slot of slots) {
-      total++;
-      const m = a.setups.get(slot);
-      if (!m) continue;
+  const count = new Map(), kinds = new Map();
+  for (const a of S.accounts.values()) {
+    for (const [name, m] of a.setups) {
       tally(count, m);
+      if (!name.startsWith('country_')) continue;
       const id = [...m].filter(([key]) => key.includes('/')).join();
       kinds.set(id, { map: m, n: (kinds.get(id)?.n || 0) + 1 });
     }
-    for (const [n, m] of a.setups) if (S.slots.has(C.unitSlot(n))) { total++; tally(count, m); }
   }
   S.hud = [...kinds.values()].sort((a, b) => b.n - a.n)[0]?.map || new Map();
-  S.base = new Map([...count].map(([k, c]) => {
-    const [v, n] = [...c].sort((x, y) => y[1] - x[1])[0];
-    return [k, { value: v, mixed: n < total }];
-  }));
+  S.base = new Map([...count].map(([k, c]) => [k, [...c].sort((x, y) => y[1] - x[1])[0][0]]));
 }
 function tally(count, map) {
   for (const [k, v] of map) {
@@ -410,7 +393,7 @@ function showState(key) {
   const on = S.edits.has(key);
   box.classList.toggle('edited', on);
   if (on) note.replaceChildren(el('button', { type: 'button', textContent: T('undo'), onclick: () => { S.edits.delete(key); renderPane(); after(); } }));
-  else note.replaceChildren(box.querySelector('select') ? '' : unsaved(key)); // a list shows it itself
+  else note.replaceChildren(box.querySelector('select') ? '' : T('noChange')); // a list shows it itself
 }
 function edited(key) { showState(key); after(); }
 function after() { renderTabs(); renderPreview(); renderReview(); }
@@ -445,8 +428,6 @@ function renderPane() {
   $('pane').replaceChildren(...out);
   for (const key of states.keys()) showState(key);
 }
-/** Call when the selected ranks, tanks or accounts change. */
-function retarget() { readBase(); renderPane(); after(); }
 $('undoAll').onclick = () => { S.edits.clear(); $('source').value = ''; renderPane(); after(); };
 
 const slotText = (name) => {
@@ -487,7 +468,7 @@ function markCells() {
 }
 function flip(list) {
   paint(list, !list.every((s) => S.slots.has(s)));
-  retarget();
+  renderReview();
 }
 
 // Dragging covers the rectangle between the first and the current cell.
@@ -510,7 +491,7 @@ addEventListener('pointermove', (e) => {
   const slot = document.elementFromPoint(e.clientX, e.clientY)?.dataset?.slot;
   if (slot) dragTo(slot);
 });
-for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (drag) { drag = null; retarget(); } });
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (drag) { drag = null; renderReview(); } });
 
 function renderGrid() {
   cells.clear();
@@ -530,17 +511,17 @@ function renderGrid() {
     }))));
   markCells();
 }
-$('allSlots').onclick = () => { paint(C.ALL_SLOTS, true); retarget(); };
-$('noSlots').onclick = () => { paint(C.ALL_SLOTS, false); retarget(); };
+$('allSlots').onclick = () => { paint(C.ALL_SLOTS, true); renderReview(); };
+$('noSlots').onclick = () => { paint(C.ALL_SLOTS, false); renderReview(); };
 
 function renderAccounts() {
   $('accounts').replaceChildren(...sortedAccounts().map((a) => {
-    const box = el('input', { type: 'checkbox', checked: a.picked, disabled: !!a.error, onchange: () => { a.picked = box.checked; retarget(); } });
+    const box = el('input', { type: 'checkbox', checked: a.picked, disabled: !!a.error, onchange: () => { a.picked = box.checked; renderReview(); } });
     const info = a.error ? T(a.error) : a.uid === S.last ? T('lastUsed') : '';
     return el('label', { className: 'acc' }, box, el('span', {}, a.uid, ...(info ? [el('span', { className: a.error ? 'bad' : '', textContent: info })] : [])));
   }));
 }
-for (const [id, on] of [['allAcc', true], ['noAcc', false]]) $(id).onclick = () => { for (const a of S.accounts.values()) a.picked = on && !a.error; renderAccounts(); retarget(); };
+for (const [id, on] of [['allAcc', true], ['noAcc', false]]) $(id).onclick = () => { for (const a of S.accounts.values()) a.picked = on && !a.error; renderAccounts(); renderReview(); };
 
 // ---- result ----
 
@@ -633,7 +614,9 @@ function renderAll() {
   renderAccounts();
   renderSource();
   renderGrid();
-  retarget();
+  readBase();
+  renderPane();
+  after();
 }
 
 // ---- language ----

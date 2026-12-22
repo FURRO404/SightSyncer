@@ -24,7 +24,6 @@
  "editHelp": "Edits apply to every sight you selected. What you do not edit stays as it is in game.",
  "settings": "Settings",
  "options": "Options",
- "mixed": "Mixed",
  "opacity": "Opacity in percent. 0 is invisible.",
  "invisible": "invisible",
  "reticle": "Reticle",
@@ -164,5 +163,6 @@
  "inZip": "What is in the ZIP",
  "isBlk": "The game's settings file for one account. It also stores the sight and the colors of every rank. The new one has your edits, and everything else in it stays the same.",
  "isBak": "Your old settings, as a backup. To undo a change, close the game, delete {blk} and rename {bak} to {blk}. The game ignores this file until then.",
- "isSights": "The sight files. They are in the ZIP only for accounts that do not have the selected sights yet."
+ "isSights": "The sight files. They are in the ZIP only for accounts that do not have the selected sights yet.",
+ "noChange": "No change"
 }

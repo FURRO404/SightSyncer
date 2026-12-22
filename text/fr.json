@@ -24,7 +24,6 @@
  "editHelp": "Les modifications s'appliquent à tous les viseurs sélectionnés. Le reste garde sa valeur en jeu.",
  "settings": "Réglages",
  "options": "Options",
- "mixed": "Variable",
  "opacity": "Opacité en pourcentage. 0 est invisible.",
  "invisible": "invisible",
  "reticle": "Réticule",
@@ -156,5 +155,6 @@
  "inZip": "Contenu du ZIP",
  "isBlk": "Le fichier de réglages du jeu pour un compte. Il contient aussi le viseur et les couleurs de chaque rang. Le nouveau contient vos modifications, tout le reste est inchangé.",
  "isBak": "Vos anciens réglages, en sauvegarde. Pour annuler, fermez le jeu, supprimez {blk} et renommez {bak} en {blk}. D'ici là, le jeu ignore ce fichier.",
- "isSights": "Les fichiers de viseurs. Ils ne sont dans le ZIP que pour les comptes qui n'ont pas encore les viseurs sélectionnés."
+ "isSights": "Les fichiers de viseurs. Ils ne sont dans le ZIP que pour les comptes qui n'ont pas encore les viseurs sélectionnés.",
+ "noChange": "Inchangé"
 }

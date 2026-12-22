@@ -24,7 +24,6 @@
  "editHelp": "Izmene važe za sve izabrane nišane. Ono što ne izmeniš ostaje kao u igri.",
  "settings": "Podešavanja",
  "options": "Opcije",
- "mixed": "Različito",
  "opacity": "Neprozirnost u procentima. 0 je nevidljivo.",
  "invisible": "nevidljivo",
  "reticle": "Končanica",
@@ -137,5 +136,6 @@
  "inZip": "Šta je u ZIP-u",
  "isBlk": "Datoteka podešavanja igre za jedan nalog. Čuva i nišan i boje svakog ranga. Nova sadrži tvoje izmene, a sve ostalo u njoj ostaje isto.",
  "isBak": "Tvoja stara podešavanja kao rezervna kopija. Da poništiš izmenu, zatvori igru, obriši {blk} i preimenuj {bak} u {blk}. Do tada igra zanemaruje ovu datoteku.",
- "isSights": "Datoteke nišana. U ZIP-u su samo za naloge koji još nemaju izabrane nišane."
+ "isSights": "Datoteke nišana. U ZIP-u su samo za naloge koji još nemaju izabrane nišane.",
+ "noChange": "Bez izmene"
 }

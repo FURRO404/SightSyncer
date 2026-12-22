@@ -24,7 +24,6 @@
  "editHelp": "Úpravy platí pro všechny vybrané zaměřovače. Co neupravíš, zůstane jako ve hře.",
  "settings": "Nastavení",
  "options": "Možnosti",
- "mixed": "Různé",
  "opacity": "Krytí v procentech. 0 je neviditelné.",
  "invisible": "neviditelné",
  "reticle": "Záměrný kříž",
@@ -153,5 +152,6 @@
  "inZip": "Co je v ZIPu",
  "isBlk": "Soubor nastavení hry pro jeden účet. Ukládá také zaměřovač a barvy každé úrovně. Nový obsahuje tvoje úpravy, vše ostatní v něm zůstává stejné.",
  "isBak": "Tvoje staré nastavení jako záloha. Chceš-li změnu vrátit, zavři hru, smaž {blk} a přejmenuj {bak} na {blk}. Do té doby hra tento soubor ignoruje.",
- "isSights": "Soubory zaměřovačů. V ZIPu jsou jen pro účty, které vybrané zaměřovače ještě nemají."
+ "isSights": "Soubory zaměřovačů. V ZIPu jsou jen pro účty, které vybrané zaměřovače ještě nemají.",
+ "noChange": "Beze změny"
 }
