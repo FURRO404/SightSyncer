@@ -37,36 +37,35 @@
 </table></section>
 
 <div id="work" hidden>
-<div class="cols">
-  <section class="panel"><div class="head"><h2>Sight</h2><input type="search" id="find" placeholder="Search" aria-label="Search sights"></div>
-    <div id="sights" role="listbox" aria-label="Sights"></div></section>
-  <section class="panel"><div class="head"><h2>Preview</h2><div id="modes" class="seg"></div></div>
+<section class="panel"><div class="head"><h2>1. Choose sights</h2><span id="chosen" class="dim"></span><button type="button" id="noSights">Clear</button><input type="search" id="find" placeholder="Search" aria-label="Search sights"></div>
+  <p class="dim">Select one or more.</p>
+  <div class="cols"><div><div id="sights"></div>
+    <details id="builtin"><summary>Sights built into the game</summary><div id="builtins"></div></details></div>
+  <div><div class="head"><h3 id="viewName">Preview</h3><div id="modes" class="seg"></div></div>
     <canvas id="view" width="1280" height="720"></canvas>
-    <p class="dim small">Approximate. The range marks depend on the gun and the shell in game.</p></section>
-</div>
+    <p class="dim small">Approximate. The range marks depend on the gun and the shell in game.</p></div></div></section>
 
-<section class="panel"><div class="head"><h2>Settings</h2>
+<section class="panel"><div class="head"><h2>2. Set up the selected sights</h2>
   <label class="inline">Copy from <select id="source"></select></label>
   <button type="button" id="undoAll">Undo all edits</button></div>
-  <p class="dim">You see what is saved now. Only what you edit is changed. “Differs” means the ranks you selected do not all have the same value.</p>
+  <p class="dim">Edits apply to every sight you selected. What you do not edit stays as it is in game.</p>
   <div id="settings"><div id="tabs" role="tablist" aria-label="Setting categories"></div><div id="pane" role="tabpanel"></div></div></section>
 
-<div class="cols">
-  <section class="panel"><div class="head"><h2>Nations and ranks</h2><button type="button" id="allSlots">All</button><button type="button" id="noSlots">None</button></div>
+<div class="cols two">
+  <section class="panel"><div class="head"><h2>3. Choose nations and ranks</h2><button type="button" id="allSlots">All</button><button type="button" id="noSlots">None</button></div>
+    <p class="dim" id="gridHelp"></p>
+    <div id="brushes"></div>
     <div class="scroll"><table id="grid"></table></div>
-    <p class="dim small">Select a nation or a rank to switch the whole row or column.</p>
-    <label class="tick"><input type="checkbox" id="customOnly"> Skip ranks that use a built-in sight</label>
     <fieldset id="vehicles"><legend>Tanks that have their own sight</legend>
       <label class="tick"><input type="radio" name="veh" value="keep" checked> Leave them alone</label>
       <label class="tick"><input type="radio" name="veh" value="update"> Change them too</label>
       <label class="tick"><input type="radio" name="veh" value="remove"> Reset them, so they use the sight of their rank</label></fieldset></section>
-  <section class="panel"><div class="head"><h2>Accounts</h2><button type="button" id="allAcc">All</button><button type="button" id="noAcc">None</button></div>
-    <div id="accounts"></div>
-    <label class="tick"><input type="checkbox" id="copyAll"> Also copy all my custom sights to these accounts</label></section>
+  <section class="panel"><div class="head"><h2>4. Choose accounts</h2><button type="button" id="allAcc">All</button><button type="button" id="noAcc">None</button></div>
+    <div id="accounts"></div></section>
 </div>
 
-<section class="panel" id="review">
-  <p id="summary"></p><p id="warn"><b>Close War Thunder first.</b> The game overwrites these settings while it runs.</p>
+<section class="panel" id="review"><div class="head"><h2>5. Check and apply</h2></div>
+  <div id="summary"></div><p id="warn"><b>Close War Thunder first.</b> The game overwrites these settings while it runs.</p>
   <div class="actions"><button type="button" id="apply" class="main">Apply</button><button type="button" id="cancel" hidden>Cancel</button><button type="button" id="zip">Download ZIP instead</button></div>
   <p class="dim small" id="how"></p></section>
 </div>

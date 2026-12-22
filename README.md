@@ -11,13 +11,14 @@ The game saves a sight for one nation and one rank at a time. SightSyncer edits 
 1. Close War Thunder. The game overwrites its settings files while it runs.
 2. Load your accounts.
    - **Chrome or Edge:** drag the `Saves` folder onto the page.
-   - **Firefox and other browsers:** run the helper, then press Connect. These browsers do not let a page save into a folder.
+   - **Firefox and other browsers:** run the helper, then press Connect. If the browser asks to let the site reach apps on this device, allow it. These browsers do not let a page save into a folder.
      ```
      curl -fsSLO https://furro404.github.io/SightSyncer/helper.py && python3 helper.py
      ```
 3. To add new sights, drop the `.blk` or `.zip` files too.
-4. Choose a sight, or keep the current ones. Edit the settings you want to change. The rest stay as they are.
-5. Choose the nations, ranks and accounts, then press Apply.
+4. Choose a sight or several. Edit the settings you want to change. The rest stay as they are.
+5. Drag over the ranks that get each sight. A rank can hold one sight.
+6. Choose the accounts, check the summary and press Apply.
 
 The `Saves` folder is here:
 

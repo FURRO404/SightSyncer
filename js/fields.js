@@ -6,7 +6,7 @@ const FONT = { digital: 'Digital', hud: 'HUD', tiny_text_hud: 'Tiny HUD', ils31:
 const fonts = (list) => list.map((f) => [`"${f}"`, FONT[f]]);
 const BLACK = '0, 0, 0, 255', RED = '255, 0, 0, 255', WHITE = '255, 255, 255, 255', CLEAR = '0, 0, 0, 0';
 
-const show = (b) => [`${b}/visible:b`, 'Show it', 'bool', 'yes'];
+const show = (b) => [`${b}/visible:b`, 'Visible', 'bool', 'yes'];
 const plain = (b) => [['Color', ['color', 'lightColor', 'nvColor', 'thermalColor'].map((k) => `${b}/${k}:c`), [BLACK, RED, RED, RED]]];
 const boxed = (b) => [
   ['Text', ['textColor', 'lightTextColor', 'nightVisionTextColor', 'thermalTextColor'].map((k) => `${b}/${k}:c`), [BLACK, RED, RED, RED]],

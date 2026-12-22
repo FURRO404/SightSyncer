@@ -12,7 +12,7 @@ const el = (tag, props = {}, ...kids) => {
   n.append(...kids);
   return n;
 };
-const KEEP = '\0keep';
+const COLORS = ['#e8b04a', '#62a8f5', '#5fcb86', '#f2705f', '#c78bf0', '#4fd0d0', '#f08bbd', '#b9d255', '#ff9a5c', '#a7b4ff'];
 const LABELS = new Map(BUILTIN);
 const label = (name) => (name === '' ? 'Default sight' : LABELS.get(name) || name);
 const S = {
@@ -20,12 +20,14 @@ const S = {
   sights: new Map(),    // name -> { name, read, model }
   presets: new Map(),   // name -> setup Map
   last: null,
-  sight: KEEP,
+  chosen: [],           // names of the selected sights
+  brush: null,          // the selected sight that a click on a rank assigns
+  shown: null,          // the sight in the preview
+  ranks: new Map(),     // "country_usa_1" -> name of the sight it gets
   edits: new Map(),     // setup key -> new value
   base: new Map(),      // setup key -> { value, mixed } as saved now
   tab: 0,
   helper: false,
-  slots: new Set(C.ALL_SLOTS),
   mode: 'day',
 };
 
@@ -115,6 +117,10 @@ for (const id of ['paths', 'helper']) $(id).addEventListener('click', async (e) 
 
 const canSave = () => 'showDirectoryPicker' in window;
 async function connect() {
+  const hint = setTimeout(() => say('note', 'Waiting for the helper. If the browser asks to let this site reach apps on this device, allow it.'), 700);
+  try { await link(); } finally { clearTimeout(hint); }
+}
+async function link() {
   const files = await helper.files();
   S.helper = true;
   S.accounts.clear();
@@ -126,7 +132,7 @@ async function connect() {
 $('connect').onclick = () => run(connect);
 $('helper').hidden = canSave();
 // Only after an earlier Connect, so that new visitors get no permission question.
-if (localStorage.getItem('helper')) connect().catch(() => { $('helper').hidden = false; });
+if (localStorage.getItem('helper')) connect().catch(() => { say(); $('helper').hidden = false; });
 
 // ---- sights and preview ----
 
@@ -142,30 +148,50 @@ const seen = new IntersectionObserver((list) => {
   }
 }, { root: $('sights'), rootMargin: '200px' });
 
+const tint = (name) => COLORS[S.chosen.indexOf(name) % COLORS.length] || '';
+const tinted = (node, name) => { node.style.setProperty('--c', tint(name)); return node; };
+
+function toggleSight(name) {
+  if (S.chosen.includes(name)) {
+    S.chosen = S.chosen.filter((n) => n !== name);
+    for (const [slot, n] of S.ranks) if (n === name) S.ranks.delete(slot);
+    if (S.brush === name) S.brush = S.chosen.at(-1) ?? null;
+  } else {
+    S.chosen.push(name);
+    S.brush = S.shown = name;
+  }
+  markSights();
+  renderGrid();
+  retarget();
+}
+function markSights() {
+  for (const b of document.querySelectorAll('[data-sight]')) { b.setAttribute('aria-pressed', S.chosen.includes(b.dataset.sight)); tinted(b, b.dataset.sight); }
+  $('chosen').textContent = `${S.chosen.length} selected`;
+  $('noSights').disabled = !S.chosen.length;
+}
+$('noSights').onclick = () => { S.chosen = []; S.brush = null; S.ranks.clear(); markSights(); renderGrid(); retarget(); };
+
 function renderSights() {
-  const q = $('find').value.trim().toLowerCase(), box = $('sights');
+  const q = $('find').value.trim().toLowerCase();
   seen.disconnect();
-  const card = (name, pic, text) => {
-    const b = el('button', { type: 'button', className: 'sight', title: text, onclick: () => { S.sight = name; renderSights(); renderPreview(); renderReview(); } }, pic, el('b', { textContent: text }));
-    b.setAttribute('role', 'option');
-    b.setAttribute('aria-selected', S.sight === name);
+  const pick = (name, text, ...kids) => {
+    const b = el('button', { type: 'button', title: text, onclick: () => toggleSight(name) }, ...kids);
+    b.dataset.sight = name;
     return b;
   };
   const cards = [];
-  if (!q) cards.push(card(KEEP, el('div', { className: 'blank', textContent: 'Change only the settings below' }), 'Keep current sights'));
   for (const s of [...S.sights.values()].sort((a, b) => a.name.localeCompare(b.name))) {
     if (!s.name.toLowerCase().includes(q)) continue;
     const c = el('canvas', { width: 320, height: 180 });
     c.dataset.name = s.name;
     seen.observe(c);
-    cards.push(card(s.name, c, s.name));
+    const b = pick(s.name, s.name, c, el('b', { textContent: s.name }));
+    b.className = 'sight';
+    cards.push(b);
   }
-  for (const [name, text] of [['', 'Default sight'], ...BUILTIN]) {
-    if (text.toLowerCase().includes(q) || name.includes(q)) cards.push(card(name, el('div', { className: 'blank', textContent: 'Built into the game' }), text));
-  }
-  const top = box.scrollTop;
-  box.replaceChildren(...cards);
-  box.scrollTop = top;
+  $('sights').replaceChildren(...(cards.length ? cards : [el('p', { className: 'dim', textContent: S.sights.size ? 'No sight has this name.' : 'No custom sights yet. Add .blk or .zip files at the top.' })]));
+  $('builtins').replaceChildren(...[['', 'Default sight'], ...BUILTIN].filter(([n, t]) => t.toLowerCase().includes(q) || n.includes(q)).map(([n, t]) => pick(n, t, t)));
+  markSights();
 }
 $('find').oninput = renderSights;
 
@@ -176,7 +202,8 @@ $('modes').append(...MODES.map(([id, text]) => {
 }));
 function renderPreview() {
   for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === S.mode);
-  const s = S.sights.get(S.sight);
+  const s = S.sights.get(S.shown);
+  $('viewName').textContent = S.shown === null ? 'Preview' : label(S.shown);
   const hud = new Map([...DEFAULTS.keys()].filter((k) => S.edits.has(k) || S.base.has(k)).map((k) => [k, value(k)]));
   drawSight($('view'), s ? model(s) : null, { mode: S.mode, color: colorOf(SECTIONS[0].colors[0][1][MODES.findIndex(([m]) => m === S.mode)]), hud });
 }
@@ -216,16 +243,11 @@ function control(key, name, kind, opacity) {
 
 /** What the selected ranks and accounts have saved now, and whether they differ. */
 function readBase() {
-  const count = new Map(), fromVehicles = vehicles() === 'update', skip = $('customOnly').checked;
+  const count = new Map(), fromVehicles = vehicles() === 'update', slots = S.ranks.size ? [...S.ranks.keys()] : C.ALL_SLOTS;
   let total = 0;
   for (const a of picked()) {
-    for (const slot of S.slots) {
-      const m = a.setups.get(slot);
-      if (skip && (!m || isBuiltin(C.sightOf(m)))) continue;
-      total++;
-      if (m) tally(count, m);
-    }
-    if (fromVehicles) for (const [n, m] of a.setups) if (S.slots.has(C.unitSlot(n)) && !(skip && isBuiltin(C.sightOf(m)))) { total++; tally(count, m); }
+    for (const slot of slots) { total++; if (a.setups.has(slot)) tally(count, a.setups.get(slot)); }
+    if (fromVehicles) for (const [n, m] of a.setups) if (S.ranks.has(C.unitSlot(n))) { total++; tally(count, m); }
   }
   S.base = new Map([...count].map(([k, c]) => {
     const [v, n] = [...c].sort((x, y) => y[1] - x[1])[0];
@@ -248,7 +270,7 @@ function showState(key) {
   box.classList.toggle('edited', on);
   if (on) note.replaceChildren(el('button', { type: 'button', textContent: 'Undo', onclick: () => { S.edits.delete(key); renderPane(); after(); } }));
   else if (base && !base.mixed) note.replaceChildren();
-  else note.replaceChildren(base ? 'Differs ' : 'Not set ', el('button', { type: 'button', textContent: 'use for all', title: 'Use the value shown here everywhere you selected', onclick: () => { S.edits.set(key, value(key)); edited(key); } }));
+  else note.replaceChildren(base ? 'Not the same on all ranks ' : 'Not set yet ', el('button', { type: 'button', textContent: 'Use this', onclick: () => { S.edits.set(key, value(key)); edited(key); } }));
 }
 function edited(key) { showState(key); after(); }
 function after() { renderTabs(); renderPreview(); renderReview(); }
@@ -306,11 +328,7 @@ $('source').onchange = (e) => {
   const map = v.startsWith('p/') ? S.presets.get(name) : S.accounts.get(v.slice(0, cut))?.setups.get(name);
   if (!map) return;
   S.edits = new Map([...map].filter(([k]) => DEFAULTS.has(k)));
-  const sight = C.sightOf(map);
-  S.sight = sight === '' || S.sights.has(sight) || LABELS.has(sight) ? sight : KEEP;
-  say(S.sight === KEEP ? 'err' : null, S.sight === KEEP ? `Settings copied. The sight "${label(sight)}" was not found in your files, so the current sights are kept.` : '');
   renderPane();
-  renderSights();
   after();
 };
 
@@ -319,57 +337,126 @@ $('source').onchange = (e) => {
 const sortedAccounts = () => [...S.accounts.values()].sort((a, b) => (b.uid === S.last) - (a.uid === S.last) || b.modified - a.modified);
 const picked = () => sortedAccounts().filter((a) => a.picked && !a.error);
 
+function paint(list, on) {
+  for (const slot of list) if (on) S.ranks.set(slot, S.brush); else S.ranks.delete(slot);
+}
+const cells = new Map();
+function markCells() {
+  for (const [slot, b] of cells) {
+    const name = S.ranks.get(slot), on = name !== undefined;
+    b.setAttribute('aria-pressed', on);
+    b.style.setProperty('--c', on ? tint(name) : '');
+    b.title = `${slotText(slot)}: ${on ? label(name) : 'not changed'}`;
+    b.setAttribute('aria-label', b.title);
+  }
+}
 function flip(list) {
-  const add = !list.every((s) => S.slots.has(s));
-  for (const s of list) S.slots[add ? 'add' : 'delete'](s);
-  renderGrid();
+  if (S.brush === null) return;
+  paint(list, !list.every((s) => S.ranks.get(s) === S.brush));
+  markCells();
   retarget();
 }
+
+// Dragging covers the rectangle between the first and the current cell.
+let drag = null;
+const place = (slot) => { const [, n, r] = /^country_(\w+)_(\d)$/.exec(slot); return [C.NATIONS.findIndex(([x]) => x === n), +r]; };
+function dragTo(slot) {
+  const [r1, c1] = place(drag.from), [r2, c2] = place(slot);
+  S.ranks = new Map(drag.before);
+  paint(C.ALL_SLOTS.filter((s) => { const [r, c] = place(s); return (r - r1) * (r - r2) <= 0 && (c - c1) * (c - c2) <= 0; }), drag.on);
+  markCells();
+}
+$('grid').addEventListener('pointerdown', (e) => {
+  const slot = e.target.dataset.slot;
+  if (!slot || S.brush === null || e.button) return;
+  e.preventDefault();
+  drag = { from: slot, before: new Map(S.ranks), on: S.ranks.get(slot) !== S.brush };
+  dragTo(slot);
+});
+addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const slot = document.elementFromPoint(e.clientX, e.clientY)?.dataset?.slot;
+  if (slot) dragTo(slot);
+});
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (drag) { drag = null; retarget(); } });
+
 function renderGrid() {
-  const acc = picked();
-  const head = el('tr', {}, el('th'), ...C.RANKS.map((r) => el('th', {}, el('button', { type: 'button', className: 'top', textContent: roman(r), title: `Rank ${roman(r)}, all nations`, onclick: () => flip(C.ALL_SLOTS.filter((s) => s.endsWith('_' + r))) }))));
-  const body = C.NATIONS.map(([n, text]) => el('tr', {},
-    el('td', {}, el('button', { type: 'button', className: 'name', textContent: text, onclick: () => flip(C.ALL_SLOTS.filter((s) => s.startsWith(`country_${n}_`))) })),
+  const n = S.chosen.length;
+  $('gridHelp').textContent = !n ? 'Select a sight in step 1 first.'
+    : n === 1 ? 'Click or drag over the ranks that get this sight. Click a nation or a rank number for the whole row or column.'
+      : 'A rank can hold one sight. Pick a sight here, then click or drag over the ranks that get it.';
+  $('brushes').replaceChildren(...S.chosen.map((name) => {
+    const b = tinted(el('button', { type: 'button', onclick: () => { S.brush = S.shown = name; renderGrid(); renderPreview(); } }, tinted(el('span', { className: 'dot' }), name), label(name)), name);
+    b.setAttribute('aria-pressed', S.brush === name);
+    return b;
+  }), ...(n > 1 ? [el('button', { type: 'button', textContent: 'Spread evenly', title: 'Give the selected sights to all ranks in turn', onclick: () => { C.ALL_SLOTS.forEach((s, i) => S.ranks.set(s, S.chosen[i % n])); markCells(); retarget(); } })] : []));
+  cells.clear();
+  const head = el('tr', {}, el('th'), ...C.RANKS.map((r) => el('th', {}, el('button', { type: 'button', className: 'top', textContent: roman(r), title: `Rank ${roman(r)}, all nations`, disabled: !n, onclick: () => flip(C.ALL_SLOTS.filter((s) => s.endsWith('_' + r))) }))));
+  $('grid').replaceChildren(head, ...C.NATIONS.map(([id, text]) => el('tr', {},
+    el('td', {}, el('button', { type: 'button', className: 'name', textContent: text, disabled: !n, onclick: () => flip(C.ALL_SLOTS.filter((s) => s.startsWith(`country_${id}_`))) })),
     ...C.RANKS.map((r) => {
       const td = el('td');
-      if (!C.hasSlot(n, r)) return td;
-      const slot = `country_${n}_${r}`, saved = acc.filter((a) => a.setups.has(slot));
-      const names = [...new Set(saved.map((a) => label(C.sightOf(a.setups.get(slot)))))];
-      const b = el('button', { type: 'button', textContent: roman(r), title: `${text}, rank ${roman(r)}: ${names.join(', ') || 'no saved setup'}`, onclick: () => flip([slot]) });
-      b.setAttribute('aria-pressed', S.slots.has(slot));
-      b.setAttribute('aria-label', b.title);
+      if (!C.hasSlot(id, r)) return td;
+      const slot = `country_${id}_${r}`;
+      // The pointer events above handle the mouse. A click without one is the keyboard.
+      const b = el('button', { type: 'button', textContent: roman(r), className: 'cellb', disabled: !n, onclick: (e) => { if (e.detail === 0) flip([slot]); } });
+      b.dataset.slot = slot;
+      cells.set(slot, b);
       td.append(b);
       return td;
-    })));
-  $('grid').replaceChildren(head, ...body);
+    }))));
+  $('allSlots').disabled = $('noSlots').disabled = !n;
+  markCells();
 }
-$('allSlots').onclick = () => { S.slots = new Set(C.ALL_SLOTS); renderGrid(); retarget(); };
-$('noSlots').onclick = () => { S.slots.clear(); renderGrid(); retarget(); };
+$('allSlots').onclick = () => { paint(C.ALL_SLOTS, true); markCells(); retarget(); };
+$('noSlots').onclick = () => { S.ranks.clear(); markCells(); retarget(); };
 
-const isBuiltin = (n) => n === '' || C.BUILTIN_NAMES.has(n);
 const vehicles = () => document.querySelector('input[name=veh]:checked').value;
-for (const id of ['customOnly', 'vehicles']) $(id).addEventListener('change', () => retarget());
-$('copyAll').onchange = () => renderReview();
+$('vehicles').addEventListener('change', () => retarget());
 
 function renderAccounts() {
   $('accounts').replaceChildren(...sortedAccounts().map((a) => {
-    const box = el('input', { type: 'checkbox', checked: a.picked, disabled: !!a.error, onchange: () => { a.picked = box.checked; renderGrid(); retarget(); } });
+    const box = el('input', { type: 'checkbox', checked: a.picked, disabled: !!a.error, onchange: () => { a.picked = box.checked; retarget(); } });
     const info = a.error || (a.uid === S.last ? 'Last used' : '');
     return el('label', { className: 'acc' }, box, el('span', {}, a.uid, ...(info ? [el('span', { className: a.error ? 'bad' : '', textContent: info })] : [])));
   }));
 }
-for (const [id, on] of [['allAcc', true], ['noAcc', false]]) $(id).onclick = () => { for (const a of S.accounts.values()) a.picked = on && !a.error; renderAccounts(); renderGrid(); retarget(); };
+for (const [id, on] of [['allAcc', true], ['noAcc', false]]) $(id).onclick = () => { for (const a of S.accounts.values()) a.picked = on && !a.error; renderAccounts(); retarget(); };
 
 // ---- result ----
 
-function change() {
-  const fields = new Map(S.edits);
-  if (S.sight !== KEEP) fields.set('crosshair:t', `"${C.binOf(S.sight)}"`);
-  return { fields, slots: S.slots, filter: $('customOnly').checked ? (n) => !isBuiltin(n) : null, vehicles: vehicles() };
+const change = () => ({ ranks: S.ranks, fields: S.edits, vehicles: vehicles() });
+const newSights = (a) => [...new Set(S.ranks.values())].filter((n) => S.sights.has(n) && !a.sights.has(n));
+
+/** "All nations, all ranks" or "USA I–III, V; Japan all ranks". */
+function ranksText(name) {
+  const mine = C.ALL_SLOTS.filter((s) => S.ranks.get(s) === name);
+  if (mine.length === C.ALL_SLOTS.length) return 'All nations, all ranks';
+  return C.NATIONS.map(([id, text]) => {
+    const all = C.RANKS.filter((r) => C.hasSlot(id, r)), on = all.filter((r) => mine.includes(`country_${id}_${r}`));
+    if (!on.length) return '';
+    if (on.length === all.length) return `${text} all ranks`;
+    const runs = [];
+    for (const r of on) { const last = runs.at(-1); if (last && last[1] === r - 1) last[1] = r; else runs.push([r, r]); }
+    return `${text} ${runs.map(([a, b]) => (a === b ? roman(a) : `${roman(a)}–${roman(b)}`)).join(', ')}`;
+  }).filter(Boolean).join('; ');
 }
-function newSights(a) {
-  const want = $('copyAll').checked ? [...S.sights.keys()] : S.sights.has(S.sight) ? [S.sight] : [];
-  return want.filter((n) => !a.sights.has(n));
+function settingsText(sec) {
+  const parts = [];
+  const add = (name, key, kind) => {
+    if (!S.edits.has(key)) return;
+    const v = S.edits.get(key);
+    if (parts.length) parts.push(', ');
+    parts.push(name + ' ');
+    if (kind === 'color') {
+      const pct = Math.round(alpha(v) / 2.55);
+      if (!pct) parts.push('invisible');
+      else { const box = el('span', { className: 'sw', title: hex(v) }); box.style.background = hex(v); parts.push(box, pct < 100 ? ` ${pct}%` : ''); }
+    } else parts.push(kind === 'bool' ? (v === 'yes' ? 'on' : 'off') : Array.isArray(kind) ? kind.find(([o]) => o === v)?.[1] || C.unquote(v) : v);
+  };
+  for (const [name, keys] of sec.colors) keys.forEach((k, i) => add(`${name.toLowerCase()} in ${MODES[i][1].toLowerCase()}`, k, 'color'));
+  for (const [key, name, kind] of sec.rows) add(name.toLowerCase(), key, kind);
+  return el('div', {}, el('b', { textContent: sec.title }), ': ', ...parts);
 }
 
 const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
@@ -385,11 +472,23 @@ async function review() {
     hit += touched || add > 0;
   }
   if (mine !== turn) return;
-  const what = [S.sight !== KEEP && `the sight ${label(S.sight)}`, S.edits.size && many(S.edits.size, 'edited setting')].filter(Boolean).join(' and ');
-  const where = [ranks && many(ranks, 'rank'), tanks && many(tanks, 'single tank')].filter(Boolean).join(' and ');
-  $('summary').textContent = !S.accounts.size ? 'Add your Saves folder to apply sights.' : !acc.length ? 'Select at least one account.'
-    : !what && !copies ? 'Choose a sight or edit a setting.' : !hit ? 'Everything you selected is already set like this.'
-      : [where && `Sets ${what} on ${where} in ${many(hit, 'account')}.`, copies && `Copies ${many(copies, 'sight file')}.`, unknown && `${many(unknown, 'unknown tank')} left alone.`].filter(Boolean).join(' ');
+  const missing = !S.accounts.size ? 'Add your Saves folder first.' : !S.chosen.length ? 'Select a sight in step 1.'
+    : !S.ranks.size ? 'Choose nations and ranks in step 3.' : !acc.length ? 'Choose an account in step 4.' : '';
+  if (missing) $('summary').replaceChildren(el('p', { textContent: missing }));
+  else {
+    const used = S.chosen.filter((n) => [...S.ranks.values()].includes(n)), idle = S.chosen.filter((n) => !used.includes(n));
+    const rows = [
+      ['Sights and ranks', [...used.map((n) => el('div', {}, tinted(el('span', { className: 'dot' }), n), ' ', el('b', { textContent: label(n) }), el('div', { textContent: ranksText(n) }))),
+        ...(idle.length ? [el('div', { className: 'bad', textContent: `No ranks chosen, so not used: ${idle.map(label).join(', ')}` })] : [])]],
+      ['Settings', S.edits.size ? SECTIONS.filter((x) => keysOf(x).some((k) => S.edits.has(k))).map(settingsText) : ['No settings edited. Only the sight changes.']],
+      [many(acc.length, 'Account'), [acc.map((a) => a.uid).join(', ')]],
+      ['Single tanks', [[tanks ? `${many(tanks, 'tank')} with their own sight ${vehicles() === 'remove' ? 'reset' : 'changed'}.` : 'Tanks with their own sight are left alone.', unknown ? `${many(unknown, 'unknown tank')} left alone.` : ''].filter(Boolean).join(' ')]],
+      ...(copies ? [['Sight files', [`${many(copies, 'file')} copied to accounts that do not have them.`]]] : []),
+      ['Result', [hit ? `${many(ranks, 'rank')} changed in ${many(hit, 'account')}.` : 'Everything is already set like this.']],
+    ];
+    $('summary').replaceChildren(el('dl', {}, ...rows.flatMap(([t, d]) => [el('dt', { textContent: t }), el('dd', {}, ...d)])));
+  }
+  hit = missing ? 0 : hit;
   const direct = S.helper || (acc.length > 0 && acc.every((a) => a.dir));
   $('apply').hidden = !direct;
   $('zip').hidden = S.helper;
