@@ -1,5 +1,6 @@
 import * as C from './core.js';
-import { SECTIONS, FIELD_KEYS } from './fields.js';
+import { SECTIONS, MODES, DEFAULTS, keysOf } from './fields.js';
+import * as helper from './helper.js';
 import { BUILTIN } from './data.js';
 import { buildSight, drawSight } from './preview.js';
 import { fromDrop, fromPicker, fromInput, writeFile } from './files.js';
@@ -14,16 +15,16 @@ const el = (tag, props = {}, ...kids) => {
 const KEEP = '\0keep';
 const LABELS = new Map(BUILTIN);
 const label = (name) => (name === '' ? 'Default sight' : LABELS.get(name) || name);
-const store = (() => { try { return JSON.parse(localStorage.getItem('names')) || {}; } catch { return {}; } })();
-
 const S = {
-  accounts: new Map(),  // uid -> { uid, read, dir, root, modified, setups, sights: Set, picked, error }
+  accounts: new Map(),  // uid -> { uid, read, dir, root, modified, path, setups, sights: Set, picked, error }
   sights: new Map(),    // name -> { name, read, model }
   presets: new Map(),   // name -> setup Map
   last: null,
   sight: KEEP,
-  values: new Map(SECTIONS.flatMap(([, f]) => f.map(([k, , , d]) => [k, d]))),
-  on: new Set(),
+  edits: new Map(),     // setup key -> new value
+  base: new Map(),      // setup key -> { value, mixed } as saved now
+  tab: 0,
+  helper: false,
   slots: new Set(C.ALL_SLOTS),
   mode: 'day',
 };
@@ -31,6 +32,9 @@ const S = {
 // ---- loading ----
 
 const say = (id, text) => { $('err').textContent = ''; $('note').textContent = ''; if (id) $(id).textContent = text; };
+
+// The same sight is often in many accounts. One copy is enough.
+const kindKnown = (name, us, parts) => us >= 0 && parts[us + 1] === 'all_tanks' && S.sights.has(name);
 
 async function load(files) {
   let sights = 0, skipped = 0, accounts = 0;
@@ -45,7 +49,7 @@ async function load(files) {
     if (file === 'global.blk' && at === parts.length - 1 && !f.zip) {
       if (!/^\d*$/.test(uid)) continue; // "last" is the game's own copy
       const id = uid || 'production';
-      const a = { uid: id, read: f.read, dir: f.dir, root: f.root, modified: f.modified, sights: S.accounts.get(id)?.sights || new Set(), picked: true, setups: new Map(), error: '' };
+      const a = { uid: id, read: f.read, path: f.path, dir: f.dir, root: f.root, modified: f.modified, sights: S.accounts.get(id)?.sights || new Set(), picked: true, setups: new Map(), error: '' };
       try { a.setups = readSetups(C.toBin(await f.read())); } catch (e) { a.error = e.message; a.picked = false; }
       S.accounts.set(id, a);
       accounts++;
@@ -58,6 +62,7 @@ async function load(files) {
     const folder = us >= 0 ? parts[us + 1] : parts.at(-1);
     if (us >= 0 && folder && folder !== 'all_tanks' && folder !== 'tank_sight_presets') { skipped++; continue; }
     const name = file.replace(/\.blk$/i, '');
+    if (kindKnown(name, us, parts)) { if (uid !== null) (S.pending ??= []).push([uid || 'production', name]); continue; }
     const bytes = await f.read();
     if (bytes.length > 64e6 || bytes[0] < 9) { skipped++; continue; }
     const text = new TextDecoder().decode(bytes), kind = C.kindOf(text);
@@ -73,6 +78,7 @@ async function load(files) {
   document.body.classList.add('loaded');
   $('work').hidden = false;
   $('paths').hidden = S.accounts.size > 0;
+  $('helper').hidden = S.helper || canSave();
   const got = [accounts && `${accounts} account${accounts > 1 ? 's' : ''}`, sights && `${sights} new sight${sights > 1 ? 's' : ''}`].filter(Boolean).join(' and ') || 'nothing new';
   say(S.accounts.size ? 'note' : 'err', S.accounts.size
     ? `Loaded ${got}.${skipped ? ` ${skipped} other file${skipped > 1 ? 's' : ''} skipped.` : ''}`
@@ -102,16 +108,31 @@ addEventListener('drop', (e) => {
 $('pick').onclick = () => (window.showDirectoryPicker ? run(async () => load(await fromPicker())) : $('dirInput').click());
 $('pickFiles').onclick = () => $('fileInput').click();
 for (const id of ['dirInput', 'fileInput']) $(id).onchange = (e) => run(async () => { const list = await fromInput(e.target.files); e.target.value = ''; await load(list); });
-$('paths').onclick = async (e) => {
-  if (e.target.tagName !== 'BUTTON') return;
-  try { await navigator.clipboard.writeText(e.target.closest('tr').querySelector('code').textContent); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select the path and copy it'; }
-};
+for (const id of ['paths', 'helper']) $(id).addEventListener('click', async (e) => {
+  if (e.target.tagName !== 'BUTTON' || e.target.id) return;
+  try { await navigator.clipboard.writeText(e.target.closest('tr, p').querySelector('code').textContent); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select the text and copy it'; }
+});
+
+const canSave = () => 'showDirectoryPicker' in window;
+async function connect() {
+  const files = await helper.files();
+  S.helper = true;
+  S.accounts.clear();
+  try { localStorage.setItem('helper', '1'); } catch { /* private window */ }
+  await load(files);
+  $('live').hidden = false;
+  $('live').textContent = 'Connected to the helper. Apply saves straight into the game folder.';
+}
+$('connect').onclick = () => run(connect);
+$('helper').hidden = canSave();
+// Only after an earlier Connect, so that new visitors get no permission question.
+if (localStorage.getItem('helper')) connect().catch(() => { $('helper').hidden = false; });
 
 // ---- sights and preview ----
 
 const model = (s) => (s.model ??= buildSight(new TextDecoder().decode(s.bytes)));
-const colorOf = (key) => S.values.get(key).split(',').map(Number);
-const MODES = [['day', 'Day', 'crosshairColor:c'], ['light', 'Backlight', 'crosshairLightColor:c'], ['nv', 'NV', 'crosshairNvColor:c'], ['thermal', 'Thermal', 'crosshairThermalColor:c']];
+const value = (key) => S.edits.get(key) ?? S.base.get(key)?.value ?? DEFAULTS.get(key);
+const colorOf = (key) => value(key).split(',').map(Number);
 
 const seen = new IntersectionObserver((list) => {
   for (const { isIntersecting, target } of list) {
@@ -156,7 +177,8 @@ $('modes').append(...MODES.map(([id, text]) => {
 function renderPreview() {
   for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === S.mode);
   const s = S.sights.get(S.sight);
-  drawSight($('view'), s ? model(s) : null, { mode: S.mode, color: colorOf(MODES.find(([m]) => m === S.mode)[2]), hud: new Map([...S.values].filter(([k]) => S.on.has(k))) });
+  const hud = new Map([...DEFAULTS.keys()].filter((k) => S.edits.has(k) || S.base.has(k)).map((k) => [k, value(k)]));
+  drawSight($('view'), s ? model(s) : null, { mode: S.mode, color: colorOf(SECTIONS[0].colors[0][1][MODES.findIndex(([m]) => m === S.mode)]), hud });
 }
 
 // ---- settings ----
@@ -165,20 +187,21 @@ const hex = (v) => '#' + v.split(',').slice(0, 3).map((n) => Math.max(0, Math.mi
 const alpha = (v) => Number(v.split(',')[3] ?? 255);
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ');
 
-function control(key, name, kind) {
-  const v = S.values.get(key), set = (value) => { S.values.set(key, value); S.on.add(key); fieldChanged(key); };
+function control(key, name, kind, opacity) {
+  const v = value(key), set = (x) => { S.edits.set(key, x); edited(key); };
   if (kind === 'color') {
     const col = el('input', { type: 'color', value: hex(v), ariaLabel: name });
-    const a = el('input', { type: 'number', min: 0, max: 100, value: Math.round(alpha(v) / 2.55), title: 'Opacity in percent', ariaLabel: `${name}, opacity in percent` });
+    if (!opacity) { col.oninput = () => set(`${rgb(col.value)}, 255`); return [col]; }
+    const a = el('input', { type: 'number', min: 0, max: 100, value: Math.round(alpha(v) / 2.55), title: 'Opacity in percent. 0 is invisible.', ariaLabel: `${name}, opacity in percent` });
     col.oninput = () => { if (+a.value === 0) a.value = 100; set(`${rgb(col.value)}, ${Math.round(a.value * 2.55)}`); };
     a.onchange = () => { a.value = Math.max(0, Math.min(100, Math.round(+a.value || 0))); set(`${rgb(col.value)}, ${Math.round(a.value * 2.55)}`); };
     return [col, a, '%'];
   }
   if (kind === 'point') {
     const [x, y] = v.split(',').map((n) => +n);
-    const mk = (n, axis) => el('input', { type: 'number', step: 'any', value: n, ariaLabel: `${name}, ${axis}`, onchange: () => set(`${+X.value || 0}, ${+Y.value || 0}`) });
+    const mk = (n, axis) => el('input', { type: 'number', step: 'any', value: n, title: axis, ariaLabel: `${name}, ${axis}`, onchange: () => set(`${+X.value || 0}, ${+Y.value || 0}`) });
     const X = mk(x, 'horizontal'), Y = mk(y, 'vertical');
-    return [X, Y];
+    return ['X', X, 'Y', Y];
   }
   if (kind === 'int') {
     const n = el('input', { type: 'number', step: 1, value: v, ariaLabel: name, onchange: () => set(String(Math.round(+n.value || 0))) });
@@ -191,53 +214,90 @@ function control(key, name, kind) {
   return [s];
 }
 
-const rows = new Map(), heads = [];
-function renderFields() {
-  const open = [...$('fields').children].map((d) => d.open);
-  rows.clear();
-  heads.length = 0;
-  $('fields').replaceChildren(...SECTIONS.map(([title, fields], i) => {
-    const keys = fields.map(([k]) => k);
-    const all = el('input', { type: 'checkbox', ariaLabel: `Write all: ${title}` }), count = el('span');
-    all.onclick = (e) => e.stopPropagation();
-    all.onchange = () => { for (const k of keys) S.on[all.checked ? 'add' : 'delete'](k); fieldChanged(); };
-    heads.push({ keys, all, count });
-    return el('details', { open: open[i] ?? i === 0 }, el('summary', {}, all, title, count),
-      el('div', { className: 'rows' }, ...fields.map(([key, name, kind], n) => {
-        const box = el('input', { type: 'checkbox', id: `f${i}_${n}` });
-        box.onchange = () => { S.on[box.checked ? 'add' : 'delete'](key); fieldChanged(); };
-        const row = el('div', { className: 'field' }, box, el('label', { htmlFor: box.id, textContent: name }), el('div', { className: 'ctl' }, ...control(key, name, kind)));
-        rows.set(key, { row, box });
-        return row;
-      })));
-  }));
-  fieldChanged();
-}
-function fieldChanged() {
-  for (const [key, { row, box }] of rows) { box.checked = S.on.has(key); row.classList.toggle('off', !box.checked); }
-  for (const { keys, all, count } of heads) {
-    const n = keys.filter((k) => S.on.has(k)).length;
-    all.checked = n === keys.length;
-    all.indeterminate = n > 0 && n < keys.length;
-    count.textContent = n ? `${n} of ${keys.length}` : 'not changed';
+/** What the selected ranks and accounts have saved now, and whether they differ. */
+function readBase() {
+  const count = new Map(), fromVehicles = vehicles() === 'update', skip = $('customOnly').checked;
+  let total = 0;
+  for (const a of picked()) {
+    for (const slot of S.slots) {
+      const m = a.setups.get(slot);
+      if (skip && (!m || isBuiltin(C.sightOf(m)))) continue;
+      total++;
+      if (m) tally(count, m);
+    }
+    if (fromVehicles) for (const [n, m] of a.setups) if (S.slots.has(C.unitSlot(n)) && !(skip && isBuiltin(C.sightOf(m)))) { total++; tally(count, m); }
   }
-  renderPreview();
-  renderReview();
+  S.base = new Map([...count].map(([k, c]) => {
+    const [v, n] = [...c].sort((x, y) => y[1] - x[1])[0];
+    return [k, { value: v, mixed: n < total }];
+  }));
 }
-$('untick').onclick = () => { S.on.clear(); fieldChanged(); };
+function tally(count, map) {
+  for (const [k, v] of map) {
+    if (!DEFAULTS.has(k)) continue;
+    if (!count.has(k)) count.set(k, new Map());
+    count.get(k).set(v, (count.get(k).get(v) || 0) + 1);
+  }
+}
+
+const states = new Map();
+function showState(key) {
+  const { box, note } = states.get(key) || {};
+  if (!box) return;
+  const base = S.base.get(key), on = S.edits.has(key);
+  box.classList.toggle('edited', on);
+  if (on) note.replaceChildren(el('button', { type: 'button', textContent: 'Undo', onclick: () => { S.edits.delete(key); renderPane(); after(); } }));
+  else if (base && !base.mixed) note.replaceChildren();
+  else note.replaceChildren(base ? 'Differs ' : 'Not set ', el('button', { type: 'button', textContent: 'use for all', title: 'Use the value shown here everywhere you selected', onclick: () => { S.edits.set(key, value(key)); edited(key); } }));
+}
+function edited(key) { showState(key); after(); }
+function after() { renderTabs(); renderPreview(); renderReview(); }
+
+function renderTabs() {
+  $('tabs').replaceChildren(...SECTIONS.map((sec, i) => {
+    const n = keysOf(sec).filter((k) => S.edits.has(k)).length;
+    const b = el('button', { type: 'button', onclick: () => { S.tab = i; renderTabs(); renderPane(); } }, sec.title, ...(n ? [el('i', { textContent: n, title: `${n} edited` })] : []));
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', S.tab === i);
+    return b;
+  }));
+}
+function renderPane() {
+  const sec = SECTIONS[S.tab], out = [el('h3', { textContent: sec.title }), el('p', { className: 'dim', textContent: sec.about })];
+  states.clear();
+  for (const [name, keys, , opacity] of sec.colors) {
+    out.push(el('div', { className: 'sub', textContent: name }), el('div', { className: 'modes' }, ...keys.map((key, i) => {
+      const note = el('div', { className: 'state' });
+      const box = el('div', { className: 'cell' }, el('span', { textContent: MODES[i][1] }), el('div', { className: 'ctl' }, ...control(key, `${sec.title}, ${name}, ${MODES[i][1]}`, 'color', opacity)), note);
+      states.set(key, { box, note });
+      return box;
+    })));
+  }
+  out.push(el('div', { className: 'sub', textContent: 'Options' }));
+  for (const [key, name, kind] of sec.rows) {
+    const note = el('div', { className: 'state' });
+    const box = el('div', { className: 'field' }, el('span', { className: 'lab', textContent: name }), note, el('div', { className: 'ctl' }, ...control(key, `${sec.title}, ${name}`, kind, true)));
+    states.set(key, { box, note });
+    out.push(box);
+  }
+  $('pane').replaceChildren(...out);
+  for (const key of states.keys()) showState(key);
+}
+/** Call when the selected ranks, tanks or accounts change. */
+function retarget() { readBase(); renderPane(); after(); }
+$('undoAll').onclick = () => { S.edits.clear(); $('source').value = ''; renderPane(); after(); };
 
 const slotText = (name) => {
   const m = /^country_(\w+)_(\d)$/.exec(name);
   return m ? `${C.NATIONS.find(([n]) => n === m[1])?.[1] || m[1]}, rank ${roman(+m[2])}` : name;
 };
 const roman = (n) => ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][n];
-const accName = (uid) => store[uid] || uid;
 
 function renderSource() {
   const groups = [];
   if (S.presets.size) groups.push(el('optgroup', { label: 'Saved presets' }, ...[...S.presets.keys()].sort().map((n) => el('option', { value: 'p/' + n, textContent: n }))));
   for (const a of sortedAccounts()) {
-    if (a.setups.size) groups.push(el('optgroup', { label: accName(a.uid) }, ...[...a.setups].map(([n, m]) => el('option', { value: `${a.uid}/${n}`, textContent: `${slotText(n)}: ${label(C.sightOf(m))}` }))));
+    if (a.setups.size) groups.push(el('optgroup', { label: a.uid }, ...[...a.setups].map(([n, m]) => el('option', { value: `${a.uid}/${n}`, textContent: `${slotText(n)}: ${label(C.sightOf(m))}` }))));
   }
   $('source').replaceChildren(el('option', { value: '', textContent: 'Choose a saved setup' }), ...groups);
 }
@@ -245,14 +305,13 @@ $('source').onchange = (e) => {
   const v = e.target.value, cut = v.indexOf('/'), name = v.slice(cut + 1);
   const map = v.startsWith('p/') ? S.presets.get(name) : S.accounts.get(v.slice(0, cut))?.setups.get(name);
   if (!map) return;
-  S.on.clear();
-  for (const [k, val] of map) if (FIELD_KEYS.has(k)) { S.values.set(k, val); S.on.add(k); }
+  S.edits = new Map([...map].filter(([k]) => DEFAULTS.has(k)));
   const sight = C.sightOf(map);
   S.sight = sight === '' || S.sights.has(sight) || LABELS.has(sight) ? sight : KEEP;
   say(S.sight === KEEP ? 'err' : null, S.sight === KEEP ? `Settings copied. The sight "${label(sight)}" was not found in your files, so the current sights are kept.` : '');
-  renderFields();
+  renderPane();
   renderSights();
-  renderPreview();
+  after();
 };
 
 // ---- targets ----
@@ -264,7 +323,7 @@ function flip(list) {
   const add = !list.every((s) => S.slots.has(s));
   for (const s of list) S.slots[add ? 'add' : 'delete'](s);
   renderGrid();
-  renderReview();
+  retarget();
 }
 function renderGrid() {
   const acc = picked();
@@ -276,7 +335,7 @@ function renderGrid() {
       if (!C.hasSlot(n, r)) return td;
       const slot = `country_${n}_${r}`, saved = acc.filter((a) => a.setups.has(slot));
       const names = [...new Set(saved.map((a) => label(C.sightOf(a.setups.get(slot)))))];
-      const b = el('button', { type: 'button', textContent: roman(r), className: saved.length ? 'has' : '', title: `${text}, rank ${roman(r)}: ${names.join(', ') || 'no saved setup'}`, onclick: () => flip([slot]) });
+      const b = el('button', { type: 'button', textContent: roman(r), title: `${text}, rank ${roman(r)}: ${names.join(', ') || 'no saved setup'}`, onclick: () => flip([slot]) });
       b.setAttribute('aria-pressed', S.slots.has(slot));
       b.setAttribute('aria-label', b.title);
       td.append(b);
@@ -284,73 +343,60 @@ function renderGrid() {
     })));
   $('grid').replaceChildren(head, ...body);
 }
-$('allSlots').onclick = () => { S.slots = new Set(C.ALL_SLOTS); renderGrid(); renderReview(); };
-$('noSlots').onclick = () => { S.slots.clear(); renderGrid(); renderReview(); };
+$('allSlots').onclick = () => { S.slots = new Set(C.ALL_SLOTS); renderGrid(); retarget(); };
+$('noSlots').onclick = () => { S.slots.clear(); renderGrid(); retarget(); };
 
-function renderFilter() {
-  const old = $('filter').value, used = new Set();
-  for (const a of S.accounts.values()) for (const m of a.setups.values()) used.add(C.sightOf(m));
-  $('filter').replaceChildren(
-    el('option', { value: 'all', textContent: 'Every selected rank' }),
-    el('option', { value: 'custom', textContent: 'Only setups with a custom sight' }),
-    el('option', { value: 'builtin', textContent: 'Only setups with a built-in sight' }),
-    el('optgroup', { label: 'Only setups with this sight' }, ...[...used].sort().map((n) => el('option', { value: '=' + n, textContent: label(n) }))));
-  $('filter').value = old;
-  if (!$('filter').value) $('filter').value = 'all';
-}
 const isBuiltin = (n) => n === '' || C.BUILTIN_NAMES.has(n);
-const FILTERS = { all: null, custom: (n) => !isBuiltin(n), builtin: isBuiltin };
-const filter = () => { const v = $('filter').value; return v in FILTERS ? FILTERS[v] : (n) => '=' + n === v; };
-for (const id of ['filter', 'vehicles', 'copyAll']) $(id).onchange = () => renderReview();
+const vehicles = () => document.querySelector('input[name=veh]:checked').value;
+for (const id of ['customOnly', 'vehicles']) $(id).addEventListener('change', () => retarget());
+$('copyAll').onchange = () => renderReview();
 
 function renderAccounts() {
   $('accounts').replaceChildren(...sortedAccounts().map((a) => {
-    const box = el('input', { type: 'checkbox', id: 'a' + a.uid, checked: a.picked, disabled: !!a.error, onchange: () => { a.picked = box.checked; renderGrid(); renderReview(); } });
-    const info = a.error || [a.uid === S.last && 'last login', a.modified && new Date(a.modified).toLocaleDateString(), `${a.setups.size} setups`].filter(Boolean).join(', ');
-    const name = el('input', { type: 'text', value: store[a.uid] || '', placeholder: 'Name', ariaLabel: `Name for account ${a.uid}`, maxLength: 40 });
-    name.onchange = () => {
-      store[a.uid] = name.value.trim();
-      if (!store[a.uid]) delete store[a.uid];
-      try { localStorage.setItem('names', JSON.stringify(store)); } catch { /* private window */ }
-      renderSource();
-      renderReview();
-    };
-    return el('div', { className: 'acc' }, box, el('label', { htmlFor: box.id }, a.uid, el('span', { className: a.error ? 'bad' : '', textContent: info })), name);
+    const box = el('input', { type: 'checkbox', checked: a.picked, disabled: !!a.error, onchange: () => { a.picked = box.checked; renderGrid(); retarget(); } });
+    const info = a.error || (a.uid === S.last ? 'Last used' : '');
+    return el('label', { className: 'acc' }, box, el('span', {}, a.uid, ...(info ? [el('span', { className: a.error ? 'bad' : '', textContent: info })] : [])));
   }));
 }
-for (const [id, on] of [['allAcc', true], ['noAcc', false]]) $(id).onclick = () => { for (const a of S.accounts.values()) a.picked = on && !a.error; renderAccounts(); renderGrid(); renderReview(); };
+for (const [id, on] of [['allAcc', true], ['noAcc', false]]) $(id).onclick = () => { for (const a of S.accounts.values()) a.picked = on && !a.error; renderAccounts(); renderGrid(); retarget(); };
 
 // ---- result ----
 
 function change() {
-  const fields = new Map([...S.values].filter(([k]) => S.on.has(k)));
+  const fields = new Map(S.edits);
   if (S.sight !== KEEP) fields.set('crosshair:t', `"${C.binOf(S.sight)}"`);
-  return { fields, slots: S.slots, filter: filter(), vehicles: $('vehicles').value };
+  return { fields, slots: S.slots, filter: $('customOnly').checked ? (n) => !isBuiltin(n) : null, vehicles: vehicles() };
 }
 function newSights(a) {
   const want = $('copyAll').checked ? [...S.sights.keys()] : S.sights.has(S.sight) ? [S.sight] : [];
   return want.filter((n) => !a.sights.has(n));
 }
 
-let timer;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+let timer, turn = 0, waiting = false;
 function renderReview() { clearTimeout(timer); timer = setTimeout(() => run(review), 60); }
 async function review() {
-  const acc = picked(), ch = change(), out = [];
-  let any = false;
+  const mine = ++turn, acc = picked(), ch = change();
+  let ranks = 0, tanks = 0, copies = 0, unknown = 0, hit = 0;
   for (const a of acc) {
-    const { stats: s, touched } = C.applyChange(C.toBin(await a.read()), ch), add = newSights(a).length;
-    any ||= touched || add > 0;
-    const v = [s.vehiclesChanged && `${s.vehiclesChanged} changed`, s.vehiclesRemoved && `${s.vehiclesRemoved} removed`, s.vehiclesKept && `${s.vehiclesKept} left alone`, s.vehiclesUnknown && `${s.vehiclesUnknown} not recognized`].filter(Boolean).join(', ') || 'none';
-    out.push(el('tr', {}, el('td', { textContent: accName(a.uid) }), el('td', { textContent: `${s.changed} changed, ${s.created} new, ${s.same} already set` }), el('td', { textContent: v }), el('td', { textContent: add ? `${add} added` : 'none needed' })));
+    a.bin ??= C.toBin(await a.read());
+    const { stats: s, touched } = C.applyChange(a.bin, ch), add = newSights(a).length;
+    ranks += s.changed + s.created; tanks += s.vehiclesChanged + s.vehiclesRemoved; unknown += s.vehiclesUnknown; copies += add;
+    hit += touched || add > 0;
   }
-  $('summary').replaceChildren(el('tr', {}, ...['Account', 'Nation and rank setups', 'Single vehicles', 'Sight files'].map((t) => el('th', { textContent: t }))),
-    ...(out.length ? out : [el('tr', {}, el('td', { colSpan: 4, className: 'dim', textContent: S.accounts.size ? 'Select at least one account.' : 'Drop the Saves folder to load your accounts.' }))]));
-  const direct = acc.length > 0 && acc.every((a) => a.dir);
-  $('save').hidden = !direct;
-  $('zip').classList.toggle('main', !direct);
-  $('save').disabled = $('zip').disabled = !any;
-  $('how').textContent = !any ? 'Nothing to change yet. Choose a sight or tick a setting.'
-    : direct ? 'A dated backup of each settings file is saved next to it.' : 'Extract the ZIP into the Saves folder and replace the files. It includes a dated backup of each settings file.';
+  if (mine !== turn) return;
+  const what = [S.sight !== KEEP && `the sight ${label(S.sight)}`, S.edits.size && many(S.edits.size, 'edited setting')].filter(Boolean).join(' and ');
+  const where = [ranks && many(ranks, 'rank'), tanks && many(tanks, 'single tank')].filter(Boolean).join(' and ');
+  $('summary').textContent = !S.accounts.size ? 'Add your Saves folder to apply sights.' : !acc.length ? 'Select at least one account.'
+    : !what && !copies ? 'Choose a sight or edit a setting.' : !hit ? 'Everything you selected is already set like this.'
+      : [where && `Sets ${what} on ${where} in ${many(hit, 'account')}.`, copies && `Copies ${many(copies, 'sight file')}.`, unknown && `${many(unknown, 'unknown tank')} left alone.`].filter(Boolean).join(' ');
+  const direct = S.helper || (acc.length > 0 && acc.every((a) => a.dir));
+  $('apply').hidden = !direct;
+  $('zip').hidden = S.helper;
+  $('zip').textContent = direct ? 'Download ZIP instead' : 'Download ZIP';
+  $('warn').hidden = S.helper;
+  $('apply').disabled = $('zip').disabled = !hit || waiting;
+  $('how').textContent = direct ? 'A dated backup of each settings file is kept next to it.' : 'To save without a ZIP, connect the helper at the top of the page.';
 }
 
 const stamp = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
@@ -377,33 +423,64 @@ $('zip').onclick = () => run(async () => {
   say('note', 'ZIP created. Close War Thunder, extract it into the Saves folder and replace the files. Then start the game.');
 });
 
-$('save').onclick = () => run(async () => {
+const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/** The helper sees the game, so Apply can wait until it is closed. */
+async function gameClosed() {
+  if (!await helper.running()) return true;
+  waiting = true;
+  $('apply').disabled = true;
+  $('cancel').hidden = false;
+  say('note', 'War Thunder is running. Close it, and the sights are applied right after. Keep this page open.');
+  try {
+    for (let free = 0; free < 3;) {
+      await sleep(2000);
+      if (!waiting) return false;
+      free = await helper.running() ? 0 : free + 1;
+    }
+    return true;
+  } finally { waiting = false; $('cancel').hidden = true; }
+}
+$('cancel').onclick = () => { waiting = false; say('note', 'Canceled. Nothing was changed.'); renderReview(); };
+
+$('apply').onclick = () => run(async () => {
   const acc = picked();
-  for (const root of new Set(acc.map((a) => a.root))) {
-    if (await root.requestPermission({ mode: 'readwrite' }) !== 'granted') throw new Error('The browser did not get permission to write. Use the ZIP instead.');
+  if (S.helper) { if (!await gameClosed()) return; } else {
+    for (const root of new Set(acc.map((a) => a.root))) {
+      if (await root.requestPermission({ mode: 'readwrite' }) !== 'granted') throw new Error('The browser did not get permission to save. Use the ZIP instead.');
+    }
   }
-  $('save').disabled = true;
+  $('apply').disabled = true;
+  say('note', 'Applying…');
   const when = stamp();
   let done = 0;
-  for (const a of acc) {
-    const { settings, sights } = await build(a, when);
-    if (sights.length) {
-      const dir = await (await a.dir.getDirectoryHandle('UserSights', { create: true })).getDirectoryHandle('all_tanks', { create: true });
-      for (const [n, bytes] of sights) { await writeFile(dir, n, bytes); a.sights.add(n.replace(/\.blk$/, '')); }
+  try {
+    for (const a of acc) {
+      const { settings, sights } = await build(a, when);
+      if (S.helper) {
+        const base = a.path.slice(0, -'global.blk'.length);
+        for (const [n, bytes] of sights) { await helper.put(`${base}UserSights/all_tanks/${n}`, bytes); a.sights.add(n.replace(/\.blk$/, '')); }
+        if (settings.length) await helper.put(a.path, settings[1][1]); // the helper makes the backup
+      } else {
+        if (sights.length) {
+          const dir = await (await a.dir.getDirectoryHandle('UserSights', { create: true })).getDirectoryHandle('all_tanks', { create: true });
+          for (const [n, bytes] of sights) { await writeFile(dir, n, bytes); a.sights.add(n.replace(/\.blk$/, '')); }
+        }
+        for (const [n, bytes] of settings) await writeFile(a.dir, n, bytes);
+      }
+      a.bin = C.toBin(await a.read());
+      a.setups = readSetups(a.bin);
+      done++;
     }
-    for (const [n, bytes] of settings) await writeFile(a.dir, n, bytes);
-    a.setups = readSetups(C.toBin(await a.read()));
-    done++;
-  }
-  say('note', `Saved ${done} account${done > 1 ? 's' : ''}. Start War Thunder to see the sights.`);
+  } catch (e) { throw new Error(`${e.message} ${many(done, 'account')} of ${acc.length} done.`); } finally { renderReview(); }
+  S.edits.clear();
   renderAll();
+  say('note', `Applied to ${many(done, 'account')}. Start War Thunder to see the sights.`);
 });
 
 function renderAll() {
   renderSights();
   renderAccounts();
   renderSource();
-  renderFilter();
   renderGrid();
-  renderFields();
+  retarget();
 }

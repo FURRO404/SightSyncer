@@ -9,18 +9,29 @@ The game saves a sight for one nation and one rank at a time. SightSyncer edits 
 ## Use
 
 1. Close War Thunder. The game overwrites its settings files while it runs.
-2. Drag the `Saves` folder onto the page.
-   - Windows: `%USERPROFILE%\Documents\My Games\WarThunder`
-   - Linux: `~/.config/WarThunder`
-   - Linux, Flatpak Steam: `~/.var/app/com.valvesoftware.Steam/.config/WarThunder`
+2. Load your accounts.
+   - **Chrome or Edge:** drag the `Saves` folder onto the page.
+   - **Firefox and other browsers:** run the helper, then press Connect. These browsers do not let a page save into a folder.
+     ```
+     curl -fsSLO https://furro404.github.io/SightSyncer/helper.py && python3 helper.py
+     ```
 3. To add new sights, drop the `.blk` or `.zip` files too.
-4. Choose a sight, or keep the current ones. Tick the settings to write, such as the four reticle colors.
-5. Choose the nations, ranks and accounts.
-6. Save.
-   - **Download ZIP** works in every browser. Extract it into the `Saves` folder and replace the files.
-   - **Save to folder** writes the files directly. It appears in Chrome and Edge when the browser allows access to the folder.
+4. Choose a sight, or keep the current ones. Edit the settings you want to change. The rest stay as they are.
+5. Choose the nations, ranks and accounts, then press Apply.
 
-Both ways keep a dated backup, `global.blk.bak-...`, next to each settings file. To undo a change, close the game and rename the backup to `global.blk`.
+The `Saves` folder is here:
+
+- Windows: `%USERPROFILE%\Documents\My Games\WarThunder`
+- Linux: `~/.config/WarThunder`
+- Linux, Flatpak Steam: `~/.var/app/com.valvesoftware.Steam/.config/WarThunder`
+
+Each settings file gets a dated backup next to it, `global.blk.bak-...`. To undo a change, close the game and rename the backup to `global.blk`.
+
+Without the helper, or if Chrome refuses access to the folder, use Download ZIP. Extract it into the `Saves` folder and replace the files.
+
+## The helper
+
+`helper.py` is one Python 3 file with no dependencies. It listens only on `127.0.0.1` and answers only the SightSyncer page. It can write only `global.blk` files that already exist and new sight files. It refuses to write while War Thunder runs, so Apply waits until the game is closed.
 
 ## Why the Saves folder and not UserSights
 
