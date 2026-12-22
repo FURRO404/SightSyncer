@@ -18,8 +18,8 @@
   <b data-t="drag"></b>
   <span data-t="intro"></span>
   <span data-t="closeFirst"></span>
-  <p><button type="button" id="pick" data-t="pick"></button> <button type="button" id="pickFiles" data-t="addSights"></button></p>
-  <input type="file" id="dirInput" webkitdirectory hidden><input type="file" id="fileInput" accept=".blk,.zip" multiple hidden>
+  <p><button type="button" id="pick" data-t="pick"></button></p>
+  <input type="file" id="dirInput" webkitdirectory hidden>
 </div>
 <p id="err" role="alert"></p><p id="note" role="status"></p>
 
@@ -32,7 +32,7 @@
 </table></section>
 
 <div id="work" hidden>
-<section class="panel"><div class="head"><h2 data-t="s1"></h2><span id="chosen" class="dim"></span><button type="button" id="noSights" data-t="clear"></button><input type="search" id="find" data-label="search"></div>
+<section class="panel"><div class="head"><h2 data-t="s1"></h2><span id="chosen" class="dim"></span><button type="button" id="allSights" data-t="all"></button><button type="button" id="noSights" data-t="none"></button><input type="search" id="find" data-label="search"></div>
   <p class="dim" data-t="selectHelp"></p>
   <div class="cols"><div><div id="sights"></div>
     <details id="builtin"><summary data-t="builtin"></summary><div id="builtins"></div></details></div>
@@ -48,8 +48,7 @@
 
 <div class="cols two">
   <section class="panel"><div class="head"><h2 data-t="s3"></h2><button type="button" id="allSlots" data-t="all"></button><button type="button" id="noSlots" data-t="none"></button></div>
-    <p class="dim" id="gridHelp"></p>
-    <div id="brushes"></div>
+    <p class="dim" data-t="gridHelp"></p>
     <div class="scroll"><table id="grid"></table></div>
     <fieldset id="vehicles"><legend data-t="ownSight"></legend>
       <label class="tick"><input type="radio" name="veh" value="keep" checked> <span data-t="veh_keep"></span></label>

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../js/core.js';
-import { makeZip, readZip } from '../js/zip.js';
+import { makeZip } from '../js/zip.js';
+import { readZip } from './unzip.js';
 import { buildSight } from '../js/preview.js';
 
 const setup = (name, sight, extra = '') => `        ${name}{\n          crosshair:t="${sight}"\n          crosshairColor:c=0, 0, 0, 255\n${extra}        }\n`;
@@ -11,16 +12,16 @@ const nested = '\n          rangefinder{\n            visible:b=no\n            
 const settings = file(section([setup('country_usa_1', 'mine', nested), setup('us_m2a4', 'short_range_sight'), setup('ussr_new_tank', 'mine')].join('\n')));
 const map = (bin) => new Map(C.openSettings(bin).setups.map((s) => [s.name, C.setupOf(s)]));
 const red = new Map([['crosshairColor:c', '255, 0, 0, 255'], ['rangefinder/visible:b', 'yes']]);
-const ranks = new Map([['country_usa_1', 'mine'], ['country_ussr_3', 'other']]);
+const slots = new Set(['country_usa_1', 'country_ussr_3']), sights = ['other', 'mine'];
 
 test('an unchanged file keeps every byte', () => {
   const d = C.openSettings(settings);
   assert.equal(C.closeSettings(d, d.setups), settings);
-  assert.equal(C.applyChange(settings, { ranks: new Map() }).text, settings);
+  assert.equal(C.applyChange(settings, { slots: new Set(), sights }).text, settings);
 });
 
 test('changes selected ranks, creates missing ones and keeps other settings', () => {
-  const r = C.applyChange(settings, { fields: red, ranks }), m = map(r.text);
+  const r = C.applyChange(settings, { fields: red, slots, sights }), m = map(r.text);
   assert.deepEqual([r.stats.changed, r.stats.created, r.stats.vehiclesKept], [1, 1, 1]);
   assert.equal(m.get('country_usa_1').get('crosshairColor:c'), '255, 0, 0, 255');
   assert.equal(m.get('country_usa_1').get('rangefinder/position:p2'), '1, 2');
@@ -28,26 +29,26 @@ test('changes selected ranks, creates missing ones and keeps other settings', ()
   assert.equal(C.sightOf(m.get('country_usa_1')), 'mine');
   assert.equal(C.sightOf(m.get('country_ussr_3')), 'other');
   assert.equal(m.get('us_m2a4').get('crosshairColor:c'), '0, 0, 0, 255');
-  assert.equal(C.applyChange(r.text, { fields: red, ranks }).touched, false);
+  assert.equal(C.applyChange(r.text, { fields: red, slots, sights }).touched, false);
   const cut = (s) => s.replace(/ {6}tankSightSettings\{[^]*?\r\n {6}\}/, '');
   assert.equal(cut(r.text), cut(settings));
 });
 
 test('vehicles follow their own nation and rank, and unknown ones are left alone', () => {
-  const up = C.applyChange(settings, { fields: red, ranks, vehicles: 'update' });
+  const up = C.applyChange(settings, { fields: red, slots, sights, vehicles: 'update' });
   assert.deepEqual([up.stats.vehiclesChanged, up.stats.vehiclesUnknown], [1, 1]);
-  const gone = map(C.applyChange(settings, { fields: red, ranks, vehicles: 'remove' }).text);
+  const gone = map(C.applyChange(settings, { fields: red, slots, sights, vehicles: 'remove' }).text);
   assert.equal(gone.has('us_m2a4'), false);
   assert.equal(gone.has('ussr_new_tank'), true);
 });
 
-test('a single vehicle gets the sight of its rank', () => {
-  const m = map(C.applyChange(settings, { ranks, vehicles: 'update' }).text);
-  assert.equal(C.sightOf(m.get('us_m2a4')), 'mine');
+test('a vehicle without a chosen sight gets the first one', () => {
+  const m = map(C.applyChange(settings, { slots, sights, vehicles: 'update' }).text);
+  assert.equal(C.sightOf(m.get('us_m2a4')), 'other');
 });
 
 test('adds the section when an account has none', () => {
-  const r = C.applyChange(file(''), { fields: red, ranks });
+  const r = C.applyChange(file(''), { fields: red, slots, sights });
   assert.equal(map(r.text).size, 2);
 });
 

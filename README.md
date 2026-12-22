@@ -9,9 +9,9 @@ The game saves a sight for one nation and one rank at a time. SightSyncer edits 
 ## Use
 
 1. Close War Thunder. The game overwrites its settings files while it runs.
-2. Drag the `Saves` folder onto the page. To add new sights, drop the `.blk` or `.zip` files too.
+2. Drag the `Saves` folder onto the page.
 3. Choose one or more sights. Edit the settings you want to change. The rest stay as they are.
-4. Drag over the ranks that get each sight. A rank can hold one sight.
+4. Drag over the ranks to change.
 5. Choose the accounts, check the summary and press Download ZIP.
 6. Extract the ZIP into the `Saves` folder and replace the files. Then start the game.
 
@@ -26,6 +26,10 @@ The ZIP also holds a dated backup of each settings file, `global.blk.bak-...`. T
 ## Why the Saves folder and not UserSights
 
 `UserSights` holds only the sight files. The choice of sight and the colors are in `Saves/<account>/production/global.blk`, in the `tankSightSettings` block. A name like `country_usa_1` covers all tanks of that nation and rank. A tank name covers one tank, and that tank then ignores the setup for its rank.
+
+## Several sights at once
+
+A rank shows one sight at a time, and its settings belong to the rank, not to the sight. If you select several sights, ranks that already use one of them keep it and the others get the first one you selected. All selected sights are copied to the chosen accounts, and the settings stay when you switch between them in game.
 
 ## Notes
 

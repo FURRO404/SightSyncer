@@ -54,7 +54,7 @@ function scene(ctx, w, h, mode) {
 }
 
 /** hud: Map of setup keys, used for the texts the game draws next to the reticle. */
-export function drawSight(canvas, sight, { mode = 'day', color = [0, 0, 0, 255], hud = null } = {}) {
+export function drawSight(canvas, sight, { mode = 'day', color = [0, 0, 0, 255], hud = null, reload = false } = {}) {
   const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
   scene(ctx, w, h, mode);
   const cx = w / 2, cy = h / 2, main = css(color);
@@ -103,17 +103,56 @@ export function drawSight(canvas, sight, { mode = 'day', color = [0, 0, 0, 255],
     }
   }
   if (!hud) return;
-  const TEXT = { day: 'textColor', light: 'lightTextColor', nv: 'nightVisionTextColor', thermal: 'thermalTextColor' };
-  const BACK = { day: 'bgColor', light: 'lightBgColor', nv: 'nightVisionBgColor', thermal: 'thermalBgColor' };
-  const PLAIN = { day: 'color', light: 'lightColor', nv: 'nvColor', thermal: 'thermalColor' };
-  for (const [block, text, keys, back] of [['rangefinder', '1234', TEXT, BACK], ['gunReady', 'Ready', PLAIN], ['bulletType', 'APFSDS', TEXT, BACK]]) {
-    const get = (k) => hud.get(`${block}/${k}`);
-    if (get('visible:b') !== 'yes' || !get('position:p2')) continue;
-    const [x, y] = nums(get('position:p2')), px = (+get('textSize:i') || 30) * h / 1080;
-    ctx.font = `${px}px ui-monospace,monospace`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    const X = cx + (x - 960) * h / 1080, Y = y * h / 1080;
-    if (back && get(back[mode] + ':c')) { ctx.fillStyle = css(nums(get(back[mode] + ':c'))); ctx.fillRect(X - 3, Y - 2, ctx.measureText(text).width + 6, px + 4); }
-    ctx.fillStyle = css(nums(get(keys[mode] + ':c') || '0,0,0,255'));
-    ctx.fillText(text, X, Y);
+
+  // The indicators, drawn like the game does it. Positions are on a 1920x1080 screen.
+  const k = h / 1080, at = (block) => { const [x, y] = nums(hud.get(`${block}/position:p2`)); return [cx + (x - 960) * k, y * k]; };
+  const shown = (block) => hud.get(`${block}/visible:b`) === 'yes';
+  const paint = (key) => { ctx.fillStyle = ctx.strokeStyle = css(nums(hud.get(key + ':c'))); };
+  reload &&= shown('gunReady') && hud.get('gunReady/gunReadyReloadCountdownVisible:b') === 'yes';
+  const TEXT = { day: 'textColor', light: 'lightTextColor', nv: 'nightVisionTextColor', thermal: 'thermalTextColor' }[mode];
+  const BACK = { day: 'bgColor', light: 'lightBgColor', nv: 'nightVisionBgColor', thermal: 'thermalBgColor' }[mode];
+  const PLAIN = { day: 'color', light: 'lightColor', nv: 'nvColor', thermal: 'thermalColor' }[mode];
+  ctx.textBaseline = 'top';
+  ctx.lineWidth = 2 * k;
+  // [block, sample, width, height]. The background of the range follows the text, the other one fills the box.
+  for (const [block, text, bw, bh] of [['rangefinder', '1234', 90, 0], ['bulletType', 'APFSDS', 120, 40]]) {
+    if (!shown(block) || (reload && block === 'rangefinder')) continue;
+    const [x, y] = at(block), px = hud.get(`${block}/textSize:i`) * k;
+    ctx.font = `${px}px "Segoe UI",Roboto,"Noto Sans",Arial,sans-serif`;
+    const width = ctx.measureText(text).width, left = x + (bw * k - width) / 2, top = bh ? y + (bh * k - px) / 2 : y;
+    ctx.textAlign = 'left';
+    paint(`${block}/${BACK}`);
+    if (bh) ctx.fillRect(x, y, bw * k, bh * k); else ctx.fillRect(left - 10 * k, y - 5 * k, width + 20 * k, px + 10 * k);
+    paint(`${block}/${TEXT}`);
+    ctx.fillText(text, left, top);
+  }
+  // The game shows the mark for a loaded gun and the countdown for a reload, never both. The range
+  // is hidden with the countdown, because their boxes are often next to each other.
+  if (shown('gunReady')) {
+    const [x, y] = at('gunReady');
+    if (reload) {
+      ctx.font = `${hud.get('gunReady/textSize:i') * k}px "Segoe UI",Roboto,"Noto Sans",Arial,sans-serif`;
+      ctx.textAlign = 'left';
+      paint(`gunReady/${PLAIN}`);
+      ctx.fillText('1.2', x + 10 * k, y);
+    } else if (hud.get('gunReady/gunReadyMarkVisible:b') === 'yes') {
+      ctx.fillStyle = '#0f0'; ctx.strokeStyle = '#000';
+      ctx.beginPath(); ctx.arc(x + 24 * k, y + 15 * k, 10 * k, 0, 7); ctx.fill(); ctx.stroke();
+    }
+  }
+  const path = (...p) => { ctx.beginPath(); p.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x, y)); };
+  if (shown('turret')) {
+    const [x0, y] = at('turret'), x = x0 + 20 * k;
+    paint(`turret/${PLAIN}`);
+    path([x, y], [x + 20 * k, y + 10 * k], [x + 20 * k, y + 70 * k], [x - 20 * k, y + 70 * k], [x - 20 * k, y + 10 * k]); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y + 35 * k, 19 * k, 0, 7); ctx.stroke();
+    path([x, y + 16 * k], [x, y - 24 * k]); ctx.stroke();
+  }
+  if (shown('fov')) {
+    paint(`fov/${PLAIN}`);
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      const x = cx + sx * 480 * k, y = cy + sy * 270 * k;
+      path([x - sx * 40 * k, y], [x, y], [x, y - sy * 40 * k]); ctx.stroke();
+    }
   }
 }

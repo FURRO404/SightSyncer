@@ -12,7 +12,6 @@ const el = (tag, props = {}, ...kids) => {
   n.append(...kids);
   return n;
 };
-const COLORS = ['#e8b04a', '#62a8f5', '#5fcb86', '#f2705f', '#c78bf0', '#4fd0d0', '#f08bbd', '#b9d255', '#ff9a5c', '#a7b4ff'];
 const LABELS = new Map(BUILTIN);
 const label = (name) => (name === '' ? T('defaultSight') : !LABELS.has(name) || S.sights.has(name) ? name : T(name) === name ? LABELS.get(name) : T(name));
 const S = {
@@ -21,11 +20,11 @@ const S = {
   presets: new Map(),   // name -> setup Map
   last: null,
   chosen: [],           // names of the selected sights
-  brush: null,          // the selected sight that a click on a rank assigns
   shown: null,          // the sight in the preview
-  ranks: new Map(),     // "country_usa_1" -> name of the sight it gets
+  slots: new Set(),     // the ranks to change, as "country_usa_1"
   edits: new Map(),     // setup key -> new value
   base: new Map(),      // setup key -> { value, mixed } as saved now
+  hud: new Map(),       // the most common setup, for the preview
   tab: 0,
   mode: 'day',
 };
@@ -52,7 +51,7 @@ async function load(files) {
       S.last = /uid:i64\s*=\s*(\d+)/.exec(C.toBin(await f.read()))?.[1] || S.last;
       continue;
     }
-    if (file === 'global.blk' && at === parts.length - 1 && !f.zip) {
+    if (file === 'global.blk' && at === parts.length - 1) {
       if (!/^\d*$/.test(uid)) continue; // "last" is the game's own copy
       const id = uid || 'production';
       const a = { uid: id, read: f.read, modified: f.modified, sights: S.accounts.get(id)?.sights || new Set(), picked: true, setups: new Map(), error: '' };
@@ -80,11 +79,11 @@ async function load(files) {
   }
   for (const [uid, name] of S.pending || []) S.accounts.get(uid)?.sights.add(name);
   if (S.last && accounts) for (const a of S.accounts.values()) a.picked = !a.error && (S.accounts.size === 1 || !S.accounts.has(S.last) || a.uid === S.last);
-  if (!S.accounts.size && !S.sights.size) { say('err', ['errNone']); return; }
+  if (!S.accounts.size) { say('err', ['errNone']); return; }
   document.body.classList.add('loaded');
   $('work').hidden = false;
-  $('paths').hidden = S.accounts.size > 0;
-  say(S.accounts.size ? 'note' : 'err', ['loaded', { a: accounts, s: sights }], ...(skipped ? [['skipped', { n: skipped }]] : []), ...(S.accounts.size ? [] : [['noChoice']]));
+  $('paths').hidden = true;
+  say('note', ['loaded', { a: accounts, s: sights }], ...(skipped ? [['skipped', { n: skipped }]] : []));
   renderAll();
 }
 
@@ -108,8 +107,7 @@ addEventListener('drop', (e) => {
   run(async () => load(await files));
 });
 $('pick').onclick = () => (window.showDirectoryPicker ? run(async () => load(await fromPicker())) : $('dirInput').click());
-$('pickFiles').onclick = () => $('fileInput').click();
-for (const id of ['dirInput', 'fileInput']) $(id).onchange = (e) => run(async () => { const list = await fromInput(e.target.files); e.target.value = ''; await load(list); });
+$('dirInput').onchange = (e) => run(async () => { const list = await fromInput(e.target.files); e.target.value = ''; await load(list); });
 $('paths').addEventListener('click', async (e) => {
   if (e.target.tagName !== 'BUTTON') return;
   await navigator.clipboard.writeText(e.target.closest('tr').querySelector('code').textContent);
@@ -131,28 +129,24 @@ const seen = new IntersectionObserver((list) => {
   }
 }, { root: $('sights'), rootMargin: '200px' });
 
-const tint = (name) => COLORS[S.chosen.indexOf(name) % COLORS.length] || '';
-const tinted = (node, name) => { node.style.setProperty('--c', tint(name)); return node; };
-
-function toggleSight(name) {
-  if (S.chosen.includes(name)) {
-    S.chosen = S.chosen.filter((n) => n !== name);
-    for (const [slot, n] of S.ranks) if (n === name) S.ranks.delete(slot);
-    if (S.brush === name) S.brush = S.chosen.at(-1) ?? null;
-  } else {
-    S.chosen.push(name);
-    S.brush = S.shown = name;
-  }
+function choose(names) {
+  S.chosen = names;
   markSights();
-  renderGrid();
-  retarget();
+  renderPreview();
+  renderReview();
+}
+function toggleSight(name) {
+  const on = !S.chosen.includes(name);
+  if (on) S.shown = name;
+  choose(on ? [...S.chosen, name] : S.chosen.filter((n) => n !== name));
 }
 function markSights() {
-  for (const b of document.querySelectorAll('[data-sight]')) { b.setAttribute('aria-pressed', S.chosen.includes(b.dataset.sight)); tinted(b, b.dataset.sight); }
+  for (const b of document.querySelectorAll('[data-sight]')) b.setAttribute('aria-pressed', S.chosen.includes(b.dataset.sight));
   $('chosen').textContent = T('selected', { n: S.chosen.length });
-  $('noSights').disabled = !S.chosen.length;
 }
-$('noSights').onclick = () => { S.chosen = []; S.brush = null; S.ranks.clear(); markSights(); renderGrid(); retarget(); };
+$('allSights').onclick = () => choose([...new Set([...S.chosen, ...sortedSights().map((s) => s.name)])]);
+$('noSights').onclick = () => choose([]);
+const sortedSights = () => [...S.sights.values()].sort((a, b) => a.name.localeCompare(b.name));
 
 function renderSights() {
   const q = $('find').value.trim().toLowerCase();
@@ -163,7 +157,7 @@ function renderSights() {
     return b;
   };
   const cards = [];
-  for (const s of [...S.sights.values()].sort((a, b) => a.name.localeCompare(b.name))) {
+  for (const s of sortedSights()) {
     if (!s.name.toLowerCase().includes(q)) continue;
     const c = el('canvas', { width: 320, height: 180 });
     c.dataset.name = s.name;
@@ -189,8 +183,11 @@ function renderPreview() {
   for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === S.mode);
   const s = S.sights.get(S.shown);
   $('viewName').textContent = S.shown === null ? T('preview') : label(S.shown);
-  const hud = new Map([...DEFAULTS.keys()].filter((k) => S.edits.has(k) || S.base.has(k)).map((k) => [k, value(k)]));
-  drawSight($('view'), s ? model(s) : null, { mode: S.mode, color: colorOf(SECTIONS[0].colors[0][1][MODES.indexOf(S.mode)]), hud });
+  // One real setup, because values mixed from several ranks can overlap.
+  const hud = new Map([...DEFAULTS].filter(([key]) => [...S.hud.keys(), ...S.edits.keys()].some((x) => x.split('/')[0] === key.split('/')[0])));
+  for (const part of [S.hud, S.edits]) for (const [key, v] of part) hud.set(key, v);
+  for (const key of [...hud.keys()]) if (!key.includes('/')) hud.delete(key);
+  drawSight($('view'), s ? model(s) : null, { mode: S.mode, color: colorOf(SECTIONS[0].colors[0][1][MODES.indexOf(S.mode)]), hud, reload: SECTIONS[S.tab].title === 'gunReady' });
 }
 
 // ---- settings ----
@@ -228,12 +225,21 @@ function control(key, name, kind, opacity) {
 
 /** What the selected ranks and accounts have saved now, and whether they differ. */
 function readBase() {
-  const count = new Map(), fromVehicles = vehicles() === 'update', slots = S.ranks.size ? [...S.ranks.keys()] : C.ALL_SLOTS;
+  const count = new Map(), fromVehicles = vehicles() === 'update', slots = S.slots.size ? [...S.slots] : C.ALL_SLOTS;
+  const kinds = new Map();
   let total = 0;
   for (const a of picked()) {
-    for (const slot of slots) { total++; if (a.setups.has(slot)) tally(count, a.setups.get(slot)); }
-    if (fromVehicles) for (const [n, m] of a.setups) if (S.ranks.has(C.unitSlot(n))) { total++; tally(count, m); }
+    for (const slot of slots) {
+      total++;
+      const m = a.setups.get(slot);
+      if (!m) continue;
+      tally(count, m);
+      const id = [...m].filter(([key]) => key.includes('/')).join();
+      kinds.set(id, { map: m, n: (kinds.get(id)?.n || 0) + 1 });
+    }
+    if (fromVehicles) for (const [n, m] of a.setups) if (S.slots.has(C.unitSlot(n))) { total++; tally(count, m); }
   }
+  S.hud = [...kinds.values()].sort((a, b) => b.n - a.n)[0]?.map || new Map();
   S.base = new Map([...count].map(([k, c]) => {
     const [v, n] = [...c].sort((x, y) => y[1] - x[1])[0];
     return [k, { value: v, mixed: n < total }];
@@ -263,7 +269,7 @@ function after() { renderTabs(); renderPreview(); renderReview(); }
 function renderTabs() {
   $('tabs').replaceChildren(...SECTIONS.map((sec, i) => {
     const n = keysOf(sec).filter((k) => S.edits.has(k)).length;
-    const b = el('button', { type: 'button', onclick: () => { S.tab = i; renderTabs(); renderPane(); } }, T(sec.title), ...(n ? [el('i', { textContent: n })] : []));
+    const b = el('button', { type: 'button', onclick: () => { S.tab = i; renderTabs(); renderPane(); renderPreview(); } }, T(sec.title), ...(n ? [el('i', { textContent: n })] : []));
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', S.tab === i);
     return b;
@@ -323,22 +329,15 @@ const sortedAccounts = () => [...S.accounts.values()].sort((a, b) => (b.uid === 
 const picked = () => sortedAccounts().filter((a) => a.picked && !a.error);
 
 function paint(list, on) {
-  for (const slot of list) if (on) S.ranks.set(slot, S.brush); else S.ranks.delete(slot);
+  for (const slot of list) S.slots[on ? 'add' : 'delete'](slot);
+  markCells();
 }
 const cells = new Map();
 function markCells() {
-  for (const [slot, b] of cells) {
-    const name = S.ranks.get(slot), on = name !== undefined;
-    b.setAttribute('aria-pressed', on);
-    b.style.setProperty('--c', on ? tint(name) : '');
-    b.title = `${slotText(slot)}: ${on ? label(name) : T('notChanged')}`;
-    b.setAttribute('aria-label', b.title);
-  }
+  for (const [slot, b] of cells) b.setAttribute('aria-pressed', S.slots.has(slot));
 }
 function flip(list) {
-  if (S.brush === null) return;
-  paint(list, !list.every((s) => S.ranks.get(s) === S.brush));
-  markCells();
+  paint(list, !list.every((s) => S.slots.has(s)));
   retarget();
 }
 
@@ -347,15 +346,14 @@ let drag = null;
 const place = (slot) => { const [, n, r] = /^country_(\w+)_(\d)$/.exec(slot); return [C.NATIONS.findIndex(([x]) => x === n), +r]; };
 function dragTo(slot) {
   const [r1, c1] = place(drag.from), [r2, c2] = place(slot);
-  S.ranks = new Map(drag.before);
+  S.slots = new Set(drag.before);
   paint(C.ALL_SLOTS.filter((s) => { const [r, c] = place(s); return (r - r1) * (r - r2) <= 0 && (c - c1) * (c - c2) <= 0; }), drag.on);
-  markCells();
 }
 $('grid').addEventListener('pointerdown', (e) => {
   const slot = e.target.dataset.slot;
-  if (!slot || S.brush === null || e.button) return;
+  if (!slot || e.button) return;
   e.preventDefault();
-  drag = { from: slot, before: new Map(S.ranks), on: S.ranks.get(slot) !== S.brush };
+  drag = { from: slot, before: new Set(S.slots), on: !S.slots.has(slot) };
   dragTo(slot);
 });
 addEventListener('pointermove', (e) => {
@@ -366,33 +364,25 @@ addEventListener('pointermove', (e) => {
 for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (drag) { drag = null; retarget(); } });
 
 function renderGrid() {
-  const n = S.chosen.length;
-  $('gridHelp').textContent = T(!n ? 'needSight' : n === 1 ? 'gridOne' : 'gridMany');
-  $('brushes').replaceChildren(...S.chosen.map((name) => {
-    const b = tinted(el('button', { type: 'button', onclick: () => { S.brush = S.shown = name; renderGrid(); renderPreview(); } }, tinted(el('span', { className: 'dot' }), name), label(name)), name);
-    b.setAttribute('aria-pressed', S.brush === name);
-    return b;
-  }), ...(n > 1 ? [el('button', { type: 'button', textContent: T('spread'), onclick: () => { C.ALL_SLOTS.forEach((s, i) => S.ranks.set(s, S.chosen[i % n])); markCells(); retarget(); } })] : []));
   cells.clear();
-  const head = el('tr', {}, el('th'), ...C.RANKS.map((r) => el('th', {}, el('button', { type: 'button', className: 'top', textContent: roman(r), title: T('slot', { nation: T('allNations'), r: roman(r) }), disabled: !n, onclick: () => flip(C.ALL_SLOTS.filter((s) => s.endsWith('_' + r))) }))));
+  const head = el('tr', {}, el('th'), ...C.RANKS.map((r) => el('th', {}, el('button', { type: 'button', className: 'top', textContent: roman(r), title: T('slot', { nation: T('allNations'), r: roman(r) }), onclick: () => flip(C.ALL_SLOTS.filter((s) => s.endsWith('_' + r))) }))));
   $('grid').replaceChildren(head, ...C.NATIONS.map(([id]) => el('tr', {},
-    el('td', {}, el('button', { type: 'button', className: 'name', textContent: T(id), disabled: !n, onclick: () => flip(C.ALL_SLOTS.filter((s) => s.startsWith(`country_${id}_`))) })),
+    el('td', {}, el('button', { type: 'button', className: 'name', textContent: T(id), onclick: () => flip(C.ALL_SLOTS.filter((s) => s.startsWith(`country_${id}_`))) })),
     ...C.RANKS.map((r) => {
       const td = el('td');
       if (!C.hasSlot(id, r)) return td;
       const slot = `country_${id}_${r}`;
       // The pointer events above handle the mouse. A click without one is the keyboard.
-      const b = el('button', { type: 'button', textContent: roman(r), className: 'cellb', disabled: !n, onclick: (e) => { if (e.detail === 0) flip([slot]); } });
+      const b = el('button', { type: 'button', textContent: roman(r), className: 'cellb', ariaLabel: slotText(slot), onclick: (e) => { if (e.detail === 0) flip([slot]); } });
       b.dataset.slot = slot;
       cells.set(slot, b);
       td.append(b);
       return td;
     }))));
-  $('allSlots').disabled = $('noSlots').disabled = !n;
   markCells();
 }
-$('allSlots').onclick = () => { paint(C.ALL_SLOTS, true); markCells(); retarget(); };
-$('noSlots').onclick = () => { S.ranks.clear(); markCells(); retarget(); };
+$('allSlots').onclick = () => { paint(C.ALL_SLOTS, true); retarget(); };
+$('noSlots').onclick = () => { paint(C.ALL_SLOTS, false); retarget(); };
 
 const vehicles = () => document.querySelector('input[name=veh]:checked').value;
 $('vehicles').addEventListener('change', () => retarget());
@@ -408,12 +398,12 @@ for (const [id, on] of [['allAcc', true], ['noAcc', false]]) $(id).onclick = () 
 
 // ---- result ----
 
-const change = () => ({ ranks: S.ranks, fields: S.edits, vehicles: vehicles() });
-const newSights = (a) => [...new Set(S.ranks.values())].filter((n) => S.sights.has(n) && !a.sights.has(n));
+const change = () => ({ slots: S.slots, sights: S.chosen, fields: S.edits, vehicles: vehicles() });
+const newSights = (a) => S.chosen.filter((n) => S.sights.has(n) && !a.sights.has(n));
 
 /** For example "USA I–III, V; Japan I–VIII". */
-function ranksText(name) {
-  const mine = new Set(C.ALL_SLOTS.filter((s) => S.ranks.get(s) === name));
+function ranksText() {
+  const mine = S.slots;
   if (mine.size === C.ALL_SLOTS.length) return T('everywhere');
   return C.NATIONS.map(([id]) => {
     const runs = [];
@@ -443,21 +433,20 @@ let timer, turn = 0;
 function renderReview() { clearTimeout(timer); timer = setTimeout(() => run(review), 60); }
 async function review() {
   const mine = ++turn, acc = picked(), ch = change();
+  const missing = !S.accounts.size ? 'needFolder' : !S.chosen.length ? 'needSight' : !S.slots.size ? 'needRanks' : !acc.length ? 'needAccount' : '';
   let ranks = 0, tanks = 0, copies = 0, unknown = 0, hit = 0;
-  for (const a of acc) {
+  for (const a of missing ? [] : acc) {
     a.bin ??= C.toBin(await a.read());
     const { stats: s, touched } = C.applyChange(a.bin, ch), add = newSights(a).length;
     ranks += s.changed + s.created; tanks += s.vehiclesChanged + s.vehiclesRemoved; unknown += s.vehiclesUnknown; copies += add;
     hit += touched || add > 0;
   }
   if (mine !== turn) return;
-  const missing = !S.accounts.size ? 'needFolder' : !S.chosen.length ? 'needSight' : !S.ranks.size ? 'needRanks' : !acc.length ? 'needAccount' : '';
   if (missing) $('summary').replaceChildren(el('p', { textContent: T(missing) }));
   else {
-    const used = S.chosen.filter((n) => [...S.ranks.values()].includes(n)), idle = S.chosen.filter((n) => !used.includes(n));
     const rows = [
-      ['sumSights', [...used.map((n) => el('div', {}, tinted(el('span', { className: 'dot' }), n), ' ', el('b', { textContent: label(n) }), el('div', { textContent: ranksText(n) }))),
-        ...(idle.length ? [el('div', { className: 'bad', textContent: T('idle', { list: idle.map(label).join(', ') }) })] : [])]],
+      ['sights', [el('div', { textContent: `${S.chosen.map(label).join(', ')} (${S.chosen.length})` }), ...(S.chosen.length > 1 ? [el('div', { className: 'dim', textContent: T('multi', { first: label(S.chosen[0]) }) })] : [])]],
+      ['ranks', [ranksText()]],
       ['settings', S.edits.size ? SECTIONS.filter((x) => keysOf(x).some((k) => S.edits.has(k))).map(settingsText) : [T('noEdits')]],
       ['accounts', [`${acc.map((a) => a.uid).join(', ')} (${acc.length})`]],
       ['ownSight', [T('veh_' + vehicles()) + (vehicles() === 'keep' ? '' : ` (${tanks})`), ...(unknown ? [el('div', { textContent: T('unknown', { n: unknown }) })] : [])]],

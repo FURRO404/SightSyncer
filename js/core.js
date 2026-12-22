@@ -132,17 +132,18 @@ export const sightOf = (map) => utf8(unquote(map.get('crosshair:t')));
 
 /**
  * Apply one change to one account.
- *   ranks:    Map of "country_usa_1" style names to the sight they get.
+ *   slots:    Set of "country_usa_1" style names to change.
+ *   sights:   names of the chosen sights. A setup that uses one of them keeps it. Any other gets the first.
  *   fields:   Map of setup keys to value text, written to the same setups. The rest of a setup stays.
  *   vehicles: 'keep', 'update' or 'remove' for the setups of single vehicles of those ranks.
  */
-export function applyChange(bin, { ranks, fields = new Map(), vehicles = 'keep' }) {
+export function applyChange(bin, { slots, sights, fields = new Map(), vehicles = 'keep' }) {
   const doc = openSettings(bin);
   const stats = { changed: 0, created: 0, same: 0, vehiclesChanged: 0, vehiclesRemoved: 0, vehiclesKept: 0, vehiclesUnknown: 0 };
   const seen = new Set(), next = [];
-  const merge = (map, slot) => {
+  const merge = (map) => {
     const out = new Map(map);
-    out.set('crosshair:t', `"${binOf(ranks.get(slot))}"`);
+    if (!map.has('crosshair:t') || !sights.includes(sightOf(map))) out.set('crosshair:t', `"${binOf(sights[0])}"`);
     for (const [k, v] of fields) out.set(k, v);
     return out;
   };
@@ -154,22 +155,22 @@ export function applyChange(bin, { ranks, fields = new Map(), vehicles = 'keep' 
     if (isSlot) seen.add(slot);
     if (!isSlot && !slot && vehicles !== 'keep') stats.vehiclesUnknown++;
     const old = setupOf(setup);
-    const hit = ranks.has(slot);
+    const hit = slots.has(slot);
     if (!hit || (!isSlot && vehicles === 'keep')) {
       if (hit) stats.vehiclesKept++;
       next.push(setup);
       continue;
     }
     if (!isSlot && vehicles === 'remove') { stats.vehiclesRemoved++; continue; }
-    const now = merge(old, slot);
+    const now = merge(old);
     if (!differs(old, now)) { stats.same++; next.push(setup); continue; }
     stats[isSlot ? 'changed' : 'vehiclesChanged']++;
     next.push({ name: setup.name, raw: writeSetup(setup.name, now) });
   }
-  for (const slot of ranks.keys()) {
+  for (const slot of slots) {
     if (seen.has(slot)) continue;
     stats.created++;
-    next.push({ name: slot, raw: writeSetup(slot, merge(new Map(), slot)) });
+    next.push({ name: slot, raw: writeSetup(slot, merge(new Map())) });
   }
   const touched = stats.changed + stats.created + stats.vehiclesChanged + stats.vehiclesRemoved > 0;
   return { text: touched ? closeSettings(doc, next) : bin, touched, stats };
