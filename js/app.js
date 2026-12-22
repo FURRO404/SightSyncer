@@ -227,8 +227,14 @@ const hex = (v) => '#' + v.split(',').slice(0, 3).map((n) => Math.max(0, Math.mi
 const alpha = (v) => Number(v.split(',')[3] ?? 255);
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ');
 
+/** "Default – Off" for a setting that is not saved, "Mixed" when the ranks differ, else nothing. */
+function unsaved(key, text = '') {
+  const base = S.base.get(key), word = T('standard');
+  return base ? (base.mixed ? T('mixed') : '') : text && text !== word ? `${word} – ${text}` : word;
+}
+
 function control(key, name, kind, opacity) {
-  const v = value(key), set = (x) => { S.edits.set(key, x); edited(key); };
+  const v = value(key), set = (x) => { if (x === '') S.edits.delete(key); else S.edits.set(key, x); edited(key); };
   if (kind === 'color') {
     const col = el('input', { type: 'color', value: hex(v), ariaLabel: name });
     if (!opacity) { col.oninput = () => set(`${rgb(col.value)}, 255`); return [col]; }
@@ -244,13 +250,16 @@ function control(key, name, kind, opacity) {
     return ['X', X, 'Y', Y];
   }
   if (kind === 'int') {
-    const n = el('input', { type: 'number', step: 1, value: v, ariaLabel: name, onchange: () => set(String(Math.round(+n.value || 0))) });
+    // Empty while nothing is set, so that typing the default counts as an edit.
+    const known = S.edits.has(key) || (S.base.has(key) && !S.base.get(key).mixed);
+    const n = el('input', { type: 'number', step: 1, value: known ? v : '', placeholder: v, ariaLabel: name, onchange: () => set(n.value === '' ? '' : String(Math.round(+n.value || 0))) });
     return [n];
   }
   const opts = kind === 'bool' ? [['yes', 'on'], ['no', 'off']] : [...kind];
   if (!opts.some(([o]) => o === v)) opts.push([v, C.unquote(v) || 'standard']);
-  const s = el('select', { ariaLabel: name, onchange: () => set(s.value) }, ...opts.map(([o, t]) => el('option', { value: o, textContent: T(t) })));
-  s.value = v;
+  const hint = unsaved(key, T(opts.find(([o]) => o === v)[1]));
+  const s = el('select', { ariaLabel: name, onchange: () => set(s.value) }, ...(hint ? [el('option', { value: '', textContent: hint })] : []), ...opts.map(([o, t]) => el('option', { value: o, textContent: T(t) })));
+  s.value = hint && !S.edits.has(key) ? '' : v;
   return [s];
 }
 
@@ -288,11 +297,10 @@ const states = new Map();
 function showState(key) {
   const { box, note } = states.get(key) || {};
   if (!box) return;
-  const base = S.base.get(key), on = S.edits.has(key);
+  const on = S.edits.has(key);
   box.classList.toggle('edited', on);
   if (on) note.replaceChildren(el('button', { type: 'button', textContent: T('undo'), onclick: () => { S.edits.delete(key); renderPane(); after(); } }));
-  else if (base && !base.mixed) note.replaceChildren();
-  else note.replaceChildren(T(base ? 'mixed' : 'unset') + ' ', el('button', { type: 'button', textContent: T('useThis'), onclick: () => { S.edits.set(key, value(key)); edited(key); } }));
+  else note.replaceChildren(box.querySelector('select') ? '' : unsaved(key)); // a list shows it itself
 }
 function edited(key) { showState(key); after(); }
 function after() { renderTabs(); renderPreview(); renderReview(); }
