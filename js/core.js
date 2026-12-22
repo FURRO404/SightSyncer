@@ -40,11 +40,11 @@ function matchBlocks(lines) {
     if (m) {
       if (m[2]) end.set(i, i); else stack.push(i);
     } else if (line.trim() === '}') {
-      if (!stack.length) throw new Error('The braces in this settings file do not match.');
+      if (!stack.length) throw new Error('errBraces');
       end.set(stack.pop(), i);
     }
   });
-  if (stack.length) throw new Error('The braces in this settings file do not match.');
+  if (stack.length) throw new Error('errBraces');
   return end;
 }
 
@@ -68,7 +68,7 @@ export function openSettings(bin) {
   for (const name of SECTION) {
     const hit = childrenOf(lines, ends, from, to).find((c) => c.name === name);
     if (!hit) {
-      if (name !== 'tankSightSettings') throw new Error('No customSettings block. Log in to this account in game once, then try again.');
+      if (name !== 'tankSightSettings') throw new Error('errNoSettings');
       break;
     }
     if (name === 'tankSightSettings') section = hit; else parent = hit;

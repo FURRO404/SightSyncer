@@ -1,5 +1,5 @@
 // Turns dropped folders, picked folders and ZIP files into one list of
-// { path, read(), dir, root }. dir and root are set only when the browser can write back.
+// { path, modified, read() }.
 import { readZip } from './zip.js';
 
 const SKIP = /^(\.game_logs|cache|content(\.hq)?|levels|replays|sound|ui|patch|downloads|compiledshaders|linux64|win64|userskins)$/i;
@@ -7,11 +7,11 @@ const WANT = /\.(blk|zip)$/i;
 
 const fromFile = (path, file) => ({ path, modified: file.lastModified, read: async () => new Uint8Array(await file.arrayBuffer()) });
 
-async function walkHandle(dir, path, root, out) {
+async function walkHandle(dir, path, out) {
   for await (const h of dir.values()) {
-    if (h.kind === 'directory') { if (!SKIP.test(h.name)) await walkHandle(h, `${path}${h.name}/`, root, out); } else if (WANT.test(h.name)) {
+    if (h.kind === 'directory') { if (!SKIP.test(h.name)) await walkHandle(h, `${path}${h.name}/`, out); } else if (WANT.test(h.name)) {
       out.push({
-        path: path + h.name, dir, root, modified: (await h.getFile()).lastModified,
+        path: path + h.name, modified: (await h.getFile()).lastModified,
         read: async () => new Uint8Array(await (await h.getFile()).arrayBuffer()),
       });
     }
@@ -51,7 +51,7 @@ export async function fromDrop(data) {
     const h = await handle;
     if (h?.kind === 'directory') {
       const got = [];
-      try { await walkHandle(h, h.name + '/', h, got); out.push(...got); continue; } catch { /* read-only way below */ }
+      try { await walkHandle(h, h.name + '/', got); out.push(...got); continue; } catch { /* the older way below */ }
     }
     if (entry) await walkEntry(entry, '', out);
   }
@@ -61,14 +61,8 @@ export async function fromDrop(data) {
 export async function fromPicker() {
   const h = await window.showDirectoryPicker({ id: 'saves', mode: 'read' });
   const out = [];
-  await walkHandle(h, h.name + '/', h, out);
+  await walkHandle(h, h.name + '/', out);
   return unpack(out);
 }
 
 export const fromInput = (files) => unpack([...files].filter((f) => WANT.test(f.name)).map((f) => fromFile(f.webkitRelativePath || f.name, f)));
-
-export async function writeFile(dir, name, bytes) {
-  const w = await (await dir.getFileHandle(name, { create: true })).createWritable();
-  await w.write(bytes);
-  await w.close();
-}

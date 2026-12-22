@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Apply custom War Thunder tank sights and their colors to any mix of nations, ranks and accounts. Runs in your browser.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src http://127.0.0.1:47811; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>SightSyncer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23e8b04a' stroke-width='3'%3E%3Ccircle cx='16' cy='16' r='10'/%3E%3Cpath d='M16 1v11M16 20v11M1 16h11M20 16h11'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -12,65 +12,66 @@
 </head>
 <body>
 <main>
-<header><h1>SightSyncer</h1><a href="https://github.com/FURRO404/SightSyncer">Source on GitHub</a></header>
+<header><h1>SightSyncer</h1><select id="lang" aria-label="Language"></select><a href="https://github.com/FURRO404/SightSyncer">GitHub</a></header>
 
 <div id="drop">
-  <b>Drag your War Thunder <code>Saves</code> folder here</b>
-  <span>It holds the sights and sight settings of every account on this PC. Everything stays in your browser. Nothing is uploaded.</span>
-  <span>Close War Thunder before you apply anything. The game overwrites these settings while it runs.</span>
-  <p><button type="button" id="pick">Choose folder</button> <button type="button" id="pickFiles">Add sights (.blk or .zip)</button></p>
+  <b data-t="drag"></b>
+  <span data-t="intro"></span>
+  <span data-t="closeFirst"></span>
+  <p><button type="button" id="pick" data-t="pick"></button> <button type="button" id="pickFiles" data-t="addSights"></button></p>
   <input type="file" id="dirInput" webkitdirectory hidden><input type="file" id="fileInput" accept=".blk,.zip" multiple hidden>
 </div>
-<section id="helper" class="panel" hidden><div class="head"><h2>Save straight into the game</h2><button type="button" id="connect" class="main">Connect</button></div>
-<p>This browser does not let a page save into a folder. Run this small helper in a terminal, then press Connect. It finds the folder by itself.</p>
-<p class="cmd"><code>curl -fsSLO https://furro404.github.io/SightSyncer/helper.py &amp;&amp; python3 helper.py</code> <button type="button">Copy</button></p>
-<p class="dim small">It needs Python 3 and works only on this computer. <a href="helper.py">Read the code</a>. Or open this page in Chrome or Edge, which can save without it.</p></section>
-<p id="live" class="ok" hidden></p>
 <p id="err" role="alert"></p><p id="note" role="status"></p>
 
-<section id="paths" class="panel"><h2>Where is the folder?</h2>
-<p class="dim">Copy a path, paste it into the address bar of your file manager, and press Enter. Drag the <code>Saves</code> folder from there. On Linux, press Ctrl+H to show hidden folders.</p>
+<section id="paths" class="panel"><h2 data-t="where"></h2>
+<p class="dim" data-t="copyHelp"></p>
 <table>
-<tr><td>Windows</td><td><code>%USERPROFILE%\Documents\My Games\WarThunder</code></td><td><button type="button">Copy</button></td></tr>
-<tr><td>Linux</td><td><code>~/.config/WarThunder</code></td><td><button type="button">Copy</button></td></tr>
-<tr><td>Linux, Flatpak Steam</td><td><code>~/.var/app/com.valvesoftware.Steam/.config/WarThunder</code></td><td><button type="button">Copy</button></td></tr>
+<tr><td>Windows</td><td><code>%USERPROFILE%\Documents\My Games\WarThunder</code></td><td><button type="button" data-t="copy"></button></td></tr>
+<tr><td>Linux</td><td><code>~/.config/WarThunder</code></td><td><button type="button" data-t="copy"></button></td></tr>
+<tr><td>Linux, Flatpak Steam</td><td><code>~/.var/app/com.valvesoftware.Steam/.config/WarThunder</code></td><td><button type="button" data-t="copy"></button></td></tr>
 </table></section>
 
 <div id="work" hidden>
-<section class="panel"><div class="head"><h2>1. Choose sights</h2><span id="chosen" class="dim"></span><button type="button" id="noSights">Clear</button><input type="search" id="find" placeholder="Search" aria-label="Search sights"></div>
-  <p class="dim">Select one or more.</p>
+<section class="panel"><div class="head"><h2 data-t="s1"></h2><span id="chosen" class="dim"></span><button type="button" id="noSights" data-t="clear"></button><input type="search" id="find" data-label="search"></div>
+  <p class="dim" data-t="selectHelp"></p>
   <div class="cols"><div><div id="sights"></div>
-    <details id="builtin"><summary>Sights built into the game</summary><div id="builtins"></div></details></div>
-  <div><div class="head"><h3 id="viewName">Preview</h3><div id="modes" class="seg"></div></div>
+    <details id="builtin"><summary data-t="builtin"></summary><div id="builtins"></div></details></div>
+  <div><div class="head"><h3 id="viewName"></h3><div id="modes" class="seg"></div></div>
     <canvas id="view" width="1280" height="720"></canvas>
-    <p class="dim small">Approximate. The range marks depend on the gun and the shell in game.</p></div></div></section>
+    <p class="dim small" data-t="approx"></p></div></div></section>
 
-<section class="panel"><div class="head"><h2>2. Set up the selected sights</h2>
-  <label class="inline">Copy from <select id="source"></select></label>
-  <button type="button" id="undoAll">Undo all edits</button></div>
-  <p class="dim">Edits apply to every sight you selected. What you do not edit stays as it is in game.</p>
-  <div id="settings"><div id="tabs" role="tablist" aria-label="Setting categories"></div><div id="pane" role="tabpanel"></div></div></section>
+<section class="panel"><div class="head"><h2 data-t="s2"></h2>
+  <label class="inline"><span data-t="copyFrom"></span> <select id="source"></select></label>
+  <button type="button" id="undoAll" data-t="undoAll"></button></div>
+  <p class="dim" data-t="editHelp"></p>
+  <div id="settings"><div id="tabs" role="tablist" data-label="settings"></div><div id="pane" role="tabpanel"></div></div></section>
 
 <div class="cols two">
-  <section class="panel"><div class="head"><h2>3. Choose nations and ranks</h2><button type="button" id="allSlots">All</button><button type="button" id="noSlots">None</button></div>
+  <section class="panel"><div class="head"><h2 data-t="s3"></h2><button type="button" id="allSlots" data-t="all"></button><button type="button" id="noSlots" data-t="none"></button></div>
     <p class="dim" id="gridHelp"></p>
     <div id="brushes"></div>
     <div class="scroll"><table id="grid"></table></div>
-    <fieldset id="vehicles"><legend>Tanks that have their own sight</legend>
-      <label class="tick"><input type="radio" name="veh" value="keep" checked> Leave them alone</label>
-      <label class="tick"><input type="radio" name="veh" value="update"> Change them too</label>
-      <label class="tick"><input type="radio" name="veh" value="remove"> Reset them, so they use the sight of their rank</label></fieldset></section>
-  <section class="panel"><div class="head"><h2>4. Choose accounts</h2><button type="button" id="allAcc">All</button><button type="button" id="noAcc">None</button></div>
+    <fieldset id="vehicles"><legend data-t="ownSight"></legend>
+      <label class="tick"><input type="radio" name="veh" value="keep" checked> <span data-t="veh_keep"></span></label>
+      <label class="tick"><input type="radio" name="veh" value="update"> <span data-t="veh_update"></span></label>
+      <label class="tick"><input type="radio" name="veh" value="remove"> <span data-t="veh_remove"></span></label></fieldset></section>
+  <section class="panel"><div class="head"><h2 data-t="s4"></h2><button type="button" id="allAcc" data-t="all"></button><button type="button" id="noAcc" data-t="none"></button></div>
     <div id="accounts"></div></section>
 </div>
 
-<section class="panel" id="review"><div class="head"><h2>5. Check and apply</h2></div>
-  <div id="summary"></div><p id="warn"><b>Close War Thunder first.</b> The game overwrites these settings while it runs.</p>
-  <div class="actions"><button type="button" id="apply" class="main">Apply</button><button type="button" id="cancel" hidden>Cancel</button><button type="button" id="zip">Download ZIP instead</button></div>
-  <p class="dim small" id="how"></p></section>
+<section class="panel" id="review"><div class="head"><h2 data-t="s5"></h2></div>
+  <div id="summary"></div>
+  <h3 data-t="howTitle"></h3>
+  <ol id="steps">
+    <li data-t="closeFirst"></li>
+    <li><button type="button" id="zip" class="main" data-t="download"></button></li>
+    <li data-t="extract"></li>
+    <li data-t="startGame"></li>
+  </ol>
+  <p class="dim small" data-t="restore"></p></section>
 </div>
 
-<footer class="dim">Open source under the MIT license. Not affiliated with Gaijin Entertainment.</footer>
+<footer class="dim" data-t="footer"></footer>
 </main>
 </body>
 </html>
