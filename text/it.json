@@ -154,5 +154,5 @@
  "cleanUp": "Elimina lo ZIP e la cartella SightSyncer-… rimasta.",
  "setInGame": "Imposta nel gioco",
  "keepSight": "Nessun mirino viene cambiato, cambiano solo le impostazioni.",
- "ownToo": "{n}. Ricevono anche questo mirino e le impostazioni."
+ "ownToo": "{n}. Ricevono lo stesso mirino, gli stessi colori e le stesse impostazioni del loro rango."
 }

@@ -157,5 +157,5 @@
  "cleanUp": "ZIP dosyasını ve geriye kalan SightSyncer-… klasörünü sil.",
  "setInGame": "Oyunda ayarla",
  "keepSight": "Hiçbir nişangah değişmez, yalnızca ayarlar değişir.",
- "ownToo": "{n}. Onlar da bu nişangahı ve ayarları alır."
+ "ownToo": "{n}. Seviyeleriyle aynı nişangahı, renkleri ve ayarları alırlar."
 }

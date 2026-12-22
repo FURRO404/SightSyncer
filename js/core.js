@@ -135,7 +135,8 @@ export const sightOf = (map) => utf8(unquote(map.get('crosshair:t')));
  *   slots:    Set of "country_usa_1" style names to change.
  *   sight:    the sight they switch to, or null to leave the choice of sight alone.
  *   fields:   Map of setup keys to value text, written to the same setups. The rest of a setup stays.
- * In game, a tank's own setup beats the one of its rank. So such a tank gets the same change.
+ * In game, a tank's own setup beats the one of its rank. So with a sight, such a tank gets
+ * a copy of the whole setup of its rank. Without a sight it gets the fields and keeps the rest.
  */
 export function applyChange(bin, { slots, sight = null, fields = new Map() }) {
   const doc = openSettings(bin);
@@ -151,13 +152,15 @@ export function applyChange(bin, { slots, sight = null, fields = new Map() }) {
   };
   const differs = (a, b) => a.size !== b.size || [...b].some(([k, v]) => a.get(k) !== v);
 
+  const ranks = new Map(doc.setups.filter((s) => slots.has(s.name)).map((s) => [s.name, setupOf(s)]));
   for (const setup of doc.setups) {
     const isRank = setup.name.startsWith('country_'), slot = isRank ? setup.name : unitSlot(setup.name);
     if (isRank) seen.add(slot);
     // The rank of a tank that is newer than data.js is not known.
     const hit = slots.has(slot) || (!isRank && !slot && everything);
     if (!isRank && !slot && !everything && work) stats.unknown++;
-    const old = setupOf(setup), now = hit && work ? merge(old) : old;
+    const old = setupOf(setup), from = !isRank && slot && sight !== null ? ranks.get(slot) || new Map() : old;
+    const now = hit && work ? merge(from) : old;
     if (!differs(old, now)) { next.push(setup); continue; }
     stats[isRank ? 'changed' : 'tanks']++;
     next.push({ name: setup.name, raw: writeSetup(setup.name, now) });

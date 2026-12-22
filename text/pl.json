@@ -157,5 +157,5 @@
  "cleanUp": "Usuń ZIP i pozostały folder SightSyncer-….",
  "setInGame": "Ustaw w grze",
  "keepSight": "Żaden celownik się nie zmienia, tylko ustawienia.",
- "ownToo": "{n}. One też dostaną ten celownik i ustawienia."
+ "ownToo": "{n}. Dostaną ten sam celownik, kolory i ustawienia co ich ranga."
 }

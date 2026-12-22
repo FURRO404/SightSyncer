@@ -28,7 +28,7 @@ The ZIP also holds a dated backup of each settings file, `global.blk.bak-...`. T
 
 ## Why the Saves folder and not UserSights
 
-`UserSights` holds only the sight files. The choice of sight and the colors are in `Saves/<account>/production/global.blk`, in the `tankSightSettings` block. A name like `country_usa_1` covers all tanks of that nation and rank. A tank name covers one tank, and that tank then ignores the setup for its rank. Such a tank gets the same sight and edited settings as its rank.
+`UserSights` holds only the sight files. The choice of sight and the colors are in `Saves/<account>/production/global.blk`, in the `tankSightSettings` block. A name like `country_usa_1` covers all tanks of that nation and rank. A tank name covers one tank, and that tank then ignores the setup for its rank. With a sight **Set in game**, such a tank gets a copy of the whole setup of its rank, so it looks the same.
 
 ## One or several sights
 

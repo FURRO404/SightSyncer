@@ -156,5 +156,5 @@
  "cleanUp": "Exclua o ZIP e a pasta SightSyncer-… que sobrou.",
  "setInGame": "Ativar no jogo",
  "keepSight": "Nenhuma mira é trocada, só as configurações mudam.",
- "ownToo": "{n}. Eles também recebem esta mira e as configurações."
+ "ownToo": "{n}. Eles recebem a mesma mira, cores e configurações do seu nível."
 }

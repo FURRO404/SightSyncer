@@ -157,5 +157,5 @@
  "cleanUp": "Smaž ZIP a zbylou složku SightSyncer-….",
  "setInGame": "Nastavit ve hře",
  "keepSight": "Žádný zaměřovač se nemění, mění se jen nastavení.",
- "ownToo": "{n}. Také dostanou tento zaměřovač a nastavení."
+ "ownToo": "{n}. Dostanou stejný zaměřovač, barvy a nastavení jako jejich úroveň."
 }

@@ -141,5 +141,5 @@
  "cleanUp": "Töröld a ZIP-et és a megmaradt SightSyncer-… mappát.",
  "setInGame": "Beállítás a játékban",
  "keepSight": "Egyik célzóka sem változik, csak a beállítások.",
- "ownToo": "{n}. Ezek is megkapják ezt a célzókát és a beállításokat."
+ "ownToo": "{n}. Ugyanazt a célzókát, színeket és beállításokat kapják, mint a rangjuk."
 }

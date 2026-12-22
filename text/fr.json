@@ -160,5 +160,5 @@
  "cleanUp": "Supprimez le ZIP et le dossier SightSyncer-… restant.",
  "setInGame": "Activer en jeu",
  "keepSight": "Aucun viseur n'est changé, seuls les réglages changent.",
- "ownToo": "{n}. Ils reçoivent aussi ce viseur et les réglages."
+ "ownToo": "{n}. Ils reçoivent le même viseur, les mêmes couleurs et réglages que leur rang."
 }

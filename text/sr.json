@@ -141,5 +141,5 @@
  "cleanUp": "Obriši ZIP i preostalu fasciklu SightSyncer-….",
  "setInGame": "Postavi u igri",
  "keepSight": "Nijedan nišan se ne menja, menjaju se samo podešavanja.",
- "ownToo": "{n}. I oni dobijaju ovaj nišan i podešavanja."
+ "ownToo": "{n}. Dobijaju isti nišan, boje i podešavanja kao njihov rang."
 }

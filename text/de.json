@@ -154,5 +154,5 @@
  "cleanUp": "Lösche das ZIP und den übrig gebliebenen Ordner SightSyncer-….",
  "setInGame": "Im Spiel einstellen",
  "keepSight": "Kein Visier wird gewechselt, nur die Einstellungen ändern sich.",
- "ownToo": "{n}. Sie bekommen ebenfalls dieses Visier und die Einstellungen."
+ "ownToo": "{n}. Sie bekommen dasselbe Visier, dieselben Farben und Einstellungen wie ihr Rang."
 }

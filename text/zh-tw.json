@@ -167,5 +167,5 @@
  "cleanUp": "刪除 ZIP 和剩下的 SightSyncer-… 資料夾。",
  "setInGame": "在遊戲中啟用",
  "keepSight": "不切換瞄具，只變更設定。",
- "ownToo": "{n}。它們也會使用此瞄具和設定。"
+ "ownToo": "{n}。它們會使用與所屬等級相同的瞄具、顏色和設定。"
 }

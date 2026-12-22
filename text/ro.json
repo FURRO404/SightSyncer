@@ -139,5 +139,5 @@
  "cleanUp": "Șterge ZIP-ul și dosarul SightSyncer-… rămas.",
  "setInGame": "Setează în joc",
  "keepSight": "Niciun vizor nu se schimbă, doar setările.",
- "ownToo": "{n}. Primesc și ele acest vizor și setările."
+ "ownToo": "{n}. Primesc același vizor, aceleași culori și setări ca rangul lor."
 }
