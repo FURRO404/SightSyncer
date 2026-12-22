@@ -126,10 +126,10 @@
  "sights": "Nişangahlar",
  "ranks": "Seviyeler",
  "gridHelp": "Değiştirilecek seviyelere tıkla veya üzerlerinden sürükle. Tüm satır veya sütun için bir ülkeye ya da seviye numarasına tıkla.",
- "multi": "Ayarlar seçilen tüm nişangahlara uygulanır. Hiçbir seviyenin nişangahı değişmez. Daha sonra oyunda birini seç, ayarlar kalır.",
+ "multi": "Seçilen diğer nişangahları oyunda aynı ayarlarla seçebilirsin.",
  "ownKept": "{n}. Yalnızca ayarları değişir, nişangahları kalır.",
  "size": "Boyut",
- "single": "Seçilen seviyeler bu nişangaha geçer.",
+ "single": "Oyunu başlattığında {sight} zaten ayarlı olur.",
  "live": "WT Live'dan nişangah ekle",
  "liveHelp": "İstediğin gönderilere tıkla veya bir ya da daha fazla bağlantı yapıştır. Nişangahlar doğrudan live.warthunder.com adresinden yüklenir.",
  "liveLinks": "Gönderi bağlantıları",
@@ -154,5 +154,8 @@
  "isSights": "Nişangah dosyaları. Yalnızca seçilen nişangahlara henüz sahip olmayan hesaplar için ZIP içindedir.",
  "noChange": "Değişiklik yok",
  "askFolders": "Bir pencere zaten var olan klasörleri sorabilir. \"Tümüne uygula\" kutusunu işaretle ve birleştirmeyi seç. Klasörlerdeki hiçbir şey silinmez.",
- "cleanUp": "ZIP dosyasını ve geriye kalan SightSyncer-… klasörünü sil."
+ "cleanUp": "ZIP dosyasını ve geriye kalan SightSyncer-… klasörünü sil.",
+ "setInGame": "Oyunda ayarla",
+ "keepSight": "Hiçbir nişangah değişmez, yalnızca ayarlar değişir.",
+ "ownToo": "{n}. Onlar da bu nişangahı ve ayarları alır."
 }

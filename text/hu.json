@@ -110,10 +110,10 @@
  "sights": "Célzókák",
  "ranks": "Rangok",
  "gridHelp": "Kattints a módosítandó rangokra, vagy húzd végig rajtuk az egeret. Egy nemzetre vagy rangszámra kattintva az egész sort vagy oszlopot kijelölöd.",
- "multi": "A beállítások minden kiválasztott célzókára érvényesek. Egyik rang célzókája sem változik. Később a játékban bármelyiket kiválaszthatod, a beállítások megmaradnak.",
+ "multi": "A többi kiválasztott célzóka a játékban választható, ugyanezekkel a beállításokkal.",
  "ownKept": "{n}. Csak a beállításaik változnak, a célzókájuk marad.",
  "size": "Méret",
- "single": "A kiválasztott rangok erre a célzókára váltanak.",
+ "single": "{sight} már be van állítva a játék indításakor.",
  "live": "Célzókák hozzáadása a WT Live-ról",
  "liveHelp": "Kattints a kívánt bejegyzésekre, vagy illessz be egy vagy több linket. A célzókák közvetlenül a live.warthunder.com oldalról töltődnek be.",
  "liveLinks": "Bejegyzések linkjei",
@@ -138,5 +138,8 @@
  "isSights": "A célzókafájlok. Csak azokhoz a fiókokhoz vannak a ZIP-ben, amelyekben még nincsenek meg a kiválasztott célzókák.",
  "noChange": "Változatlan",
  "askFolders": "Egy ablak rákérdezhet a már létező mappákra. Jelöld be az „Alkalmazás mindre” lehetőséget, és válaszd az egyesítést. A mappákból semmi sem törlődik.",
- "cleanUp": "Töröld a ZIP-et és a megmaradt SightSyncer-… mappát."
+ "cleanUp": "Töröld a ZIP-et és a megmaradt SightSyncer-… mappát.",
+ "setInGame": "Beállítás a játékban",
+ "keepSight": "Egyik célzóka sem változik, csak a beállítások.",
+ "ownToo": "{n}. Ezek is megkapják ezt a célzókát és a beállításokat."
 }

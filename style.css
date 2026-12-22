@@ -52,7 +52,10 @@ textarea{flex:1;min-width:0;background:var(--bg);color:var(--tx);border:1px soli
 #builtins{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:2px}#builtins button{color:var(--tx)}
 #views{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:8px;max-height:480px;overflow:auto}
 #views figure{margin:0;min-width:0}#views canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:6px}
-#views figcaption{font-size:12.5px;padding:4px 2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#views figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;padding:4px 2px 0}
+#views figcaption span{flex:1 1 90px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#views figcaption button{padding:1px 8px;color:var(--dim)}#views figcaption button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#16130b;font-weight:600}
+#views figcaption button[aria-pressed=true]::before{content:"\2713\a0"}
 #size{accent-color:var(--acc);width:120px;cursor:pointer}
 .seg{display:flex}
 .seg button{border-radius:0;margin-left:-1px;color:var(--dim)}

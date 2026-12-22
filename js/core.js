@@ -133,17 +133,18 @@ export const sightOf = (map) => utf8(unquote(map.get('crosshair:t')));
 /**
  * Apply one change to one account.
  *   slots:    Set of "country_usa_1" style names to change.
- *   sight:    the sight those ranks switch to, or null to leave the choice of sight alone.
+ *   sight:    the sight they switch to, or null to leave the choice of sight alone.
  *   fields:   Map of setup keys to value text, written to the same setups. The rest of a setup stays.
- * A tank with a setup of its own in one of those ranks gets the fields too, but keeps its sight.
+ * In game, a tank's own setup beats the one of its rank. So such a tank gets the same change.
  */
 export function applyChange(bin, { slots, sight = null, fields = new Map() }) {
   const doc = openSettings(bin);
   const stats = { changed: 0, created: 0, tanks: 0, unknown: 0 };
   const seen = new Set(), next = [], everything = ALL_SLOTS.every((s) => slots.has(s));
-  const merge = (map, isRank) => {
+  const work = sight !== null || fields.size > 0;
+  const merge = (map) => {
     const out = new Map(map);
-    if (isRank && sight !== null) out.set('crosshair:t', `"${binOf(sight)}"`);
+    if (sight !== null) out.set('crosshair:t', `"${binOf(sight)}"`);
     else if (!out.has('crosshair:t')) out.set('crosshair:t', '""'); // the default sight
     for (const [k, v] of fields) out.set(k, v);
     return out;
@@ -155,16 +156,16 @@ export function applyChange(bin, { slots, sight = null, fields = new Map() }) {
     if (isRank) seen.add(slot);
     // The rank of a tank that is newer than data.js is not known.
     const hit = slots.has(slot) || (!isRank && !slot && everything);
-    if (!isRank && !slot && !everything && fields.size) stats.unknown++;
-    const old = setupOf(setup), now = hit && (fields.size || (isRank && sight !== null)) ? merge(old, isRank) : old;
+    if (!isRank && !slot && !everything && work) stats.unknown++;
+    const old = setupOf(setup), now = hit && work ? merge(old) : old;
     if (!differs(old, now)) { next.push(setup); continue; }
     stats[isRank ? 'changed' : 'tanks']++;
     next.push({ name: setup.name, raw: writeSetup(setup.name, now) });
   }
   for (const slot of slots) {
-    if (seen.has(slot) || (sight === null && !fields.size)) continue;
+    if (seen.has(slot) || !work) continue;
     stats.created++;
-    next.push({ name: slot, raw: writeSetup(slot, merge(new Map(), true)) });
+    next.push({ name: slot, raw: writeSetup(slot, merge(new Map())) });
   }
   const touched = stats.changed + stats.created + stats.tanks > 0;
   return { text: touched ? closeSettings(doc, next) : bin, touched, stats };

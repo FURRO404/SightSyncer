@@ -126,10 +126,10 @@
  "sights": "Celowniki",
  "ranks": "Rangi",
  "gridHelp": "Kliknij rangi do zmiany lub przeciągnij po nich. Kliknij nację lub numer rangi, aby wybrać cały wiersz lub kolumnę.",
- "multi": "Ustawienia dotyczą wszystkich wybranych celowników. Żadna ranga nie zmienia celownika. Wybierz jeden z nich później w grze, a ustawienia zostaną.",
+ "multi": "Pozostałe wybrane celowniki można wybrać w grze z tymi samymi ustawieniami.",
  "ownKept": "{n}. Zmieniają się tylko ustawienia, ich celownik zostaje.",
  "size": "Rozmiar",
- "single": "Wybrane rangi przejdą na ten celownik.",
+ "single": "{sight} będzie już ustawiony po uruchomieniu gry.",
  "live": "Dodaj celowniki z WT Live",
  "liveHelp": "Kliknij wybrane posty lub wklej jeden albo więcej linków. Celowniki są pobierane bezpośrednio z live.warthunder.com.",
  "liveLinks": "Linki do postów",
@@ -154,5 +154,8 @@
  "isSights": "Pliki celowników. Są w ZIP tylko dla kont, które nie mają jeszcze wybranych celowników.",
  "noChange": "Bez zmian",
  "askFolders": "Okno może zapytać o foldery, które już istnieją. Zaznacz „Zastosuj do wszystkich” i wybierz scalenie. Nic w folderach nie zostanie usunięte.",
- "cleanUp": "Usuń ZIP i pozostały folder SightSyncer-…."
+ "cleanUp": "Usuń ZIP i pozostały folder SightSyncer-….",
+ "setInGame": "Ustaw w grze",
+ "keepSight": "Żaden celownik się nie zmienia, tylko ustawienia.",
+ "ownToo": "{n}. One też dostaną ten celownik i ustawienia."
 }

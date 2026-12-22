@@ -121,10 +121,10 @@
  "sights": "Miras",
  "ranks": "Rangos",
  "gridHelp": "Haz clic o arrastra sobre los rangos que quieras cambiar. Haz clic en una nación o un número de rango para toda la fila o columna.",
- "multi": "Los ajustes se aplican a todas las miras seleccionadas. Ningún rango cambia de mira. Elige una más tarde en el juego y los ajustes se mantienen.",
+ "multi": "Las demás miras seleccionadas se pueden elegir en el juego con los mismos ajustes.",
  "ownKept": "{n}. Solo cambian sus ajustes, conservan su mira.",
  "size": "Tamaño",
- "single": "Los rangos elegidos cambian a esta mira.",
+ "single": "{sight} ya está activa al iniciar el juego.",
  "live": "Añadir miras de WT Live",
  "liveHelp": "Haz clic en las publicaciones que quieras o pega uno o más enlaces. Las miras se cargan directamente desde live.warthunder.com.",
  "liveLinks": "Enlaces de publicaciones",
@@ -149,5 +149,8 @@
  "isSights": "Los archivos de las miras. Solo están en el ZIP para las cuentas que aún no tienen las miras seleccionadas.",
  "noChange": "Sin cambios",
  "askFolders": "Puede que una ventana pregunte por carpetas que ya existen. Marca «Aplicar a todo» y elige Combinar. No se borra nada en las carpetas.",
- "cleanUp": "Borra el ZIP y la carpeta SightSyncer-… que queda."
+ "cleanUp": "Borra el ZIP y la carpeta SightSyncer-… que queda.",
+ "setInGame": "Activar en el juego",
+ "keepSight": "No se cambia ninguna mira, solo los ajustes.",
+ "ownToo": "{n}. También reciben esta mira y los ajustes."
 }

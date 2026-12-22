@@ -123,10 +123,10 @@
  "sights": "Mirini",
  "ranks": "Ranghi",
  "gridHelp": "Clicca o trascina sui ranghi da modificare. Clicca su una nazione o un numero di rango per l'intera riga o colonna.",
- "multi": "Le impostazioni valgono per tutti i mirini selezionati. Nessun rango cambia mirino. Scegline uno più tardi in gioco, le impostazioni restano.",
+ "multi": "Gli altri mirini selezionati si possono scegliere in gioco con le stesse impostazioni.",
  "ownKept": "{n}. Cambiano solo le impostazioni, il loro mirino resta.",
  "size": "Dimensione",
- "single": "I ranghi scelti passano a questo mirino.",
+ "single": "{sight} è già impostato all'avvio del gioco.",
  "live": "Aggiungi mirini da WT Live",
  "liveHelp": "Clicca sui post che vuoi o incolla uno o più link. I mirini vengono caricati direttamente da live.warthunder.com.",
  "liveLinks": "Link dei post",
@@ -151,5 +151,8 @@
  "isSights": "I file dei mirini. Sono nello ZIP solo per gli account che non hanno ancora i mirini selezionati.",
  "noChange": "Invariato",
  "askFolders": "Una finestra può chiedere delle cartelle già esistenti. Spunta \"Applica a tutti\" e scegli Unisci. Nelle cartelle non viene eliminato nulla.",
- "cleanUp": "Elimina lo ZIP e la cartella SightSyncer-… rimasta."
+ "cleanUp": "Elimina lo ZIP e la cartella SightSyncer-… rimasta.",
+ "setInGame": "Imposta nel gioco",
+ "keepSight": "Nessun mirino viene cambiato, cambiano solo le impostazioni.",
+ "ownToo": "{n}. Ricevono anche questo mirino e le impostazioni."
 }

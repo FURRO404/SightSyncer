@@ -123,10 +123,10 @@
  "sights": "Visiere",
  "ranks": "Ränge",
  "gridHelp": "Klicke auf die Ränge, die du ändern willst, oder zieh darüber. Ein Klick auf eine Nation oder Rangnummer wählt die ganze Zeile oder Spalte.",
- "multi": "Die Einstellungen gelten für alle ausgewählten Visiere. Kein Rang wechselt sein Visier. Wähle später im Spiel eines davon, die Einstellungen bleiben erhalten.",
+ "multi": "Die anderen ausgewählten Visiere kannst du im Spiel wählen, sie bekommen dieselben Einstellungen.",
  "ownKept": "{n}. Nur ihre Einstellungen ändern sich, ihr Visier bleibt.",
  "size": "Größe",
- "single": "Die gewählten Ränge wechseln zu diesem Visier.",
+ "single": "{sight} ist beim Spielstart schon eingestellt.",
  "live": "Visiere von WT Live hinzufügen",
  "liveHelp": "Klicke auf die gewünschten Beiträge oder füge einen oder mehrere Links ein. Die Visiere werden direkt von live.warthunder.com geladen.",
  "liveLinks": "Links zu Beiträgen",
@@ -151,5 +151,8 @@
  "isSights": "Die Visierdateien. Sie sind nur für Konten im ZIP, die die ausgewählten Visiere noch nicht haben.",
  "noChange": "Unverändert",
  "askFolders": "Vielleicht fragt ein Fenster nach bereits vorhandenen Ordnern. Setze den Haken bei „Auf alle anwenden“ und wähle Zusammenführen. In den Ordnern wird nichts gelöscht.",
- "cleanUp": "Lösche das ZIP und den übrig gebliebenen Ordner SightSyncer-…."
+ "cleanUp": "Lösche das ZIP und den übrig gebliebenen Ordner SightSyncer-….",
+ "setInGame": "Im Spiel einstellen",
+ "keepSight": "Kein Visier wird gewechselt, nur die Einstellungen ändern sich.",
+ "ownToo": "{n}. Sie bekommen ebenfalls dieses Visier und die Einstellungen."
 }

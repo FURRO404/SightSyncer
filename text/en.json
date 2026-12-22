@@ -137,10 +137,10 @@
  "sights": "Sights",
  "ranks": "Ranks",
  "gridHelp": "Click or drag over the ranks to change. Click a nation or a rank number for the whole row or column.",
- "multi": "The settings apply to all selected sights. No rank changes its sight. Pick any of them in game later, and the settings stay.",
+ "multi": "The other selected sights are ready to pick in game and get the same settings.",
  "ownKept": "{n}. Only their settings change, they keep their sight.",
  "size": "Size",
- "single": "The chosen ranks switch to this sight.",
+ "single": "{sight} is already set when you start the game.",
  "live": "Add sights from WT Live",
  "liveHelp": "Click the posts you want, or paste one or more links. Sights load straight from live.warthunder.com.",
  "liveLinks": "Post links",
@@ -165,5 +165,8 @@
  "isSights": "The sight files. They are in the ZIP only for accounts that do not have the selected sights yet.",
  "noChange": "No change",
  "askFolders": "A window may ask about folders that already exist. Tick \"Apply to all\" and choose Merge (in KDE it is called Write Into). Nothing in the folders gets deleted.",
- "cleanUp": "Delete the ZIP and the leftover SightSyncer-… folder."
+ "cleanUp": "Delete the ZIP and the leftover SightSyncer-… folder.",
+ "setInGame": "Set in game",
+ "keepSight": "No sight is switched, only the settings change.",
+ "ownToo": "{n}. They get this sight and the settings too."
 }

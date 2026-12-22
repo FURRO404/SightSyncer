@@ -33,11 +33,14 @@ test('changes selected ranks, creates missing ones and keeps other settings', ()
   assert.equal(cut(r.text), cut(settings));
 });
 
-test('a tank with its own setup gets the settings and keeps its sight', () => {
+test('a tank with its own setup gets the settings and the sight', () => {
   const r = C.applyChange(settings, { fields: red, slots, sight }), m = map(r.text);
   assert.deepEqual([r.stats.tanks, r.stats.unknown], [1, 1]);
   assert.equal(m.get('us_m2a4').get('crosshairColor:c'), '255, 0, 0, 255');
-  assert.equal(C.sightOf(m.get('us_m2a4')), 'short_range_sight');
+  assert.equal(C.sightOf(m.get('us_m2a4')), 'mine');
+  const kept = map(C.applyChange(settings, { fields: red, slots }).text).get('us_m2a4');
+  assert.equal(C.sightOf(kept), 'short_range_sight');
+  assert.equal(kept.get('crosshairColor:c'), '255, 0, 0, 255');
   assert.equal(m.get('ussr_new_tank').get('crosshairColor:c'), '0, 0, 0, 255');
 });
 

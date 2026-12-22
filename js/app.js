@@ -21,6 +21,8 @@ const S = {
   presets: new Map(),   // name -> setup Map
   last: null,
   chosen: [],           // names of the selected sights
+  active: undefined,    // the sight to set in game: a name, null for none, undefined for the automatic choice
+  used: [],             // saved sights of the ranks, most common first
   slots: new Set(),     // the ranks to change, as "country_usa_1"
   edits: new Map(),     // setup key -> new value
   base: new Map(),      // setup key -> the most common saved value, shown until it is edited
@@ -132,8 +134,14 @@ const seen = new IntersectionObserver((list) => {
   }
 }, { root: $('sights'), rootMargin: '200px' });
 
+/** The sight that the ranks have when the game starts. By default a selected one that is already in use, else the first. */
+function activeSight() {
+  if (S.active === null || !S.chosen.length) return null;
+  return S.chosen.includes(S.active) ? S.active : S.used.find((n) => S.chosen.includes(n)) ?? S.chosen[0];
+}
 function choose(names) {
   S.chosen = names;
+  if (!names.length) S.active = undefined;
   markSights();
   renderPreview();
   renderReview();
@@ -316,9 +324,17 @@ function renderPreview() {
   for (const [name, f] of have) if (!names.includes(name)) { views.unobserve(f); visible.delete(f); f.remove(); }
   for (const name of names) {
     if (have.has(name)) continue;
-    const f = el('figure', { name }, el('canvas'), el('figcaption', { textContent: name === null ? '' : label(name) }));
+    const f = el('figure', { name }, el('canvas'), el('figcaption'));
     $('views').append(f);
     views.observe(f);
+  }
+  const active = activeSight();
+  for (const f of $('views').children) {
+    if (f.name === null) continue;
+    const on = f.name === active;
+    const b = el('button', { type: 'button', textContent: T('setInGame'), onclick: () => { S.active = on ? null : f.name; renderPreview(); renderReview(); } });
+    b.setAttribute('aria-pressed', on);
+    f.lastChild.replaceChildren(el('span', { textContent: label(f.name), title: label(f.name) }), b);
   }
   $('size').hidden = !several;
   const columns = several ? 5 - $('size').value : 1;
@@ -366,15 +382,18 @@ function control(key, name, kind, opacity) {
 
 /** The most common saved values of all accounts. They do not depend on what is selected, so the settings never move on their own. */
 function readBase() {
-  const count = new Map(), kinds = new Map();
+  const count = new Map(), kinds = new Map(), used = new Map();
   for (const a of S.accounts.values()) {
     for (const [name, m] of a.setups) {
       tally(count, m);
       if (!name.startsWith('country_')) continue;
+      const sight = C.sightOf(m);
+      used.set(sight, (used.get(sight) || 0) + 1);
       const id = [...m].filter(([key]) => key.includes('/')).join();
       kinds.set(id, { map: m, n: (kinds.get(id)?.n || 0) + 1 });
     }
   }
+  S.used = [...used].sort((a, b) => b[1] - a[1]).map(([n]) => n);
   S.hud = [...kinds.values()].sort((a, b) => b.n - a.n)[0]?.map || new Map();
   S.base = new Map([...count].map(([k, c]) => [k, [...c].sort((x, y) => y[1] - x[1])[0][0]]));
 }
@@ -525,7 +544,7 @@ for (const [id, on] of [['allAcc', true], ['noAcc', false]]) $(id).onclick = () 
 
 // ---- result ----
 
-const change = () => ({ slots: S.slots, sight: S.chosen.length === 1 ? S.chosen[0] : null, fields: S.edits });
+const change = () => ({ slots: S.slots, sight: activeSight(), fields: S.edits });
 const newSights = (a) => S.chosen.filter((n) => S.sights.has(n) && !a.sights.has(n));
 
 /** For example "USA I–III, V; Japan I–VIII". */
@@ -572,11 +591,11 @@ async function review() {
   if (missing) $('summary').replaceChildren(el('p', { textContent: T(missing) }));
   else {
     const rows = [
-      ['sights', [el('div', { textContent: `${S.chosen.map(label).join(', ')} (${S.chosen.length})` }), el('div', { className: 'dim', textContent: T(S.chosen.length > 1 ? 'multi' : 'single') })]],
+      ['sights', [el('div', { textContent: `${S.chosen.map(label).join(', ')} (${S.chosen.length})` }), el('div', { className: 'dim', textContent: [ch.sight === null ? T('keepSight') : T('single', { sight: label(ch.sight) }), S.chosen.length > 1 ? T('multi') : ''].join(' ') })]],
       ['ranks', [ranksText()]],
       ['settings', S.edits.size ? SECTIONS.filter((x) => keysOf(x).some((k) => S.edits.has(k))).map(settingsText) : [T('noEdits')]],
       ['accounts', [`${acc.map((a) => a.uid).join(', ')} (${acc.length})`]],
-      ...(tanks || unknown ? [['ownSight', [...(tanks ? [el('div', { textContent: T('ownKept', { n: tanks }) })] : []), ...(unknown ? [el('div', { textContent: T('unknown', { n: unknown }) })] : [])]]] : []),
+      ...(tanks || unknown ? [['ownSight', [...(tanks ? [el('div', { textContent: T(ch.sight === null ? 'ownKept' : 'ownToo', { n: tanks }) })] : []), ...(unknown ? [el('div', { textContent: T('unknown', { n: unknown }) })] : [])]]] : []),
       ...(copies ? [['sumFiles', [String(copies)]]] : []),
       ['sumRanks', [hit ? String(ranks) : T('same')]],
     ];
@@ -628,7 +647,6 @@ async function language() {
   said();
   liveSaid();
   renderModes();
-  for (const f of $('views').children) if (f.name !== null) f.lastChild.textContent = label(f.name);
   renderAll();
 }
 $('lang').onchange = () => {

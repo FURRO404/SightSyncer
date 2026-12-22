@@ -125,10 +125,10 @@
  "sights": "Thước ngắm",
  "ranks": "Bậc",
  "gridHelp": "Nhấp hoặc kéo qua các bậc cần thay đổi. Nhấp vào quốc gia hoặc số bậc để chọn cả hàng hoặc cột.",
- "multi": "Cài đặt áp dụng cho mọi thước ngắm đã chọn. Không bậc nào đổi thước ngắm. Hãy chọn một thước ngắm sau trong trò chơi, cài đặt vẫn giữ nguyên.",
+ "multi": "Các thước ngắm khác đã chọn có thể chọn trong trò chơi với cùng cài đặt.",
  "ownKept": "{n}. Chỉ cài đặt thay đổi, thước ngắm của chúng giữ nguyên.",
  "size": "Kích thước",
- "single": "Các bậc đã chọn sẽ chuyển sang thước ngắm này.",
+ "single": "{sight} đã được đặt sẵn khi bạn mở trò chơi.",
  "live": "Thêm thước ngắm từ WT Live",
  "liveHelp": "Nhấp vào các bài đăng bạn muốn hoặc dán một hay nhiều liên kết. Thước ngắm được tải trực tiếp từ live.warthunder.com.",
  "liveLinks": "Liên kết bài đăng",
@@ -153,5 +153,8 @@
  "isSights": "Các tệp thước ngắm. Chúng chỉ có trong ZIP cho những tài khoản chưa có thước ngắm đã chọn.",
  "noChange": "Không đổi",
  "askFolders": "Có thể có cửa sổ hỏi về các thư mục đã tồn tại. Đánh dấu \"Áp dụng cho tất cả\" và chọn gộp. Không có gì trong các thư mục bị xóa.",
- "cleanUp": "Xóa ZIP và thư mục SightSyncer-… còn lại."
+ "cleanUp": "Xóa ZIP và thư mục SightSyncer-… còn lại.",
+ "setInGame": "Đặt trong trò chơi",
+ "keepSight": "Không đổi thước ngắm nào, chỉ đổi cài đặt.",
+ "ownToo": "{n}. Chúng cũng nhận thước ngắm này và các cài đặt."
 }

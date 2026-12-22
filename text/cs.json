@@ -126,10 +126,10 @@
  "sights": "Zaměřovače",
  "ranks": "Úrovně",
  "gridHelp": "Klikni na úrovně, které chceš změnit, nebo přes ně táhni. Kliknutím na národ nebo číslo úrovně vybereš celý řádek nebo sloupec.",
- "multi": "Nastavení platí pro všechny vybrané zaměřovače. Žádná úroveň nezmění zaměřovač. Vyber si některý později ve hře, nastavení zůstane.",
+ "multi": "Ostatní vybrané zaměřovače si můžeš zvolit ve hře se stejným nastavením.",
  "ownKept": "{n}. Změní se jen nastavení, jejich zaměřovač zůstane.",
  "size": "Velikost",
- "single": "Vybrané úrovně přejdou na tento zaměřovač.",
+ "single": "{sight} je při spuštění hry už nastaven.",
  "live": "Přidat zaměřovače z WT Live",
  "liveHelp": "Klikni na příspěvky, které chceš, nebo vlož jeden či více odkazů. Zaměřovače se načítají přímo z live.warthunder.com.",
  "liveLinks": "Odkazy na příspěvky",
@@ -154,5 +154,8 @@
  "isSights": "Soubory zaměřovačů. V ZIPu jsou jen pro účty, které vybrané zaměřovače ještě nemají.",
  "noChange": "Beze změny",
  "askFolders": "Okno se může zeptat na složky, které už existují. Zaškrtni „Použít na vše“ a zvol sloučení. Ve složkách se nic nesmaže.",
- "cleanUp": "Smaž ZIP a zbylou složku SightSyncer-…."
+ "cleanUp": "Smaž ZIP a zbylou složku SightSyncer-….",
+ "setInGame": "Nastavit ve hře",
+ "keepSight": "Žádný zaměřovač se nemění, mění se jen nastavení.",
+ "ownToo": "{n}. Také dostanou tento zaměřovač a nastavení."
 }

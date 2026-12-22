@@ -110,10 +110,10 @@
  "sights": "Nišani",
  "ranks": "Rangovi",
  "gridHelp": "Klikni na rangove koje menjaš ili prevuci preko njih. Klikni na naciju ili broj ranga za ceo red ili kolonu.",
- "multi": "Podešavanja važe za sve izabrane nišane. Nijedan rang ne menja nišan. Izaberi neki od njih kasnije u igri, a podešavanja ostaju.",
+ "multi": "Ostale izabrane nišane možeš izabrati u igri sa istim podešavanjima.",
  "ownKept": "{n}. Menjaju se samo podešavanja, njihov nišan ostaje.",
  "size": "Veličina",
- "single": "Izabrani rangovi prelaze na ovaj nišan.",
+ "single": "{sight} je već postavljen kada pokreneš igru.",
  "live": "Dodaj nišane sa WT Live",
  "liveHelp": "Klikni na objave koje želiš ili nalepi jedan ili više linkova. Nišani se učitavaju direktno sa live.warthunder.com.",
  "liveLinks": "Linkovi objava",
@@ -138,5 +138,8 @@
  "isSights": "Datoteke nišana. U ZIP-u su samo za naloge koji još nemaju izabrane nišane.",
  "noChange": "Bez izmene",
  "askFolders": "Prozor može da pita za fascikle koje već postoje. Označi „Primeni na sve“ i izaberi spajanje. Ništa se u fasciklama ne briše.",
- "cleanUp": "Obriši ZIP i preostalu fasciklu SightSyncer-…."
+ "cleanUp": "Obriši ZIP i preostalu fasciklu SightSyncer-….",
+ "setInGame": "Postavi u igri",
+ "keepSight": "Nijedan nišan se ne menja, menjaju se samo podešavanja.",
+ "ownToo": "{n}. I oni dobijaju ovaj nišan i podešavanja."
 }

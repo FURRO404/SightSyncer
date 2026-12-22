@@ -125,10 +125,10 @@
  "sights": "Miras",
  "ranks": "Níveis",
  "gridHelp": "Clique ou arraste sobre os níveis que quer alterar. Clique em uma nação ou em um número de nível para a linha ou coluna inteira.",
- "multi": "As configurações valem para todas as miras selecionadas. Nenhum nível muda de mira. Escolha uma delas depois no jogo, e as configurações continuam.",
+ "multi": "As outras miras selecionadas podem ser escolhidas no jogo com as mesmas configurações.",
  "ownKept": "{n}. Só as configurações mudam, a mira deles continua.",
  "size": "Tamanho",
- "single": "Os níveis escolhidos passam a usar esta mira.",
+ "single": "{sight} já está ativa ao iniciar o jogo.",
  "live": "Adicionar miras do WT Live",
  "liveHelp": "Clique nas publicações que quiser ou cole um ou mais links. As miras são carregadas diretamente de live.warthunder.com.",
  "liveLinks": "Links das publicações",
@@ -153,5 +153,8 @@
  "isSights": "Os arquivos das miras. Só estão no ZIP para contas que ainda não têm as miras selecionadas.",
  "noChange": "Sem alteração",
  "askFolders": "Uma janela pode perguntar sobre pastas que já existem. Marque \"Aplicar a todos\" e escolha Mesclar. Nada nas pastas é excluído.",
- "cleanUp": "Exclua o ZIP e a pasta SightSyncer-… que sobrou."
+ "cleanUp": "Exclua o ZIP e a pasta SightSyncer-… que sobrou.",
+ "setInGame": "Ativar no jogo",
+ "keepSight": "Nenhuma mira é trocada, só as configurações mudam.",
+ "ownToo": "{n}. Eles também recebem esta mira e as configurações."
 }

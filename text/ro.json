@@ -108,10 +108,10 @@
  "sights": "Vizoare",
  "ranks": "Ranguri",
  "gridHelp": "Dă clic sau trage peste rangurile pe care vrei să le modifici. Dă clic pe o națiune sau pe un număr de rang pentru tot rândul sau toată coloana.",
- "multi": "Setările se aplică tuturor vizoarelor selectate. Niciun rang nu își schimbă vizorul. Alege unul mai târziu în joc, iar setările rămân.",
+ "multi": "Celelalte vizoare selectate pot fi alese în joc cu aceleași setări.",
  "ownKept": "{n}. Se schimbă doar setările, vizorul lor rămâne.",
  "size": "Mărime",
- "single": "Rangurile alese trec la acest vizor.",
+ "single": "{sight} este deja setat când pornești jocul.",
  "live": "Adaugă vizoare de pe WT Live",
  "liveHelp": "Apasă pe postările dorite sau lipește unul ori mai multe linkuri. Vizoarele se încarcă direct de pe live.warthunder.com.",
  "liveLinks": "Linkuri către postări",
@@ -136,5 +136,8 @@
  "isSights": "Fișierele vizoarelor. Sunt în ZIP doar pentru conturile care nu au încă vizoarele selectate.",
  "noChange": "Neschimbat",
  "askFolders": "O fereastră poate întreba despre dosare care există deja. Bifează „Aplică la toate” și alege îmbinarea. Nimic din dosare nu se șterge.",
- "cleanUp": "Șterge ZIP-ul și dosarul SightSyncer-… rămas."
+ "cleanUp": "Șterge ZIP-ul și dosarul SightSyncer-… rămas.",
+ "setInGame": "Setează în joc",
+ "keepSight": "Niciun vizor nu se schimbă, doar setările.",
+ "ownToo": "{n}. Primesc și ele acest vizor și setările."
 }
