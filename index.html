@@ -66,23 +66,22 @@
   <div id="summary"></div>
   <h3 data-t="howTitle"></h3>
   <ol id="steps">
-    <li data-t="closeFirst"></li>
+    <li data-t="closeGame"></li>
     <li><button type="button" id="zip" class="main" data-t="download"></button> <span id="zipNote" role="status"><span data-t="zipDone" hidden></span></span></li>
     <li data-t="extract"></li>
     <li><span data-t="move"></span><details id="again"><summary data-t="where"></summary></details></li>
-    <li data-t="askFolders"></li>
     <li data-t="overwrite"></li>
-    <li data-t="cleanUp"></li>
-    <li data-t="startGame"></li>
+    <li data-t="finish"></li>
   </ol>
-  <h3 data-t="inZip"></h3>
+  <details id="zipInfo"><summary data-t="inZip"></summary>
   <dl id="inZip">
     <dt><code>global.blk</code></dt><dd data-t="isBlk"></dd>
     <dt><code>global.blk.bak-…</code></dt><dd data-t="isBak"></dd>
     <dt><code>UserSights/all_tanks</code></dt><dd data-t="isSights"></dd>
-  </dl></section>
+  </dl></details></section>
 </div>
 
+<div id="tip" hidden><canvas width="960" height="540"></canvas><div></div></div>
 <footer class="dim" data-t="footer"></footer>
 </main>
 </body>

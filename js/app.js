@@ -300,6 +300,7 @@ const views = new IntersectionObserver((list) => {
   for (const { isIntersecting, target } of list) visible[isIntersecting ? 'add' : 'delete'](target);
   drawViews();
 }, { root: $('views'), rootMargin: '200px' });
+const inMode = (mode) => ({ mode, color: colorOf(SECTIONS[0].colors[0][1][MODES.indexOf(mode)]) });
 let look = {}, frame = 0;
 function drawViews() {
   frame ||= requestAnimationFrame(() => {
@@ -343,7 +344,7 @@ function renderPreview() {
   const hud = new Map([...DEFAULTS].filter(([key]) => [...S.hud.keys(), ...S.edits.keys()].some((x) => x.split('/')[0] === key.split('/')[0])));
   for (const part of [S.hud, S.edits]) for (const [key, v] of part) hud.set(key, v);
   for (const key of [...hud.keys()]) if (!key.includes('/')) hud.delete(key);
-  look = { columns, mode: S.mode, color: colorOf(SECTIONS[0].colors[0][1][MODES.indexOf(S.mode)]), hud, reload: SECTIONS[S.tab].title === 'gunReady' };
+  look = { columns, hud, reload: SECTIONS[S.tab].title === 'gunReady', ...inMode(S.mode) };
   drawViews();
 }
 
@@ -575,31 +576,65 @@ function settingsText(sec) {
   return el('div', {}, el('b', { textContent: T(sec.title) }), ' – ', ...parts);
 }
 
+// A sight in the summary. Pointing at it shows a picture, and each click shows the next view.
+let tipFor = null, tipMode = 'day', wasOpen = false;
+function showTip(b) {
+  const s = S.sights.get(b.dataset.chip), tip = $('tip');
+  tipFor = b;
+  drawSight(tip.firstElementChild, s ? model(s) : null, { ...look, ...inMode(tipMode) });
+  tip.lastElementChild.replaceChildren(...MODES.map((m) => el('span', { className: m === tipMode ? 'now' : '', textContent: T(m) })));
+  tip.hidden = false;
+  const at = b.getBoundingClientRect(), box = tip.getBoundingClientRect();
+  tip.style.left = `${Math.max(8, Math.min(at.left, document.documentElement.clientWidth - box.width - 8))}px`;
+  tip.style.top = `${at.top > box.height + 14 ? at.top - box.height - 6 : at.bottom + 6}px`;
+}
+function hideTip() { tipFor = null; $('tip').hidden = true; }
+addEventListener('scroll', hideTip, { passive: true });
+addEventListener('pointerdown', (e) => {
+  wasOpen = !!tipFor && tipFor === e.target.closest?.('[data-chip]');
+  if (!wasOpen) hideTip();
+}, true);
+function chip(name, star) {
+  const b = el('button', { type: 'button', className: 'chip', textContent: (star ? '★ ' : '') + label(name) });
+  if (star) b.ariaLabel = `${label(name)}, ${T('setInGame')}`;
+  b.dataset.chip = name;
+  b.onpointerenter = (e) => { if (e.pointerType !== 'touch') showTip(b); };
+  b.onpointerleave = (e) => { if (e.pointerType !== 'touch') hideTip(); };
+  b.onfocus = () => { if (b.matches(':focus-visible')) showTip(b); };
+  b.onblur = hideTip;
+  b.onclick = (e) => {
+    // The first tap on a touch screen only opens the picture.
+    if (wasOpen || e.detail === 0) tipMode = MODES[(MODES.indexOf(tipMode) + 1) % MODES.length];
+    showTip(b);
+  };
+  return b;
+}
+
 let timer, turn = 0;
 function renderReview() { $('zipNote').firstChild.hidden = true; clearTimeout(timer); timer = setTimeout(() => run(review), 60); }
 async function review() {
   const mine = ++turn, acc = picked(), ch = change();
   const missing = !S.accounts.size ? 'needFolder' : !S.chosen.length ? 'needSight' : !S.slots.size ? 'needRanks' : !acc.length ? 'needAccount' : '';
-  let ranks = 0, tanks = 0, copies = 0, unknown = 0, hit = 0;
+  let tanks = 0, copies = 0, unknown = 0, hit = 0;
   for (const a of missing ? [] : acc) {
     a.bin ??= C.toBin(await a.read());
     const { stats: s, touched } = C.applyChange(a.bin, ch), add = newSights(a).length;
-    ranks += s.changed + s.created; tanks += s.tanks; unknown += s.unknown; copies += add;
+    tanks += s.tanks; unknown += s.unknown; copies += add;
     hit += touched || add > 0;
   }
   if (mine !== turn) return;
+  hideTip();
   if (missing) $('summary').replaceChildren(el('p', { textContent: T(missing) }));
   else {
     const rows = [
-      ['sights', [el('div', { textContent: `${S.chosen.map(label).join(', ')} (${S.chosen.length})` }), el('div', { className: 'dim', textContent: [ch.sight === null ? T('keepSight') : T('single', { sight: label(ch.sight) }), S.chosen.length > 1 ? T('multi') : ''].join(' ') })]],
+      ['sights', [el('div', { className: 'chips' }, ...S.chosen.map((n) => chip(n, n === ch.sight)))]],
       ['ranks', [ranksText()]],
       ['settings', S.edits.size ? SECTIONS.filter((x) => keysOf(x).some((k) => S.edits.has(k))).map(settingsText) : [T('noEdits')]],
       ['accounts', [`${acc.map((a) => a.uid).join(', ')} (${acc.length})`]],
       ...(tanks || unknown ? [['ownSight', [...(tanks ? [el('div', { textContent: T(ch.sight === null ? 'ownKept' : 'ownToo', { n: tanks }) })] : []), ...(unknown ? [el('div', { textContent: T('unknown', { n: unknown }) })] : [])]]] : []),
       ...(copies ? [['sumFiles', [String(copies)]]] : []),
-      ['sumRanks', [hit ? String(ranks) : T('same')]],
     ];
-    $('summary').replaceChildren(el('dl', {}, ...rows.flatMap(([t, d]) => [el('dt', { textContent: T(t) }), el('dd', {}, ...d)])));
+    $('summary').replaceChildren(...(hit ? [] : [el('p', { textContent: T('same') })]), el('dl', {}, ...rows.flatMap(([t, d]) => [el('dt', { textContent: T(t) }), el('dd', {}, ...d)])));
   }
   $('zip').disabled = !!missing || !hit;
 }

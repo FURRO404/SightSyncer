@@ -55,7 +55,7 @@ textarea{flex:1;min-width:0;background:var(--bg);color:var(--tx);border:1px soli
 #views figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px;padding:4px 2px 0}
 #views figcaption span{flex:1 1 90px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #views figcaption button{padding:1px 8px;color:var(--dim)}#views figcaption button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#16130b;font-weight:600}
-#views figcaption button[aria-pressed=true]::before{content:"\2713\a0"}
+#views figcaption button[aria-pressed=true]::before{content:"\2605\a0"}
 #size{accent-color:var(--acc);width:120px;cursor:pointer}
 .seg{display:flex}
 .seg button{border-radius:0;margin-left:-1px;color:var(--dim)}
@@ -104,6 +104,12 @@ h3{font-size:15px;margin:0;flex:1;font-weight:600;overflow-wrap:anywhere}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #4a5361;vertical-align:-2px}
 .tick{display:flex;gap:10px;align-items:center;margin-top:12px}
 #review>h3{border-top:1px solid var(--line);padding-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{max-width:100%;padding:3px 10px;border-radius:14px;color:var(--tx);background:var(--bg);font-size:13px;overflow-wrap:anywhere}
+.chip[aria-label]{border-color:var(--acc);color:var(--acc);font-weight:600}
+#tip{position:fixed;z-index:5;width:min(440px,calc(100vw - 16px));padding:6px;background:var(--panel);border:1px solid var(--acc);border-radius:8px;box-shadow:0 8px 24px #000a;pointer-events:none}
+#tip canvas{display:block;width:100%;border-radius:5px}#tip div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;padding-top:5px;font-size:12.5px;color:var(--dim)}#tip .now{color:var(--acc);font-weight:600}
+#zipInfo{border-top:1px solid var(--line);padding-top:12px}#zipInfo summary{cursor:pointer;color:var(--dim)}
 #inZip{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:10px 0 0}#inZip dd{margin:0;color:var(--dim)}
 #again{margin-top:4px}#again summary{cursor:pointer;color:var(--acc)}
 #steps{max-width:900px;margin:10px 0;padding-left:22px}#steps li{padding:4px 0 4px 4px}
