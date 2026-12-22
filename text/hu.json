@@ -73,7 +73,7 @@
  "needRanks": "Válassz nemzeteket és rangokat a 3. lépésben.",
  "needAccount": "Válassz fiókot a 4. lépésben.",
  "everywhere": "Minden nemzet, minden rang",
- "noEdits": "Nincs módosított beállítás. Csak a célzóka változik.",
+ "noEdits": "Nincs módosított beállítás.",
  "unknown": "Ismeretlen, változatlan tankok: {n}",
  "sumFiles": "Átmásolt célzókafájlok",
  "sumRanks": "Módosított rangok",
@@ -114,6 +114,8 @@
  "sights": "Célzókák",
  "ranks": "Rangok",
  "gridHelp": "Kattints a módosítandó rangokra, vagy húzd végig rajtuk az egeret. Egy nemzetre vagy rangszámra kattintva az egész sort vagy oszlopot kijelölöd.",
- "multi": "Egy rang egyszerre egy célzókát mutat. Ahol már egy kiválasztott célzóka van beállítva, ott megmarad, a többi rang ezt kapja: {first}. Minden kiválasztott célzóka elérhető a játékban, és váltáskor a beállítások megmaradnak.",
- "ownKept": "{n}. Csak a beállításaik változnak, a célzókájuk marad."
+ "multi": "A beállítások minden kiválasztott célzókára érvényesek. Egyik rang célzókája sem változik. Később a játékban bármelyiket kiválaszthatod, a beállítások megmaradnak.",
+ "ownKept": "{n}. Csak a beállításaik változnak, a célzókájuk marad.",
+ "size": "Méret",
+ "single": "A kiválasztott rangok erre a célzókára váltanak."
 }

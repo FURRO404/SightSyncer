@@ -73,7 +73,7 @@
  "needRanks": "Scegli nazioni e ranghi al passo 3.",
  "needAccount": "Scegli un account al passo 4.",
  "everywhere": "Tutte le nazioni, tutti i ranghi",
- "noEdits": "Nessuna impostazione modificata. Cambia solo il mirino.",
+ "noEdits": "Nessuna impostazione modificata.",
  "unknown": "Carri sconosciuti non modificati: {n}",
  "sumFiles": "File dei mirini copiati",
  "sumRanks": "Ranghi modificati",
@@ -127,6 +127,8 @@
  "sights": "Mirini",
  "ranks": "Ranghi",
  "gridHelp": "Clicca o trascina sui ranghi da modificare. Clicca su una nazione o un numero di rango per l'intera riga o colonna.",
- "multi": "Un rango mostra un solo mirino alla volta. I ranghi che usano già un mirino selezionato lo mantengono, gli altri ricevono {first}. Tutti i mirini selezionati sono disponibili in gioco e le impostazioni restano quando cambi mirino.",
- "ownKept": "{n}. Cambiano solo le impostazioni, il loro mirino resta."
+ "multi": "Le impostazioni valgono per tutti i mirini selezionati. Nessun rango cambia mirino. Scegline uno più tardi in gioco, le impostazioni restano.",
+ "ownKept": "{n}. Cambiano solo le impostazioni, il loro mirino resta.",
+ "size": "Dimensione",
+ "single": "I ranghi scelti passano a questo mirino."
 }

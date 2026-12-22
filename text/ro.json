@@ -73,7 +73,7 @@
  "needRanks": "Alege națiuni și ranguri la pasul 3.",
  "needAccount": "Alege un cont la pasul 4.",
  "everywhere": "Toate națiunile, toate rangurile",
- "noEdits": "Nicio setare modificată. Se schimbă doar vizorul.",
+ "noEdits": "Nicio setare modificată.",
  "unknown": "Tancuri necunoscute, nemodificate: {n}",
  "sumFiles": "Fișiere de vizor copiate",
  "sumRanks": "Ranguri modificate",
@@ -112,6 +112,8 @@
  "sights": "Vizoare",
  "ranks": "Ranguri",
  "gridHelp": "Dă clic sau trage peste rangurile pe care vrei să le modifici. Dă clic pe o națiune sau pe un număr de rang pentru tot rândul sau toată coloana.",
- "multi": "Un rang afișează un singur vizor odată. Rangurile care folosesc deja un vizor selectat îl păstrează, celelalte primesc {first}. Toate vizoarele selectate pot fi alese în joc, iar setările rămân când schimbi vizorul.",
- "ownKept": "{n}. Se schimbă doar setările, vizorul lor rămâne."
+ "multi": "Setările se aplică tuturor vizoarelor selectate. Niciun rang nu își schimbă vizorul. Alege unul mai târziu în joc, iar setările rămân.",
+ "ownKept": "{n}. Se schimbă doar setările, vizorul lor rămâne.",
+ "size": "Mărime",
+ "single": "Rangurile alese trec la acest vizor."
 }

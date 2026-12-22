@@ -73,7 +73,7 @@
  "needRanks": "Choose nations and ranks in step 3.",
  "needAccount": "Choose an account in step 4.",
  "everywhere": "All nations, all ranks",
- "noEdits": "No settings edited. Only the sight changes.",
+ "noEdits": "No settings edited.",
  "unknown": "Unknown tanks left alone: {n}",
  "sumFiles": "Copied sight files",
  "sumRanks": "Changed ranks",
@@ -141,6 +141,8 @@
  "sights": "Sights",
  "ranks": "Ranks",
  "gridHelp": "Click or drag over the ranks to change. Click a nation or a rank number for the whole row or column.",
- "multi": "A rank shows one sight at a time. Ranks that already use a selected sight keep it, the others get {first}. All selected sights are ready to pick in game, and the settings stay when you switch.",
- "ownKept": "{n}. Only their settings change, they keep their sight."
+ "multi": "The settings apply to all selected sights. No rank changes its sight. Pick any of them in game later, and the settings stay.",
+ "ownKept": "{n}. Only their settings change, they keep their sight.",
+ "size": "Size",
+ "single": "The chosen ranks switch to this sight."
 }

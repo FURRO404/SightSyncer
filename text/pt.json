@@ -73,7 +73,7 @@
  "needRanks": "Escolha nações e níveis no passo 3.",
  "needAccount": "Escolha uma conta no passo 4.",
  "everywhere": "Todas as nações, todos os níveis",
- "noEdits": "Nenhuma configuração alterada. Só a mira muda.",
+ "noEdits": "Nenhuma configuração alterada.",
  "unknown": "Tanques desconhecidos não alterados: {n}",
  "sumFiles": "Arquivos de mira copiados",
  "sumRanks": "Níveis alterados",
@@ -129,6 +129,8 @@
  "sights": "Miras",
  "ranks": "Níveis",
  "gridHelp": "Clique ou arraste sobre os níveis que quer alterar. Clique em uma nação ou em um número de nível para a linha ou coluna inteira.",
- "multi": "Um nível mostra uma mira de cada vez. Os níveis que já usam uma mira selecionada ficam com ela, os outros recebem {first}. Todas as miras selecionadas podem ser escolhidas no jogo, e as configurações continuam ao trocar de mira.",
- "ownKept": "{n}. Só as configurações mudam, a mira deles continua."
+ "multi": "As configurações valem para todas as miras selecionadas. Nenhum nível muda de mira. Escolha uma delas depois no jogo, e as configurações continuam.",
+ "ownKept": "{n}. Só as configurações mudam, a mira deles continua.",
+ "size": "Tamanho",
+ "single": "Os níveis escolhidos passam a usar esta mira."
 }

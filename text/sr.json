@@ -73,7 +73,7 @@
  "needRanks": "Izaberi nacije i rangove u koraku 3.",
  "needAccount": "Izaberi nalog u koraku 4.",
  "everywhere": "Sve nacije, svi rangovi",
- "noEdits": "Nema izmenjenih podešavanja. Menja se samo nišan.",
+ "noEdits": "Nema izmenjenih podešavanja.",
  "unknown": "Nepoznati tenkovi, bez izmene: {n}",
  "sumFiles": "Kopirane datoteke nišana",
  "sumRanks": "Izmenjeni rangovi",
@@ -114,6 +114,8 @@
  "sights": "Nišani",
  "ranks": "Rangovi",
  "gridHelp": "Klikni na rangove koje menjaš ili prevuci preko njih. Klikni na naciju ili broj ranga za ceo red ili kolonu.",
- "multi": "Rang prikazuje jedan nišan. Rangovi koji već koriste izabrani nišan ga zadržavaju, a ostali dobijaju {first}. Svi izabrani nišani su dostupni u igri, a podešavanja ostaju kada promeniš nišan.",
- "ownKept": "{n}. Menjaju se samo podešavanja, njihov nišan ostaje."
+ "multi": "Podešavanja važe za sve izabrane nišane. Nijedan rang ne menja nišan. Izaberi neki od njih kasnije u igri, a podešavanja ostaju.",
+ "ownKept": "{n}. Menjaju se samo podešavanja, njihov nišan ostaje.",
+ "size": "Veličina",
+ "single": "Izabrani rangovi prelaze na ovaj nišan."
 }

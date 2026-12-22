@@ -20,7 +20,6 @@ const S = {
   presets: new Map(),   // name -> setup Map
   last: null,
   chosen: [],           // names of the selected sights
-  shown: null,          // the sight in the preview
   slots: new Set(),     // the ranks to change, as "country_usa_1"
   edits: new Map(),     // setup key -> new value
   base: new Map(),      // setup key -> { value, mixed } as saved now
@@ -136,9 +135,7 @@ function choose(names) {
   renderReview();
 }
 function toggleSight(name) {
-  const on = !S.chosen.includes(name);
-  if (on) S.shown = name;
-  choose(on ? [...S.chosen, name] : S.chosen.filter((n) => n !== name));
+  choose(S.chosen.includes(name) ? S.chosen.filter((n) => n !== name) : [...S.chosen, name]);
 }
 function markSights() {
   for (const b of document.querySelectorAll('[data-sight]')) b.setAttribute('aria-pressed', S.chosen.includes(b.dataset.sight));
@@ -179,15 +176,49 @@ function renderModes() {
     return b;
   }));
 }
+// Only the pictures in view are drawn, a few per frame, because a sight can have thousands of lines.
+const visible = new Set();
+const views = new IntersectionObserver((list) => {
+  for (const { isIntersecting, target } of list) visible[isIntersecting ? 'add' : 'delete'](target);
+  drawViews();
+}, { root: $('views'), rootMargin: '200px' });
+let look = {}, frame = 0;
+function drawViews() {
+  frame ||= requestAnimationFrame(() => {
+    frame = 0;
+    const start = performance.now();
+    for (const f of visible) {
+      if (f.look === look) continue;
+      if (performance.now() - start > 20) { drawViews(); return; } // the rest in the next frame
+      f.look = look;
+      const c = f.firstChild, s = S.sights.get(f.name), width = look.columns > 2 ? 640 : look.columns > 1 ? 960 : 1280;
+      c.width = width; c.height = width * 9 / 16;
+      drawSight(c, s ? model(s) : null, look);
+    }
+  });
+}
+$('size').oninput = () => renderPreview();
 function renderPreview() {
   for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === S.mode);
-  const s = S.sights.get(S.shown);
-  $('viewName').textContent = S.shown === null ? T('preview') : label(S.shown);
+  // One picture for each selected sight, or an empty scene.
+  const names = S.chosen.length ? S.chosen : [null], several = names.length > 1;
+  const have = new Map([...$('views').children].map((f) => [f.name, f]));
+  for (const [name, f] of have) if (!names.includes(name)) { views.unobserve(f); visible.delete(f); f.remove(); }
+  for (const name of names) {
+    if (have.has(name)) continue;
+    const f = el('figure', { name }, el('canvas'), el('figcaption', { textContent: name === null ? '' : label(name) }));
+    $('views').append(f);
+    views.observe(f);
+  }
+  $('size').hidden = !several;
+  const columns = several ? 5 - $('size').value : 1;
+  $('views').style.setProperty('--n', columns);
   // One real setup, because values mixed from several ranks can overlap.
   const hud = new Map([...DEFAULTS].filter(([key]) => [...S.hud.keys(), ...S.edits.keys()].some((x) => x.split('/')[0] === key.split('/')[0])));
   for (const part of [S.hud, S.edits]) for (const [key, v] of part) hud.set(key, v);
   for (const key of [...hud.keys()]) if (!key.includes('/')) hud.delete(key);
-  drawSight($('view'), s ? model(s) : null, { mode: S.mode, color: colorOf(SECTIONS[0].colors[0][1][MODES.indexOf(S.mode)]), hud, reload: SECTIONS[S.tab].title === 'gunReady' });
+  look = { columns, mode: S.mode, color: colorOf(SECTIONS[0].colors[0][1][MODES.indexOf(S.mode)]), hud, reload: SECTIONS[S.tab].title === 'gunReady' };
+  drawViews();
 }
 
 // ---- settings ----
@@ -395,7 +426,7 @@ for (const [id, on] of [['allAcc', true], ['noAcc', false]]) $(id).onclick = () 
 
 // ---- result ----
 
-const change = () => ({ slots: S.slots, sights: S.chosen, fields: S.edits });
+const change = () => ({ slots: S.slots, sight: S.chosen.length === 1 ? S.chosen[0] : null, fields: S.edits });
 const newSights = (a) => S.chosen.filter((n) => S.sights.has(n) && !a.sights.has(n));
 
 /** For example "USA I–III, V; Japan I–VIII". */
@@ -442,7 +473,7 @@ async function review() {
   if (missing) $('summary').replaceChildren(el('p', { textContent: T(missing) }));
   else {
     const rows = [
-      ['sights', [el('div', { textContent: `${S.chosen.map(label).join(', ')} (${S.chosen.length})` }), ...(S.chosen.length > 1 ? [el('div', { className: 'dim', textContent: T('multi', { first: label(S.chosen[0]) }) })] : [])]],
+      ['sights', [el('div', { textContent: `${S.chosen.map(label).join(', ')} (${S.chosen.length})` }), el('div', { className: 'dim', textContent: T(S.chosen.length > 1 ? 'multi' : 'single') })]],
       ['ranks', [ranksText()]],
       ['settings', S.edits.size ? SECTIONS.filter((x) => keysOf(x).some((k) => S.edits.has(k))).map(settingsText) : [T('noEdits')]],
       ['accounts', [`${acc.map((a) => a.uid).join(', ')} (${acc.length})`]],
@@ -495,6 +526,7 @@ async function language() {
   if (!await setLang($('lang').value)) return;
   said();
   renderModes();
+  for (const f of $('views').children) if (f.name !== null) f.lastChild.textContent = label(f.name);
   renderAll();
 }
 $('lang').onchange = () => {

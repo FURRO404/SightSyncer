@@ -73,7 +73,7 @@
  "needRanks": "Wähle Nationen und Ränge in Schritt 3.",
  "needAccount": "Wähle ein Konto in Schritt 4.",
  "everywhere": "Alle Nationen, alle Ränge",
- "noEdits": "Keine Einstellungen geändert. Nur das Visier ändert sich.",
+ "noEdits": "Keine Einstellungen geändert.",
  "unknown": "Unbekannte Panzer, nicht geändert: {n}",
  "sumFiles": "Kopierte Visierdateien",
  "sumRanks": "Geänderte Ränge",
@@ -127,6 +127,8 @@
  "sights": "Visiere",
  "ranks": "Ränge",
  "gridHelp": "Klicke auf die Ränge, die du ändern willst, oder zieh darüber. Ein Klick auf eine Nation oder Rangnummer wählt die ganze Zeile oder Spalte.",
- "multi": "Ein Rang zeigt immer nur ein Visier. Ränge mit einem ausgewählten Visier behalten es, die anderen bekommen {first}. Alle ausgewählten Visiere sind im Spiel wählbar, und die Einstellungen bleiben beim Wechsel erhalten.",
- "ownKept": "{n}. Nur ihre Einstellungen ändern sich, ihr Visier bleibt."
+ "multi": "Die Einstellungen gelten für alle ausgewählten Visiere. Kein Rang wechselt sein Visier. Wähle später im Spiel eines davon, die Einstellungen bleiben erhalten.",
+ "ownKept": "{n}. Nur ihre Einstellungen ändern sich, ihr Visier bleibt.",
+ "size": "Größe",
+ "single": "Die gewählten Ränge wechseln zu diesem Visier."
 }

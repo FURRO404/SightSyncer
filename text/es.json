@@ -73,7 +73,7 @@
  "needRanks": "Elige naciones y rangos en el paso 3.",
  "needAccount": "Elige una cuenta en el paso 4.",
  "everywhere": "Todas las naciones, todos los rangos",
- "noEdits": "Ningún ajuste cambiado. Solo cambia la mira.",
+ "noEdits": "Ningún ajuste cambiado.",
  "unknown": "Tanques desconocidos sin cambios: {n}",
  "sumFiles": "Archivos de mira copiados",
  "sumRanks": "Rangos cambiados",
@@ -125,6 +125,8 @@
  "sights": "Miras",
  "ranks": "Rangos",
  "gridHelp": "Haz clic o arrastra sobre los rangos que quieras cambiar. Haz clic en una nación o un número de rango para toda la fila o columna.",
- "multi": "Un rango muestra una sola mira a la vez. Los rangos que ya usan una mira seleccionada la conservan y los demás reciben {first}. Todas las miras seleccionadas se pueden elegir en el juego y los ajustes se mantienen al cambiar de mira.",
- "ownKept": "{n}. Solo cambian sus ajustes, conservan su mira."
+ "multi": "Los ajustes se aplican a todas las miras seleccionadas. Ningún rango cambia de mira. Elige una más tarde en el juego y los ajustes se mantienen.",
+ "ownKept": "{n}. Solo cambian sus ajustes, conservan su mira.",
+ "size": "Tamaño",
+ "single": "Los rangos elegidos cambian a esta mira."
 }

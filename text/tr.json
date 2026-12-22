@@ -73,7 +73,7 @@
  "needRanks": "3. adımda ülkeleri ve seviyeleri seç.",
  "needAccount": "4. adımda bir hesap seç.",
  "everywhere": "Tüm ülkeler, tüm seviyeler",
- "noEdits": "Hiçbir ayar değişmedi. Yalnızca nişangah değişir.",
+ "noEdits": "Hiçbir ayar değişmedi.",
  "unknown": "Dokunulmayan bilinmeyen tanklar: {n}",
  "sumFiles": "Kopyalanan nişangah dosyaları",
  "sumRanks": "Değişen seviyeler",
@@ -130,6 +130,8 @@
  "sights": "Nişangahlar",
  "ranks": "Seviyeler",
  "gridHelp": "Değiştirilecek seviyelere tıkla veya üzerlerinden sürükle. Tüm satır veya sütun için bir ülkeye ya da seviye numarasına tıkla.",
- "multi": "Bir seviye aynı anda tek nişangah gösterir. Seçili bir nişangahı zaten kullanan seviyeler onu korur, diğerleri şunu alır: {first}. Seçilen tüm nişangahlar oyunda seçilebilir ve değiştirdiğinde ayarlar kalır.",
- "ownKept": "{n}. Yalnızca ayarları değişir, nişangahları kalır."
+ "multi": "Ayarlar seçilen tüm nişangahlara uygulanır. Hiçbir seviyenin nişangahı değişmez. Daha sonra oyunda birini seç, ayarlar kalır.",
+ "ownKept": "{n}. Yalnızca ayarları değişir, nişangahları kalır.",
+ "size": "Boyut",
+ "single": "Seçilen seviyeler bu nişangaha geçer."
 }

@@ -73,7 +73,7 @@
  "needRanks": "Chọn quốc gia và bậc ở bước 3.",
  "needAccount": "Chọn tài khoản ở bước 4.",
  "everywhere": "Mọi quốc gia, mọi bậc",
- "noEdits": "Không sửa cài đặt nào. Chỉ thước ngắm thay đổi.",
+ "noEdits": "Không sửa cài đặt nào.",
  "unknown": "Xe tăng không xác định, giữ nguyên: {n}",
  "sumFiles": "Tệp thước ngắm được sao chép",
  "sumRanks": "Bậc được thay đổi",
@@ -129,6 +129,8 @@
  "sights": "Thước ngắm",
  "ranks": "Bậc",
  "gridHelp": "Nhấp hoặc kéo qua các bậc cần thay đổi. Nhấp vào quốc gia hoặc số bậc để chọn cả hàng hoặc cột.",
- "multi": "Mỗi bậc chỉ hiện một thước ngắm. Bậc đang dùng một thước ngắm đã chọn sẽ giữ nguyên, các bậc khác nhận {first}. Mọi thước ngắm đã chọn đều có thể chọn trong trò chơi và cài đặt vẫn giữ khi bạn đổi.",
- "ownKept": "{n}. Chỉ cài đặt thay đổi, thước ngắm của chúng giữ nguyên."
+ "multi": "Cài đặt áp dụng cho mọi thước ngắm đã chọn. Không bậc nào đổi thước ngắm. Hãy chọn một thước ngắm sau trong trò chơi, cài đặt vẫn giữ nguyên.",
+ "ownKept": "{n}. Chỉ cài đặt thay đổi, thước ngắm của chúng giữ nguyên.",
+ "size": "Kích thước",
+ "single": "Các bậc đã chọn sẽ chuyển sang thước ngắm này."
 }

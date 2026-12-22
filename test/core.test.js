@@ -12,42 +12,50 @@ const nested = '\n          rangefinder{\n            visible:b=no\n            
 const settings = file(section([setup('country_usa_1', 'mine', nested), setup('us_m2a4', 'short_range_sight'), setup('ussr_new_tank', 'mine')].join('\n')));
 const map = (bin) => new Map(C.openSettings(bin).setups.map((s) => [s.name, C.setupOf(s)]));
 const red = new Map([['crosshairColor:c', '255, 0, 0, 255'], ['rangefinder/visible:b', 'yes']]);
-const slots = new Set(['country_usa_1', 'country_ussr_3']), sights = ['other', 'mine'];
+const slots = new Set(['country_usa_1', 'country_ussr_3']), sight = 'mine';
 
 test('an unchanged file keeps every byte', () => {
   const d = C.openSettings(settings);
   assert.equal(C.closeSettings(d, d.setups), settings);
-  assert.equal(C.applyChange(settings, { slots: new Set(), sights }).text, settings);
+  assert.equal(C.applyChange(settings, { slots: new Set(), sight }).text, settings);
 });
 
 test('changes selected ranks, creates missing ones and keeps other settings', () => {
-  const r = C.applyChange(settings, { fields: red, slots, sights }), m = map(r.text);
+  const r = C.applyChange(settings, { fields: red, slots, sight }), m = map(r.text);
   assert.deepEqual([r.stats.changed, r.stats.created], [1, 1]);
   assert.equal(m.get('country_usa_1').get('crosshairColor:c'), '255, 0, 0, 255');
   assert.equal(m.get('country_usa_1').get('rangefinder/position:p2'), '1, 2');
   assert.equal(m.get('country_ussr_3').get('rangefinder/visible:b'), 'yes');
   assert.equal(C.sightOf(m.get('country_usa_1')), 'mine');
-  assert.equal(C.sightOf(m.get('country_ussr_3')), 'other');
-  assert.equal(C.applyChange(r.text, { fields: red, slots, sights }).touched, false);
+  assert.equal(C.sightOf(m.get('country_ussr_3')), 'mine');
+  assert.equal(C.applyChange(r.text, { fields: red, slots, sight }).touched, false);
   const cut = (s) => s.replace(/ {6}tankSightSettings\{[^]*?\r\n {6}\}/, '');
   assert.equal(cut(r.text), cut(settings));
 });
 
 test('a tank with its own setup gets the settings and keeps its sight', () => {
-  const r = C.applyChange(settings, { fields: red, slots, sights }), m = map(r.text);
+  const r = C.applyChange(settings, { fields: red, slots, sight }), m = map(r.text);
   assert.deepEqual([r.stats.tanks, r.stats.unknown], [1, 1]);
   assert.equal(m.get('us_m2a4').get('crosshairColor:c'), '255, 0, 0, 255');
   assert.equal(C.sightOf(m.get('us_m2a4')), 'short_range_sight');
   assert.equal(m.get('ussr_new_tank').get('crosshairColor:c'), '0, 0, 0, 255');
 });
 
+test('without a sight only the settings change', () => {
+  const start = settings.replace('"mine"', '"other"'), r = C.applyChange(start, { fields: red, slots }), m = map(r.text);
+  assert.equal(C.sightOf(m.get('country_usa_1')), 'other');
+  assert.equal(C.sightOf(m.get('country_ussr_3')), '');
+  assert.equal(m.get('country_usa_1').get('crosshairColor:c'), '255, 0, 0, 255');
+  assert.equal(C.applyChange(start, { slots }).text, start);
+});
+
 test('unknown tanks are included when every rank is selected', () => {
-  const m = map(C.applyChange(settings, { fields: red, slots: new Set(C.ALL_SLOTS), sights }).text);
+  const m = map(C.applyChange(settings, { fields: red, slots: new Set(C.ALL_SLOTS), sight }).text);
   assert.equal(m.get('ussr_new_tank').get('crosshairColor:c'), '255, 0, 0, 255');
 });
 
 test('adds the section when an account has none', () => {
-  const r = C.applyChange(file(''), { fields: red, slots, sights });
+  const r = C.applyChange(file(''), { fields: red, slots, sight });
   assert.equal(map(r.text).size, 2);
 });
 

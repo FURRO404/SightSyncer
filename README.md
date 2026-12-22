@@ -27,9 +27,12 @@ The ZIP also holds a dated backup of each settings file, `global.blk.bak-...`. T
 
 `UserSights` holds only the sight files. The choice of sight and the colors are in `Saves/<account>/production/global.blk`, in the `tankSightSettings` block. A name like `country_usa_1` covers all tanks of that nation and rank. A tank name covers one tank, and that tank then ignores the setup for its rank. Such a tank gets your edited settings too, but keeps its own sight.
 
-## Several sights at once
+## One or several sights
 
-A rank shows one sight at a time, and its settings belong to the rank, not to the sight. If you select several sights, ranks that already use one of them keep it and the others get the first one you selected. All selected sights are copied to the chosen accounts, and the settings stay when you switch between them in game.
+Settings belong to a rank, not to a sight, so they apply to every sight you use on that rank.
+
+- **One sight selected:** the chosen ranks switch to it.
+- **Several selected:** no rank changes its sight. The chosen accounts get all the sight files and the chosen ranks get the settings. Pick the sight in game later.
 
 ## Notes
 

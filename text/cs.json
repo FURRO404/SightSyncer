@@ -73,7 +73,7 @@
  "needRanks": "Vyber národy a úrovně v kroku 3.",
  "needAccount": "Vyber účet v kroku 4.",
  "everywhere": "Všechny národy, všechny úrovně",
- "noEdits": "Žádné nastavení nezměněno. Změní se jen zaměřovač.",
+ "noEdits": "Žádné nastavení nezměněno.",
  "unknown": "Neznámé tanky beze změny: {n}",
  "sumFiles": "Zkopírované soubory zaměřovačů",
  "sumRanks": "Změněné úrovně",
@@ -130,6 +130,8 @@
  "sights": "Zaměřovače",
  "ranks": "Úrovně",
  "gridHelp": "Klikni na úrovně, které chceš změnit, nebo přes ně táhni. Kliknutím na národ nebo číslo úrovně vybereš celý řádek nebo sloupec.",
- "multi": "Úroveň zobrazuje vždy jeden zaměřovač. Úrovně, které už vybraný zaměřovač používají, si ho nechají, ostatní dostanou {first}. Všechny vybrané zaměřovače lze zvolit ve hře a nastavení při změně zůstane.",
- "ownKept": "{n}. Změní se jen nastavení, jejich zaměřovač zůstane."
+ "multi": "Nastavení platí pro všechny vybrané zaměřovače. Žádná úroveň nezmění zaměřovač. Vyber si některý později ve hře, nastavení zůstane.",
+ "ownKept": "{n}. Změní se jen nastavení, jejich zaměřovač zůstane.",
+ "size": "Velikost",
+ "single": "Vybrané úrovně přejdou na tento zaměřovač."
 }

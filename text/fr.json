@@ -73,7 +73,7 @@
  "needRanks": "Choisissez des nations et des rangs à l'étape 3.",
  "needAccount": "Choisissez un compte à l'étape 4.",
  "everywhere": "Toutes les nations, tous les rangs",
- "noEdits": "Aucun réglage modifié. Seul le viseur change.",
+ "noEdits": "Aucun réglage modifié.",
  "unknown": "Chars inconnus laissés tels quels : {n}",
  "sumFiles": "Fichiers de viseur copiés",
  "sumRanks": "Rangs modifiés",
@@ -133,6 +133,8 @@
  "sights": "Viseurs",
  "ranks": "Rangs",
  "gridHelp": "Cliquez ou glissez sur les rangs à modifier. Cliquez sur une nation ou un numéro de rang pour toute la ligne ou la colonne.",
- "multi": "Un rang n'affiche qu'un viseur à la fois. Les rangs qui utilisent déjà un viseur sélectionné le gardent, les autres reçoivent {first}. Tous les viseurs sélectionnés sont disponibles en jeu, et les réglages restent quand vous en changez.",
- "ownKept": "{n}. Seuls leurs réglages changent, ils gardent leur viseur."
+ "multi": "Les réglages s'appliquent à tous les viseurs sélectionnés. Aucun rang ne change de viseur. Choisissez-en un plus tard en jeu, les réglages restent.",
+ "ownKept": "{n}. Seuls leurs réglages changent, ils gardent leur viseur.",
+ "size": "Taille",
+ "single": "Les rangs choisis passent à ce viseur."
 }
