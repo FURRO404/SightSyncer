@@ -64,9 +64,6 @@
  "slot": "{nation}, seviye {r}",
  "allNations": "Tüm ülkeler",
  "ownSight": "Kendi nişangahı olan tanklar",
- "veh_keep": "Onlara dokunma",
- "veh_update": "Onları da değiştir",
- "veh_remove": "Sıfırla, seviyelerinin nişangahını kullansınlar",
  "s4": "4. Hesapları seç",
  "accounts": "Hesaplar",
  "lastUsed": "Son kullanılan",
@@ -133,5 +130,6 @@
  "sights": "Nişangahlar",
  "ranks": "Seviyeler",
  "gridHelp": "Değiştirilecek seviyelere tıkla veya üzerlerinden sürükle. Tüm satır veya sütun için bir ülkeye ya da seviye numarasına tıkla.",
- "multi": "Bir seviye aynı anda tek nişangah gösterir. Seçili bir nişangahı zaten kullanan seviyeler onu korur, diğerleri şunu alır: {first}. Seçilen tüm nişangahlar oyunda seçilebilir ve değiştirdiğinde ayarlar kalır."
+ "multi": "Bir seviye aynı anda tek nişangah gösterir. Seçili bir nişangahı zaten kullanan seviyeler onu korur, diğerleri şunu alır: {first}. Seçilen tüm nişangahlar oyunda seçilebilir ve değiştirdiğinde ayarlar kalır.",
+ "ownKept": "{n}. Yalnızca ayarları değişir, nişangahları kalır."
 }

@@ -64,9 +64,6 @@
  "slot": "{nation}, ranga {r}",
  "allNations": "Wszystkie nacje",
  "ownSight": "Czołgi z własnym celownikiem",
- "veh_keep": "Nie ruszaj ich",
- "veh_update": "Też je zmień",
- "veh_remove": "Zresetuj je, aby używały celownika swojej rangi",
  "s4": "4. Wybierz konta",
  "accounts": "Konta",
  "lastUsed": "Ostatnio używane",
@@ -133,5 +130,6 @@
  "sights": "Celowniki",
  "ranks": "Rangi",
  "gridHelp": "Kliknij rangi do zmiany lub przeciągnij po nich. Kliknij nację lub numer rangi, aby wybrać cały wiersz lub kolumnę.",
- "multi": "Ranga pokazuje jeden celownik naraz. Rangi, które już używają wybranego celownika, zachowają go, a pozostałe dostaną {first}. Wszystkie wybrane celowniki są dostępne w grze, a ustawienia zostają po zmianie celownika."
+ "multi": "Ranga pokazuje jeden celownik naraz. Rangi, które już używają wybranego celownika, zachowają go, a pozostałe dostaną {first}. Wszystkie wybrane celowniki są dostępne w grze, a ustawienia zostają po zmianie celownika.",
+ "ownKept": "{n}. Zmieniają się tylko ustawienia, ich celownik zostaje."
 }

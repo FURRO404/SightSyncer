@@ -64,9 +64,6 @@
  "slot": "{nation}, {r}. rang",
  "allNations": "Minden nemzet",
  "ownSight": "Saját célzókával rendelkező tankok",
- "veh_keep": "Maradjanak változatlanul",
- "veh_update": "Ezek is változzanak",
- "veh_remove": "Visszaállítás, hogy a rangjuk célzókáját használják",
  "s4": "4. Válassz fiókokat",
  "accounts": "Fiókok",
  "lastUsed": "Utoljára használt",
@@ -117,5 +114,6 @@
  "sights": "Célzókák",
  "ranks": "Rangok",
  "gridHelp": "Kattints a módosítandó rangokra, vagy húzd végig rajtuk az egeret. Egy nemzetre vagy rangszámra kattintva az egész sort vagy oszlopot kijelölöd.",
- "multi": "Egy rang egyszerre egy célzókát mutat. Ahol már egy kiválasztott célzóka van beállítva, ott megmarad, a többi rang ezt kapja: {first}. Minden kiválasztott célzóka elérhető a játékban, és váltáskor a beállítások megmaradnak."
+ "multi": "Egy rang egyszerre egy célzókát mutat. Ahol már egy kiválasztott célzóka van beállítva, ott megmarad, a többi rang ezt kapja: {first}. Minden kiválasztott célzóka elérhető a játékban, és váltáskor a beállítások megmaradnak.",
+ "ownKept": "{n}. Csak a beállításaik változnak, a célzókájuk marad."
 }

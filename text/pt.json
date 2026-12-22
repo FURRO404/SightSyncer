@@ -64,9 +64,6 @@
  "slot": "{nation}, nível {r}",
  "allNations": "Todas as nações",
  "ownSight": "Tanques com mira própria",
- "veh_keep": "Não mexer neles",
- "veh_update": "Alterar também",
- "veh_remove": "Redefinir, para que usem a mira do seu nível",
  "s4": "4. Escolha as contas",
  "accounts": "Contas",
  "lastUsed": "Última usada",
@@ -132,5 +129,6 @@
  "sights": "Miras",
  "ranks": "Níveis",
  "gridHelp": "Clique ou arraste sobre os níveis que quer alterar. Clique em uma nação ou em um número de nível para a linha ou coluna inteira.",
- "multi": "Um nível mostra uma mira de cada vez. Os níveis que já usam uma mira selecionada ficam com ela, os outros recebem {first}. Todas as miras selecionadas podem ser escolhidas no jogo, e as configurações continuam ao trocar de mira."
+ "multi": "Um nível mostra uma mira de cada vez. Os níveis que já usam uma mira selecionada ficam com ela, os outros recebem {first}. Todas as miras selecionadas podem ser escolhidas no jogo, e as configurações continuam ao trocar de mira.",
+ "ownKept": "{n}. Só as configurações mudam, a mira deles continua."
 }

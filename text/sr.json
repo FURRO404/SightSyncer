@@ -64,9 +64,6 @@
  "slot": "{nation}, rang {r}",
  "allNations": "Sve nacije",
  "ownSight": "Tenkovi sa sopstvenim nišanom",
- "veh_keep": "Ne diraj ih",
- "veh_update": "Izmeni i njih",
- "veh_remove": "Resetuj ih, da koriste nišan svog ranga",
  "s4": "4. Izaberi naloge",
  "accounts": "Nalozi",
  "lastUsed": "Poslednji korišćen",
@@ -117,5 +114,6 @@
  "sights": "Nišani",
  "ranks": "Rangovi",
  "gridHelp": "Klikni na rangove koje menjaš ili prevuci preko njih. Klikni na naciju ili broj ranga za ceo red ili kolonu.",
- "multi": "Rang prikazuje jedan nišan. Rangovi koji već koriste izabrani nišan ga zadržavaju, a ostali dobijaju {first}. Svi izabrani nišani su dostupni u igri, a podešavanja ostaju kada promeniš nišan."
+ "multi": "Rang prikazuje jedan nišan. Rangovi koji već koriste izabrani nišan ga zadržavaju, a ostali dobijaju {first}. Svi izabrani nišani su dostupni u igri, a podešavanja ostaju kada promeniš nišan.",
+ "ownKept": "{n}. Menjaju se samo podešavanja, njihov nišan ostaje."
 }

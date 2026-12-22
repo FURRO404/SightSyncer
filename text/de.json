@@ -64,9 +64,6 @@
  "slot": "{nation}, Rang {r}",
  "allNations": "Alle Nationen",
  "ownSight": "Panzer mit eigenem Visier",
- "veh_keep": "Nicht ändern",
- "veh_update": "Auch ändern",
- "veh_remove": "Zurücksetzen, damit sie das Visier ihres Rangs verwenden",
  "s4": "4. Konten wählen",
  "accounts": "Konten",
  "lastUsed": "Zuletzt verwendet",
@@ -130,5 +127,6 @@
  "sights": "Visiere",
  "ranks": "Ränge",
  "gridHelp": "Klicke auf die Ränge, die du ändern willst, oder zieh darüber. Ein Klick auf eine Nation oder Rangnummer wählt die ganze Zeile oder Spalte.",
- "multi": "Ein Rang zeigt immer nur ein Visier. Ränge mit einem ausgewählten Visier behalten es, die anderen bekommen {first}. Alle ausgewählten Visiere sind im Spiel wählbar, und die Einstellungen bleiben beim Wechsel erhalten."
+ "multi": "Ein Rang zeigt immer nur ein Visier. Ränge mit einem ausgewählten Visier behalten es, die anderen bekommen {first}. Alle ausgewählten Visiere sind im Spiel wählbar, und die Einstellungen bleiben beim Wechsel erhalten.",
+ "ownKept": "{n}. Nur ihre Einstellungen ändern sich, ihr Visier bleibt."
 }

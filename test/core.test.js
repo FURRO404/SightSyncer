@@ -22,29 +22,28 @@ test('an unchanged file keeps every byte', () => {
 
 test('changes selected ranks, creates missing ones and keeps other settings', () => {
   const r = C.applyChange(settings, { fields: red, slots, sights }), m = map(r.text);
-  assert.deepEqual([r.stats.changed, r.stats.created, r.stats.vehiclesKept], [1, 1, 1]);
+  assert.deepEqual([r.stats.changed, r.stats.created], [1, 1]);
   assert.equal(m.get('country_usa_1').get('crosshairColor:c'), '255, 0, 0, 255');
   assert.equal(m.get('country_usa_1').get('rangefinder/position:p2'), '1, 2');
   assert.equal(m.get('country_ussr_3').get('rangefinder/visible:b'), 'yes');
   assert.equal(C.sightOf(m.get('country_usa_1')), 'mine');
   assert.equal(C.sightOf(m.get('country_ussr_3')), 'other');
-  assert.equal(m.get('us_m2a4').get('crosshairColor:c'), '0, 0, 0, 255');
   assert.equal(C.applyChange(r.text, { fields: red, slots, sights }).touched, false);
   const cut = (s) => s.replace(/ {6}tankSightSettings\{[^]*?\r\n {6}\}/, '');
   assert.equal(cut(r.text), cut(settings));
 });
 
-test('vehicles follow their own nation and rank, and unknown ones are left alone', () => {
-  const up = C.applyChange(settings, { fields: red, slots, sights, vehicles: 'update' });
-  assert.deepEqual([up.stats.vehiclesChanged, up.stats.vehiclesUnknown], [1, 1]);
-  const gone = map(C.applyChange(settings, { fields: red, slots, sights, vehicles: 'remove' }).text);
-  assert.equal(gone.has('us_m2a4'), false);
-  assert.equal(gone.has('ussr_new_tank'), true);
+test('a tank with its own setup gets the settings and keeps its sight', () => {
+  const r = C.applyChange(settings, { fields: red, slots, sights }), m = map(r.text);
+  assert.deepEqual([r.stats.tanks, r.stats.unknown], [1, 1]);
+  assert.equal(m.get('us_m2a4').get('crosshairColor:c'), '255, 0, 0, 255');
+  assert.equal(C.sightOf(m.get('us_m2a4')), 'short_range_sight');
+  assert.equal(m.get('ussr_new_tank').get('crosshairColor:c'), '0, 0, 0, 255');
 });
 
-test('a vehicle without a chosen sight gets the first one', () => {
-  const m = map(C.applyChange(settings, { slots, sights, vehicles: 'update' }).text);
-  assert.equal(C.sightOf(m.get('us_m2a4')), 'other');
+test('unknown tanks are included when every rank is selected', () => {
+  const m = map(C.applyChange(settings, { fields: red, slots: new Set(C.ALL_SLOTS), sights }).text);
+  assert.equal(m.get('ussr_new_tank').get('crosshairColor:c'), '255, 0, 0, 255');
 });
 
 test('adds the section when an account has none', () => {

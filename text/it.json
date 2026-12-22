@@ -64,9 +64,6 @@
  "slot": "{nation}, rango {r}",
  "allNations": "Tutte le nazioni",
  "ownSight": "Carri con un mirino proprio",
- "veh_keep": "Non toccarli",
- "veh_update": "Modifica anche loro",
- "veh_remove": "Ripristinali, così usano il mirino del loro rango",
  "s4": "4. Scegli gli account",
  "accounts": "Account",
  "lastUsed": "Ultimo usato",
@@ -130,5 +127,6 @@
  "sights": "Mirini",
  "ranks": "Ranghi",
  "gridHelp": "Clicca o trascina sui ranghi da modificare. Clicca su una nazione o un numero di rango per l'intera riga o colonna.",
- "multi": "Un rango mostra un solo mirino alla volta. I ranghi che usano già un mirino selezionato lo mantengono, gli altri ricevono {first}. Tutti i mirini selezionati sono disponibili in gioco e le impostazioni restano quando cambi mirino."
+ "multi": "Un rango mostra un solo mirino alla volta. I ranghi che usano già un mirino selezionato lo mantengono, gli altri ricevono {first}. Tutti i mirini selezionati sono disponibili in gioco e le impostazioni restano quando cambi mirino.",
+ "ownKept": "{n}. Cambiano solo le impostazioni, il loro mirino resta."
 }

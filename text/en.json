@@ -64,9 +64,6 @@
  "slot": "{nation}, rank {r}",
  "allNations": "All nations",
  "ownSight": "Tanks that have their own sight",
- "veh_keep": "Leave them alone",
- "veh_update": "Change them too",
- "veh_remove": "Reset them, so they use the sight of their rank",
  "s4": "4. Choose accounts",
  "accounts": "Accounts",
  "lastUsed": "Last used",
@@ -144,5 +141,6 @@
  "sights": "Sights",
  "ranks": "Ranks",
  "gridHelp": "Click or drag over the ranks to change. Click a nation or a rank number for the whole row or column.",
- "multi": "A rank shows one sight at a time. Ranks that already use a selected sight keep it, the others get {first}. All selected sights are ready to pick in game, and the settings stay when you switch."
+ "multi": "A rank shows one sight at a time. Ranks that already use a selected sight keep it, the others get {first}. All selected sights are ready to pick in game, and the settings stay when you switch.",
+ "ownKept": "{n}. Only their settings change, they keep their sight."
 }

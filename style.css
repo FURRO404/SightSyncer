@@ -86,8 +86,6 @@ h3{font-size:15px;margin:0;flex:1;font-weight:600;overflow-wrap:anywhere}
 .acc{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums}
 .acc:has(:checked){border-color:var(--acc)}
 .acc span span{color:var(--dim);font-size:12.5px;display:block}
-fieldset{border:0;padding:0;margin:14px 0 0}legend{padding:0;font-weight:600}fieldset .tick{margin-top:6px}
-input[type=radio]{accent-color:var(--acc);width:16px;height:16px;margin:0;flex:none}
 #summary dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 16px;margin:0 0 12px}
 #summary dt{color:var(--dim)}#summary dd{margin:0;min-width:0;overflow-wrap:anywhere}
 #summary dd>div+div{margin-top:8px}#summary b{font-weight:600}

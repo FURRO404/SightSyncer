@@ -225,7 +225,7 @@ function control(key, name, kind, opacity) {
 
 /** What the selected ranks and accounts have saved now, and whether they differ. */
 function readBase() {
-  const count = new Map(), fromVehicles = vehicles() === 'update', slots = S.slots.size ? [...S.slots] : C.ALL_SLOTS;
+  const count = new Map(), slots = S.slots.size ? [...S.slots] : C.ALL_SLOTS;
   const kinds = new Map();
   let total = 0;
   for (const a of picked()) {
@@ -237,7 +237,7 @@ function readBase() {
       const id = [...m].filter(([key]) => key.includes('/')).join();
       kinds.set(id, { map: m, n: (kinds.get(id)?.n || 0) + 1 });
     }
-    if (fromVehicles) for (const [n, m] of a.setups) if (S.slots.has(C.unitSlot(n))) { total++; tally(count, m); }
+    for (const [n, m] of a.setups) if (S.slots.has(C.unitSlot(n))) { total++; tally(count, m); }
   }
   S.hud = [...kinds.values()].sort((a, b) => b.n - a.n)[0]?.map || new Map();
   S.base = new Map([...count].map(([k, c]) => {
@@ -384,9 +384,6 @@ function renderGrid() {
 $('allSlots').onclick = () => { paint(C.ALL_SLOTS, true); retarget(); };
 $('noSlots').onclick = () => { paint(C.ALL_SLOTS, false); retarget(); };
 
-const vehicles = () => document.querySelector('input[name=veh]:checked').value;
-$('vehicles').addEventListener('change', () => retarget());
-
 function renderAccounts() {
   $('accounts').replaceChildren(...sortedAccounts().map((a) => {
     const box = el('input', { type: 'checkbox', checked: a.picked, disabled: !!a.error, onchange: () => { a.picked = box.checked; retarget(); } });
@@ -398,7 +395,7 @@ for (const [id, on] of [['allAcc', true], ['noAcc', false]]) $(id).onclick = () 
 
 // ---- result ----
 
-const change = () => ({ slots: S.slots, sights: S.chosen, fields: S.edits, vehicles: vehicles() });
+const change = () => ({ slots: S.slots, sights: S.chosen, fields: S.edits });
 const newSights = (a) => S.chosen.filter((n) => S.sights.has(n) && !a.sights.has(n));
 
 /** For example "USA I–III, V; Japan I–VIII". */
@@ -438,7 +435,7 @@ async function review() {
   for (const a of missing ? [] : acc) {
     a.bin ??= C.toBin(await a.read());
     const { stats: s, touched } = C.applyChange(a.bin, ch), add = newSights(a).length;
-    ranks += s.changed + s.created; tanks += s.vehiclesChanged + s.vehiclesRemoved; unknown += s.vehiclesUnknown; copies += add;
+    ranks += s.changed + s.created; tanks += s.tanks; unknown += s.unknown; copies += add;
     hit += touched || add > 0;
   }
   if (mine !== turn) return;
@@ -449,7 +446,7 @@ async function review() {
       ['ranks', [ranksText()]],
       ['settings', S.edits.size ? SECTIONS.filter((x) => keysOf(x).some((k) => S.edits.has(k))).map(settingsText) : [T('noEdits')]],
       ['accounts', [`${acc.map((a) => a.uid).join(', ')} (${acc.length})`]],
-      ['ownSight', [T('veh_' + vehicles()) + (vehicles() === 'keep' ? '' : ` (${tanks})`), ...(unknown ? [el('div', { textContent: T('unknown', { n: unknown }) })] : [])]],
+      ...(tanks || unknown ? [['ownSight', [...(tanks ? [el('div', { textContent: T('ownKept', { n: tanks }) })] : []), ...(unknown ? [el('div', { textContent: T('unknown', { n: unknown }) })] : [])]]] : []),
       ...(copies ? [['sumFiles', [String(copies)]]] : []),
       ['sumRanks', [hit ? String(ranks) : T('same')]],
     ];

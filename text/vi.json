@@ -64,9 +64,6 @@
  "slot": "{nation}, bậc {r}",
  "allNations": "Mọi quốc gia",
  "ownSight": "Xe tăng có thước ngắm riêng",
- "veh_keep": "Giữ nguyên",
- "veh_update": "Cũng thay đổi",
- "veh_remove": "Đặt lại để dùng thước ngắm của bậc",
  "s4": "4. Chọn tài khoản",
  "accounts": "Tài khoản",
  "lastUsed": "Dùng gần nhất",
@@ -132,5 +129,6 @@
  "sights": "Thước ngắm",
  "ranks": "Bậc",
  "gridHelp": "Nhấp hoặc kéo qua các bậc cần thay đổi. Nhấp vào quốc gia hoặc số bậc để chọn cả hàng hoặc cột.",
- "multi": "Mỗi bậc chỉ hiện một thước ngắm. Bậc đang dùng một thước ngắm đã chọn sẽ giữ nguyên, các bậc khác nhận {first}. Mọi thước ngắm đã chọn đều có thể chọn trong trò chơi và cài đặt vẫn giữ khi bạn đổi."
+ "multi": "Mỗi bậc chỉ hiện một thước ngắm. Bậc đang dùng một thước ngắm đã chọn sẽ giữ nguyên, các bậc khác nhận {first}. Mọi thước ngắm đã chọn đều có thể chọn trong trò chơi và cài đặt vẫn giữ khi bạn đổi.",
+ "ownKept": "{n}. Chỉ cài đặt thay đổi, thước ngắm của chúng giữ nguyên."
 }

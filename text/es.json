@@ -64,9 +64,6 @@
  "slot": "{nation}, rango {r}",
  "allNations": "Todas las naciones",
  "ownSight": "Tanques con su propia mira",
- "veh_keep": "No tocarlos",
- "veh_update": "Cambiarlos también",
- "veh_remove": "Restablecerlos para que usen la mira de su rango",
  "s4": "4. Elige las cuentas",
  "accounts": "Cuentas",
  "lastUsed": "Última usada",
@@ -128,5 +125,6 @@
  "sights": "Miras",
  "ranks": "Rangos",
  "gridHelp": "Haz clic o arrastra sobre los rangos que quieras cambiar. Haz clic en una nación o un número de rango para toda la fila o columna.",
- "multi": "Un rango muestra una sola mira a la vez. Los rangos que ya usan una mira seleccionada la conservan y los demás reciben {first}. Todas las miras seleccionadas se pueden elegir en el juego y los ajustes se mantienen al cambiar de mira."
+ "multi": "Un rango muestra una sola mira a la vez. Los rangos que ya usan una mira seleccionada la conservan y los demás reciben {first}. Todas las miras seleccionadas se pueden elegir en el juego y los ajustes se mantienen al cambiar de mira.",
+ "ownKept": "{n}. Solo cambian sus ajustes, conservan su mira."
 }

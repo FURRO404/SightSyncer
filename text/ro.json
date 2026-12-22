@@ -64,9 +64,6 @@
  "slot": "{nation}, rangul {r}",
  "allNations": "Toate națiunile",
  "ownSight": "Tancuri cu vizor propriu",
- "veh_keep": "Lasă-le așa",
- "veh_update": "Modifică-le și pe ele",
- "veh_remove": "Resetează-le, ca să folosească vizorul rangului lor",
  "s4": "4. Alege conturile",
  "accounts": "Conturi",
  "lastUsed": "Ultimul folosit",
@@ -115,5 +112,6 @@
  "sights": "Vizoare",
  "ranks": "Ranguri",
  "gridHelp": "Dă clic sau trage peste rangurile pe care vrei să le modifici. Dă clic pe o națiune sau pe un număr de rang pentru tot rândul sau toată coloana.",
- "multi": "Un rang afișează un singur vizor odată. Rangurile care folosesc deja un vizor selectat îl păstrează, celelalte primesc {first}. Toate vizoarele selectate pot fi alese în joc, iar setările rămân când schimbi vizorul."
+ "multi": "Un rang afișează un singur vizor odată. Rangurile care folosesc deja un vizor selectat îl păstrează, celelalte primesc {first}. Toate vizoarele selectate pot fi alese în joc, iar setările rămân când schimbi vizorul.",
+ "ownKept": "{n}. Se schimbă doar setările, vizorul lor rămâne."
 }

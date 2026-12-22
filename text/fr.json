@@ -64,9 +64,6 @@
  "slot": "{nation}, rang {r}",
  "allNations": "Toutes les nations",
  "ownSight": "Chars qui ont leur propre viseur",
- "veh_keep": "Ne pas y toucher",
- "veh_update": "Les modifier aussi",
- "veh_remove": "Les réinitialiser pour qu'ils utilisent le viseur de leur rang",
  "s4": "4. Choisir les comptes",
  "accounts": "Comptes",
  "lastUsed": "Dernier utilisé",
@@ -136,5 +133,6 @@
  "sights": "Viseurs",
  "ranks": "Rangs",
  "gridHelp": "Cliquez ou glissez sur les rangs à modifier. Cliquez sur une nation ou un numéro de rang pour toute la ligne ou la colonne.",
- "multi": "Un rang n'affiche qu'un viseur à la fois. Les rangs qui utilisent déjà un viseur sélectionné le gardent, les autres reçoivent {first}. Tous les viseurs sélectionnés sont disponibles en jeu, et les réglages restent quand vous en changez."
+ "multi": "Un rang n'affiche qu'un viseur à la fois. Les rangs qui utilisent déjà un viseur sélectionné le gardent, les autres reçoivent {first}. Tous les viseurs sélectionnés sont disponibles en jeu, et les réglages restent quand vous en changez.",
+ "ownKept": "{n}. Seuls leurs réglages changent, ils gardent leur viseur."
 }
