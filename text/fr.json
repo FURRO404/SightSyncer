@@ -78,10 +78,9 @@
  "same": "Tout est déjà réglé ainsi.",
  "howTitle": "Mettre dans le jeu",
  "download": "Télécharger le ZIP",
- "extract": "Extrayez le ZIP dans le dossier {saves} et remplacez les fichiers.",
+ "extract": "Ouvrez le ZIP. Il contient un dossier numéroté par compte et seulement les fichiers modifiés. Ne le renommez pas et ne remplacez pas votre dossier {saves} par celui-ci.",
  "startGame": "Lancez War Thunder.",
- "restore": "Le ZIP contient aussi une sauvegarde datée de chaque fichier de réglages. Pour annuler, fermez le jeu et renommez {bak} en {blk}.",
- "zipDone": "ZIP téléchargé. Extrayez-le dans le dossier {saves}.",
+ "zipDone": "ZIP téléchargé. Suivez maintenant les étapes sous le bouton.",
  "loaded": "Comptes chargés : {a}. Nouveaux viseurs : {s}.",
  "skipped": "Fichiers ignorés : {n}.",
  "errNone": "Aucun réglage ni viseur trouvé. Déposez le dossier {saves}, qui contient un dossier numéroté par compte.",
@@ -150,5 +149,12 @@
  "noPosts": "Aucune publication trouvée.",
  "noLinks": "Aucun lien de publication trouvé.",
  "errLive": "WT Live ne répond pas. Réessayez plus tard.",
- "errPost": "Aucun viseur lisible dans la publication {id}."
+ "errPost": "Aucun viseur lisible dans la publication {id}.",
+ "move": "Déplacez tous les dossiers numérotés du ZIP dans votre dossier {saves}. Les mêmes numéros y sont déjà, les dossiers fusionnent donc.",
+ "overwrite": "Si une fenêtre vous interroge sur {blk}, choisissez de l'écraser, pour tous les fichiers. Pour les dossiers, choisissez de fusionner.",
+ "checkFolder": "Regardez dans {saves}. S'il y a un nouveau dossier nommé SightSyncer-…, déplacez ses dossiers numérotés dans {saves}, puis supprimez-le.",
+ "inZip": "Contenu du ZIP",
+ "isBlk": "Le fichier de réglages du jeu pour un compte. Il contient aussi le viseur et les couleurs de chaque rang. Le nouveau contient vos modifications, tout le reste est inchangé.",
+ "isBak": "Vos anciens réglages, en sauvegarde. Pour annuler, fermez le jeu, supprimez {blk} et renommez {bak} en {blk}. D'ici là, le jeu ignore ce fichier.",
+ "isSights": "Les fichiers de viseurs. Ils ne sont dans le ZIP que pour les comptes qui n'ont pas encore les viseurs sélectionnés."
 }

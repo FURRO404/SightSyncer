@@ -78,10 +78,9 @@
  "same": "Mọi thứ đã được đặt như vậy.",
  "howTitle": "Đưa vào trò chơi",
  "download": "Tải ZIP",
- "extract": "Giải nén ZIP vào thư mục {saves} và thay thế các tệp.",
+ "extract": "Mở ZIP. Trong đó có một thư mục đánh số cho mỗi tài khoản và chỉ gồm các tệp thay đổi. Đừng đổi tên ZIP và đừng dùng nó thay thế thư mục {saves}.",
  "startGame": "Khởi động War Thunder.",
- "restore": "ZIP cũng chứa bản sao lưu có ngày của mỗi tệp cài đặt. Để hoàn tác, hãy đóng trò chơi và đổi tên {bak} thành {blk}.",
- "zipDone": "Đã tải ZIP. Hãy giải nén vào thư mục {saves}.",
+ "zipDone": "Đã tải ZIP. Bây giờ hãy làm theo các bước bên dưới nút.",
  "loaded": "Tài khoản đã nạp: {a}. Thước ngắm mới: {s}.",
  "skipped": "Tệp bị bỏ qua: {n}.",
  "errNone": "Không tìm thấy cài đặt hay thước ngắm. Hãy thả thư mục {saves}, trong đó mỗi tài khoản có một thư mục đánh số.",
@@ -146,5 +145,12 @@
  "noPosts": "Không tìm thấy bài đăng nào.",
  "noLinks": "Không tìm thấy liên kết bài đăng nào.",
  "errLive": "WT Live không phản hồi. Hãy thử lại sau.",
- "errPost": "Không đọc được thước ngắm nào từ bài đăng {id}."
+ "errPost": "Không đọc được thước ngắm nào từ bài đăng {id}.",
+ "move": "Chuyển tất cả thư mục đánh số từ ZIP vào thư mục {saves}. Các số đó đã có sẵn ở đấy nên các thư mục sẽ gộp lại.",
+ "overwrite": "Nếu có cửa sổ hỏi về {blk}, hãy chọn ghi đè cho tất cả các tệp. Nếu hỏi về thư mục, hãy chọn gộp.",
+ "checkFolder": "Xem bên trong {saves}. Nếu có thư mục mới tên SightSyncer-…, hãy chuyển các thư mục đánh số trong đó ra {saves} rồi xóa nó.",
+ "inZip": "Trong ZIP có gì",
+ "isBlk": "Tệp cài đặt trò chơi của một tài khoản. Tệp này cũng lưu thước ngắm và màu của từng bậc. Tệp mới có các chỉnh sửa của bạn, mọi thứ khác giữ nguyên.",
+ "isBak": "Cài đặt cũ của bạn, dùng làm bản sao lưu. Để hoàn tác, hãy đóng trò chơi, xóa {blk} và đổi tên {bak} thành {blk}. Cho đến lúc đó, trò chơi bỏ qua tệp này.",
+ "isSights": "Các tệp thước ngắm. Chúng chỉ có trong ZIP cho những tài khoản chưa có thước ngắm đã chọn."
 }

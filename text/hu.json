@@ -78,10 +78,9 @@
  "same": "Már minden így van beállítva.",
  "howTitle": "Tedd be a játékba",
  "download": "ZIP letöltése",
- "extract": "Csomagold ki a ZIP-et a {saves} mappába, és cseréld le a fájlokat.",
+ "extract": "Nyisd meg a ZIP-et. Fiókonként egy számozott mappa van benne, és csak a módosított fájlok. Ne nevezd át, és ne cseréld le vele a {saves} mappát.",
  "startGame": "Indítsd el a War Thundert.",
- "restore": "A ZIP minden beállításfájlról dátumozott mentést is tartalmaz. A visszavonáshoz zárd be a játékot, és nevezd át: {bak} → {blk}.",
- "zipDone": "A ZIP letöltve. Csomagold ki a {saves} mappába.",
+ "zipDone": "A ZIP letöltve. Most kövesd a gomb alatti lépéseket.",
  "loaded": "Betöltött fiókok: {a}. Új célzókák: {s}.",
  "skipped": "Kihagyott fájlok: {n}.",
  "errNone": "Nem található beállítás vagy célzóka. Húzd ide a {saves} mappát, amelyben minden fióknak számozott mappája van.",
@@ -131,5 +130,12 @@
  "noPosts": "Nincs találat.",
  "noLinks": "Nem található bejegyzéslink.",
  "errLive": "A WT Live nem válaszol. Próbáld újra később.",
- "errPost": "Nem sikerült célzókát olvasni ebből a bejegyzésből: {id}."
+ "errPost": "Nem sikerült célzókát olvasni ebből a bejegyzésből: {id}.",
+ "move": "Helyezd át az összes számozott mappát a ZIP-ből a {saves} mappába. Ugyanezek a számok már ott vannak, így a mappák egyesülnek.",
+ "overwrite": "Ha egy ablak erről a fájlról kérdez: {blk}, válaszd a felülírást minden fájlra. Ha mappákról kérdez, válaszd az egyesítést.",
+ "checkFolder": "Nézz bele a {saves} mappába. Ha van benne egy új, SightSyncer-… nevű mappa, helyezd át belőle a számozott mappákat ide: {saves}, majd töröld.",
+ "inZip": "Mi van a ZIP-ben",
+ "isBlk": "A játék beállításfájlja egy fiókhoz. Ez tárolja az egyes rangok célzókáját és színeit is. Az új fájlban benne vannak a módosításaid, minden más változatlan.",
+ "isBak": "A régi beállításaid biztonsági mentése. A visszavonáshoz zárd be a játékot, töröld ezt: {blk}, majd nevezd át: {bak} → {blk}. Addig a játék figyelmen kívül hagyja ezt a fájlt.",
+ "isSights": "A célzókafájlok. Csak azokhoz a fiókokhoz vannak a ZIP-ben, amelyekben még nincsenek meg a kiválasztott célzókák."
 }

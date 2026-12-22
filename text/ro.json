@@ -78,10 +78,9 @@
  "same": "Totul este deja setat așa.",
  "howTitle": "Pune-l în joc",
  "download": "Descarcă ZIP",
- "extract": "Extrage ZIP-ul în folderul {saves} și înlocuiește fișierele.",
+ "extract": "Deschide ZIP-ul. Conține câte un dosar numerotat pentru fiecare cont și doar fișierele modificate. Nu îl redenumi și nu înlocui cu el dosarul {saves}.",
  "startGame": "Pornește War Thunder.",
- "restore": "ZIP-ul conține și o copie de rezervă datată a fiecărui fișier de setări. Ca să anulezi o modificare, închide jocul și redenumește {bak} în {blk}.",
- "zipDone": "ZIP descărcat. Extrage-l în folderul {saves}.",
+ "zipDone": "ZIP descărcat. Acum urmează pașii de sub buton.",
  "loaded": "Conturi încărcate: {a}. Vizoare noi: {s}.",
  "skipped": "Fișiere omise: {n}.",
  "errNone": "Nu s-au găsit setări sau vizoare. Trage folderul {saves}, care conține câte un folder numerotat pentru fiecare cont.",
@@ -129,5 +128,12 @@
  "noPosts": "Nu s-au găsit postări.",
  "noLinks": "Nu s-au găsit linkuri către postări.",
  "errLive": "WT Live nu răspunde. Încearcă mai târziu.",
- "errPost": "Nu s-a putut citi niciun vizor din postarea {id}."
+ "errPost": "Nu s-a putut citi niciun vizor din postarea {id}.",
+ "move": "Mută toate dosarele numerotate din ZIP în dosarul tău {saves}. Aceleași numere sunt deja acolo, așa că dosarele se îmbină.",
+ "overwrite": "Dacă o fereastră întreabă despre {blk}, alege suprascrierea pentru toate fișierele. Dacă întreabă despre dosare, alege îmbinarea.",
+ "checkFolder": "Uită-te în {saves}. Dacă există un dosar nou numit SightSyncer-…, mută dosarele numerotate din el în {saves} și șterge-l.",
+ "inZip": "Ce conține ZIP-ul",
+ "isBlk": "Fișierul de setări al jocului pentru un cont. Păstrează și vizorul și culorile fiecărui rang. Cel nou conține modificările tale, iar restul rămâne la fel.",
+ "isBak": "Setările tale vechi, ca rezervă. Ca să anulezi o modificare, închide jocul, șterge {blk} și redenumește {bak} în {blk}. Până atunci, jocul ignoră acest fișier.",
+ "isSights": "Fișierele vizoarelor. Sunt în ZIP doar pentru conturile care nu au încă vizoarele selectate."
 }

@@ -78,10 +78,9 @@
  "same": "Sve je već tako podešeno.",
  "howTitle": "Prebaci u igru",
  "download": "Preuzmi ZIP",
- "extract": "Raspakuj ZIP u fasciklu {saves} i zameni datoteke.",
+ "extract": "Otvori ZIP. Sadrži po jednu numerisanu fasciklu za svaki nalog i samo izmenjene datoteke. Ne menjaj mu ime i ne zamenjuj njime fasciklu {saves}.",
  "startGame": "Pokreni War Thunder.",
- "restore": "ZIP sadrži i rezervnu kopiju svake datoteke podešavanja sa datumom. Da poništiš izmenu, zatvori igru i preimenuj {bak} u {blk}.",
- "zipDone": "ZIP je preuzet. Raspakuj ga u fasciklu {saves}.",
+ "zipDone": "ZIP je preuzet. Sada prati korake ispod dugmeta.",
  "loaded": "Učitani nalozi: {a}. Novi nišani: {s}.",
  "skipped": "Preskočene datoteke: {n}.",
  "errNone": "Nisu nađena podešavanja ni nišani. Prevuci fasciklu {saves} u kojoj svaki nalog ima svoju numerisanu fasciklu.",
@@ -131,5 +130,12 @@
  "noPosts": "Nema pronađenih objava.",
  "noLinks": "Nema pronađenih linkova objava.",
  "errLive": "WT Live ne odgovara. Pokušaj kasnije.",
- "errPost": "Nijedan nišan nije mogao da se pročita iz objave {id}."
+ "errPost": "Nijedan nišan nije mogao da se pročita iz objave {id}.",
+ "move": "Premesti sve numerisane fascikle iz ZIP-a u svoju fasciklu {saves}. Isti brojevi su već tamo, pa se fascikle spajaju.",
+ "overwrite": "Ako prozor pita za {blk}, izaberi zamenu za sve datoteke. Ako pita za fascikle, izaberi spajanje.",
+ "checkFolder": "Pogledaj u {saves}. Ako postoji nova fascikla po imenu SightSyncer-…, premesti numerisane fascikle iz nje u {saves} i obriši je.",
+ "inZip": "Šta je u ZIP-u",
+ "isBlk": "Datoteka podešavanja igre za jedan nalog. Čuva i nišan i boje svakog ranga. Nova sadrži tvoje izmene, a sve ostalo u njoj ostaje isto.",
+ "isBak": "Tvoja stara podešavanja kao rezervna kopija. Da poništiš izmenu, zatvori igru, obriši {blk} i preimenuj {bak} u {blk}. Do tada igra zanemaruje ovu datoteku.",
+ "isSights": "Datoteke nišana. U ZIP-u su samo za naloge koji još nemaju izabrane nišane."
 }

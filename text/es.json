@@ -78,10 +78,9 @@
  "same": "Todo está ya configurado así.",
  "howTitle": "Ponerlo en el juego",
  "download": "Descargar ZIP",
- "extract": "Extrae el ZIP en la carpeta {saves} y reemplaza los archivos.",
+ "extract": "Abre el ZIP. Contiene una carpeta numerada por cuenta y solo los archivos que cambian. No le cambies el nombre ni reemplaces tu carpeta {saves} con él.",
  "startGame": "Inicia War Thunder.",
- "restore": "El ZIP también contiene una copia de seguridad con fecha de cada archivo de ajustes. Para deshacer un cambio, cierra el juego y cambia el nombre de {bak} a {blk}.",
- "zipDone": "ZIP descargado. Extráelo en la carpeta {saves}.",
+ "zipDone": "ZIP descargado. Ahora sigue los pasos debajo del botón.",
  "loaded": "Cuentas cargadas: {a}. Miras nuevas: {s}.",
  "skipped": "Archivos omitidos: {n}.",
  "errNone": "No se han encontrado ajustes ni miras. Suelta la carpeta {saves}, que contiene una carpeta numerada por cuenta.",
@@ -142,5 +141,12 @@
  "noPosts": "No se encontraron publicaciones.",
  "noLinks": "No se encontraron enlaces a publicaciones.",
  "errLive": "WT Live no responde. Inténtalo más tarde.",
- "errPost": "No se pudo leer ninguna mira de la publicación {id}."
+ "errPost": "No se pudo leer ninguna mira de la publicación {id}.",
+ "move": "Mueve todas las carpetas numeradas del ZIP a tu carpeta {saves}. Los mismos números ya están ahí, así que las carpetas se combinan.",
+ "overwrite": "Si una ventana pregunta por {blk}, elige sobrescribirlo, para todos los archivos. Si pregunta por carpetas, elige combinarlas.",
+ "checkFolder": "Mira dentro de {saves}. Si hay una carpeta nueva llamada SightSyncer-…, mueve sus carpetas numeradas a {saves} y bórrala.",
+ "inZip": "Qué hay en el ZIP",
+ "isBlk": "El archivo de ajustes del juego para una cuenta. También guarda la mira y los colores de cada rango. El nuevo tiene tus cambios y todo lo demás sigue igual.",
+ "isBak": "Tus ajustes anteriores, como copia de seguridad. Para deshacer un cambio, cierra el juego, borra {blk} y cambia el nombre de {bak} a {blk}. Hasta entonces, el juego ignora este archivo.",
+ "isSights": "Los archivos de las miras. Solo están en el ZIP para las cuentas que aún no tienen las miras seleccionadas."
 }

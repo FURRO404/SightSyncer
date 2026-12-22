@@ -37,6 +37,7 @@ let said = () => {};
 function say(id, ...lines) {
   said = () => { $('err').textContent = $('note').textContent = ''; $(id).textContent = lines.map(([key, v]) => T(key, v)).join(' '); };
   said();
+  if (id === 'err') $('err').scrollIntoView({ block: 'nearest' });
 }
 
 // The same sight is often in many accounts. One copy is enough.
@@ -84,6 +85,7 @@ async function load(files) {
   document.body.classList.add('loaded');
   $('work').hidden = false;
   $('paths').hidden = true;
+  $('again').append($('pathList')); // needed again when the ZIP is extracted
   say('note', ['loaded', { a: accounts, s: sights }], ...(skipped ? [['skipped', { n: skipped }]] : []));
   renderAll();
 }
@@ -109,7 +111,7 @@ addEventListener('drop', (e) => {
 });
 $('pick').onclick = () => (window.showDirectoryPicker ? run(async () => load(await fromPicker())) : $('dirInput').click());
 $('dirInput').onchange = (e) => run(async () => { const list = await fromInput(e.target.files); e.target.value = ''; await load(list); });
-$('paths').addEventListener('click', async (e) => {
+$('pathList').addEventListener('click', async (e) => {
   if (e.target.tagName !== 'BUTTON') return;
   await navigator.clipboard.writeText(e.target.closest('tr').querySelector('code').textContent);
   e.target.textContent = T('copied');
@@ -574,7 +576,7 @@ function settingsText(sec) {
 }
 
 let timer, turn = 0;
-function renderReview() { clearTimeout(timer); timer = setTimeout(() => run(review), 60); }
+function renderReview() { $('zipNote').firstChild.hidden = true; clearTimeout(timer); timer = setTimeout(() => run(review), 60); }
 async function review() {
   const mine = ++turn, acc = picked(), ch = change();
   const missing = !S.accounts.size ? 'needFolder' : !S.chosen.length ? 'needSight' : !S.slots.size ? 'needRanks' : !acc.length ? 'needAccount' : '';
@@ -623,7 +625,7 @@ $('zip').onclick = () => run(async () => {
   const url = URL.createObjectURL(makeZip(files));
   el('a', { href: url, download: `SightSyncer-${when}.zip` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
-  say('note', ['zipDone']);
+  $('zipNote').firstChild.hidden = false;
 });
 
 function renderAll() {

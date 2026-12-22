@@ -78,10 +78,9 @@
  "same": "Tudo já está configurado assim.",
  "howTitle": "Colocar no jogo",
  "download": "Baixar ZIP",
- "extract": "Extraia o ZIP na pasta {saves} e substitua os arquivos.",
+ "extract": "Abra o ZIP. Ele contém uma pasta numerada por conta e só os arquivos que mudam. Não o renomeie nem substitua sua pasta {saves} por ele.",
  "startGame": "Inicie o War Thunder.",
- "restore": "O ZIP também contém um backup datado de cada arquivo de configurações. Para desfazer uma alteração, feche o jogo e renomeie {bak} para {blk}.",
- "zipDone": "ZIP baixado. Extraia-o na pasta {saves}.",
+ "zipDone": "ZIP baixado. Agora siga os passos abaixo do botão.",
  "loaded": "Contas carregadas: {a}. Miras novas: {s}.",
  "skipped": "Arquivos ignorados: {n}.",
  "errNone": "Nenhuma configuração ou mira encontrada. Solte a pasta {saves}, que contém uma pasta numerada por conta.",
@@ -146,5 +145,12 @@
  "noPosts": "Nenhuma publicação encontrada.",
  "noLinks": "Nenhum link de publicação encontrado.",
  "errLive": "O WT Live não respondeu. Tente de novo mais tarde.",
- "errPost": "Não foi possível ler nenhuma mira da publicação {id}."
+ "errPost": "Não foi possível ler nenhuma mira da publicação {id}.",
+ "move": "Mova todas as pastas numeradas do ZIP para a sua pasta {saves}. Os mesmos números já estão lá, então as pastas se mesclam.",
+ "overwrite": "Se uma janela perguntar sobre {blk}, escolha substituir, para todos os arquivos. Se perguntar sobre pastas, escolha mesclar.",
+ "checkFolder": "Olhe dentro de {saves}. Se houver uma pasta nova chamada SightSyncer-…, mova as pastas numeradas dela para {saves} e exclua-a.",
+ "inZip": "O que há no ZIP",
+ "isBlk": "O arquivo de configurações do jogo para uma conta. Ele também guarda a mira e as cores de cada nível. O novo tem suas alterações, e todo o resto continua igual.",
+ "isBak": "Suas configurações antigas, como backup. Para desfazer uma alteração, feche o jogo, exclua {blk} e renomeie {bak} para {blk}. Até lá, o jogo ignora este arquivo.",
+ "isSights": "Os arquivos das miras. Só estão no ZIP para contas que ainda não têm as miras selecionadas."
 }

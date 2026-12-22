@@ -78,10 +78,9 @@
  "same": "Vše už je takto nastaveno.",
  "howTitle": "Přenes do hry",
  "download": "Stáhnout ZIP",
- "extract": "Rozbal ZIP do složky {saves} a nahraď soubory.",
+ "extract": "Otevři ZIP. Obsahuje jednu očíslovanou složku na účet a jen změněné soubory. Nepřejmenovávej ho a nenahrazuj jím složku {saves}.",
  "startGame": "Spusť War Thunder.",
- "restore": "ZIP obsahuje i datovanou zálohu každého souboru nastavení. Chceš-li změnu vrátit, zavři hru a přejmenuj {bak} na {blk}.",
- "zipDone": "ZIP stažen. Rozbal ho do složky {saves}.",
+ "zipDone": "ZIP stažen. Teď postupuj podle kroků pod tlačítkem.",
  "loaded": "Načtené účty: {a}. Nové zaměřovače: {s}.",
  "skipped": "Přeskočené soubory: {n}.",
  "errNone": "Nenalezena žádná nastavení ani zaměřovače. Přetáhni složku {saves}, kde má každý účet svou číslovanou složku.",
@@ -147,5 +146,12 @@
  "noPosts": "Žádné příspěvky nenalezeny.",
  "noLinks": "Žádné odkazy na příspěvky nenalezeny.",
  "errLive": "WT Live neodpovídá. Zkus to později.",
- "errPost": "Z příspěvku {id} se nepodařilo načíst zaměřovač."
+ "errPost": "Z příspěvku {id} se nepodařilo načíst zaměřovač.",
+ "move": "Přesuň všechny očíslované složky ze ZIPu do složky {saves}. Stejná čísla tam už jsou, takže se složky sloučí.",
+ "overwrite": "Pokud se okno zeptá na {blk}, zvol přepsání pro všechny soubory. Pokud se zeptá na složky, zvol sloučení.",
+ "checkFolder": "Podívej se do {saves}. Pokud je tam nová složka s názvem SightSyncer-…, přesuň z ní očíslované složky do {saves} a smaž ji.",
+ "inZip": "Co je v ZIPu",
+ "isBlk": "Soubor nastavení hry pro jeden účet. Ukládá také zaměřovač a barvy každé úrovně. Nový obsahuje tvoje úpravy, vše ostatní v něm zůstává stejné.",
+ "isBak": "Tvoje staré nastavení jako záloha. Chceš-li změnu vrátit, zavři hru, smaž {blk} a přejmenuj {bak} na {blk}. Do té doby hra tento soubor ignoruje.",
+ "isSights": "Soubory zaměřovačů. V ZIPu jsou jen pro účty, které vybrané zaměřovače ještě nemají."
 }

@@ -78,10 +78,9 @@
  "same": "Everything is already set like this.",
  "howTitle": "Put it into the game",
  "download": "Download ZIP",
- "extract": "Extract the ZIP into the {saves} folder and replace the files.",
+ "extract": "Open the ZIP. It holds one numbered folder per account, and only the files that change. Do not rename it, and do not replace your {saves} folder with it.",
  "startGame": "Start War Thunder.",
- "restore": "The ZIP also holds a dated backup of each settings file. To undo a change, close the game and rename {bak} to {blk}.",
- "zipDone": "ZIP downloaded. Extract it into the {saves} folder.",
+ "zipDone": "ZIP downloaded. Now follow the steps below the button.",
  "loaded": "Loaded accounts: {a}. New sights: {s}.",
  "skipped": "Skipped files: {n}.",
  "errNone": "No sight settings or sights found. Drop the {saves} folder that holds one numbered folder per account.",
@@ -158,5 +157,12 @@
  "noPosts": "No posts found.",
  "noLinks": "No post links found.",
  "errLive": "WT Live did not answer. Try again later.",
- "errPost": "No sight could be read from post {id}."
+ "errPost": "No sight could be read from post {id}.",
+ "move": "Move all the numbered folders from the ZIP into your {saves} folder. The same numbers are already there, so the folders merge.",
+ "overwrite": "If a window asks about {blk}, choose to overwrite it, for all files. If it asks about folders, choose to merge them.",
+ "checkFolder": "Look inside {saves}. If there is a new folder named SightSyncer-…, move the numbered folders out of it into {saves} and delete it.",
+ "inZip": "What is in the ZIP",
+ "isBlk": "The game's settings file for one account. It also stores the sight and the colors of every rank. The new one has your edits, and everything else in it stays the same.",
+ "isBak": "Your old settings, as a backup. To undo a change, close the game, delete {blk} and rename {bak} to {blk}. The game ignores this file until then.",
+ "isSights": "The sight files. They are in the ZIP only for accounts that do not have the selected sights yet."
 }

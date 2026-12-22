@@ -15,7 +15,8 @@ It can also add sights from [WT Live](https://live.warthunder.com/feed/sights/).
 3. Choose one or more sights. Edit the settings you want to change. The rest stay as they are.
 4. Drag over the ranks to change.
 5. Choose the accounts, check the summary and press Download ZIP.
-6. Extract the ZIP into the `Saves` folder and replace the files. Then start the game.
+6. Move the numbered folders from the ZIP into the `Saves` folder. Merge the folders and overwrite `global.blk`. Do not replace the whole `Saves` folder, because the ZIP holds only the files that change.
+7. Start the game.
 
 The `Saves` folder is here:
 
@@ -23,7 +24,7 @@ The `Saves` folder is here:
 - Linux: `~/.config/WarThunder`
 - Linux, Flatpak Steam: `~/.var/app/com.valvesoftware.Steam/.config/WarThunder`
 
-The ZIP also holds a dated backup of each settings file, `global.blk.bak-...`. To undo a change, close the game and rename the backup to `global.blk`.
+The ZIP also holds a dated backup of each settings file, `global.blk.bak-...`. To undo a change, close the game, delete `global.blk` and rename the backup to `global.blk`.
 
 ## Why the Saves folder and not UserSights
 

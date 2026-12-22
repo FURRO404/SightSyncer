@@ -24,12 +24,12 @@
 <p id="err" role="alert"></p><p id="note" role="status"></p>
 
 <section id="paths" class="panel"><h2 data-t="where"></h2>
-<p class="dim" data-t="copyHelp"></p>
+<div id="pathList"><p class="dim" data-t="copyHelp"></p>
 <table>
 <tr><td>Windows</td><td><code>%USERPROFILE%\Documents\My Games\WarThunder</code></td><td><button type="button" data-t="copy"></button></td></tr>
 <tr><td>Linux</td><td><code>~/.config/WarThunder</code></td><td><button type="button" data-t="copy"></button></td></tr>
 <tr><td>Linux, Flatpak Steam</td><td><code>~/.var/app/com.valvesoftware.Steam/.config/WarThunder</code></td><td><button type="button" data-t="copy"></button></td></tr>
-</table></section>
+</table></div></section>
 
 <div id="work" hidden>
 <section class="panel"><div class="head"><h2 data-t="s1"></h2><span id="chosen" class="dim"></span><button type="button" id="allSights" data-t="all"></button><button type="button" id="noSights" data-t="none"></button><input type="search" id="find" data-label="search"></div>
@@ -67,11 +67,19 @@
   <h3 data-t="howTitle"></h3>
   <ol id="steps">
     <li data-t="closeFirst"></li>
-    <li><button type="button" id="zip" class="main" data-t="download"></button></li>
+    <li><button type="button" id="zip" class="main" data-t="download"></button> <span id="zipNote" role="status"><span data-t="zipDone" hidden></span></span></li>
     <li data-t="extract"></li>
+    <li><span data-t="move"></span><details id="again"><summary data-t="where"></summary></details></li>
+    <li data-t="overwrite"></li>
+    <li data-t="checkFolder"></li>
     <li data-t="startGame"></li>
   </ol>
-  <p class="dim small" data-t="restore"></p></section>
+  <h3 data-t="inZip"></h3>
+  <dl id="inZip">
+    <dt><code>global.blk</code></dt><dd data-t="isBlk"></dd>
+    <dt><code>global.blk.bak-…</code></dt><dd data-t="isBak"></dd>
+    <dt><code>UserSights/all_tanks</code></dt><dd data-t="isSights"></dd>
+  </dl></section>
 </div>
 
 <footer class="dim" data-t="footer"></footer>
