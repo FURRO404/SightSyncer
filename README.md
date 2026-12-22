@@ -15,8 +15,8 @@ It can also add sights from [WT Live](https://live.warthunder.com/feed/sights/).
 3. Choose one or more sights. Edit the settings you want to change. The rest stay as they are.
 4. Drag over the ranks to change.
 5. Choose the accounts, check the summary and press Download ZIP.
-6. Unzip it. Open the `SightSyncer-...` folder and move the numbered folders inside it into the `Saves` folder. Merge the folders and overwrite `global.blk`, with "Apply to all" ticked. Do not replace the whole `Saves` folder, because the ZIP holds only the files that change.
-7. Delete the ZIP and the leftover `SightSyncer-...` folder. Then start the game.
+6. Unzip it and move the numbered folders into the `Saves` folder. Merge the folders and overwrite `global.blk`, with "Apply to all" ticked. Do not replace the whole `Saves` folder, because the ZIP holds only the files that change.
+7. Delete the ZIP and what is left of it. Then start the game.
 
 The `Saves` folder is here:
 
@@ -38,6 +38,8 @@ A rank can show only one sight at a time. The preview marks the one that is **Se
 
 ## Notes
 
+- If two accounts have different sights with the same name, the second is listed as `name_2`. No sight file is ever overwritten.
+- A settings file with lines that SightSyncer does not know is left alone.
 - The preview is approximate. The range marks depend on the gun and the shell.
 - Tanks newer than `js/data.js` are not recognized. Their own setups are changed only if you select every rank.
 - The game syncs these settings with its server. In a test, it kept the edited file and uploaded it after login.

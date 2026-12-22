@@ -76,7 +76,7 @@
  "same": "Vše už je takto nastaveno.",
  "howTitle": "Přenes do hry",
  "download": "Stáhnout ZIP",
- "extract": "Rozbal ho a otevři složku SightSyncer-….",
+ "extract": "Rozbal ho. Očíslované složky uvnitř jsou tvoje účty.",
  "zipDone": "ZIP stažen. Teď postupuj podle kroků pod tlačítkem.",
  "loaded": "Načtené účty: {a}. Nové zaměřovače: {s}.",
  "skipped": "Přeskočené soubory: {n}.",
@@ -142,7 +142,7 @@
  "noLinks": "Žádné odkazy na příspěvky nenalezeny.",
  "errLive": "WT Live neodpovídá. Zkus to později.",
  "errPost": "Z příspěvku {id} se nepodařilo načíst zaměřovač.",
- "move": "Přesuň celý její obsah do složky {saves}.",
+ "move": "Přesuň všechny očíslované složky do složky {saves}.",
  "overwrite": "Na dotaz zvol sloučení a přepsání, se zaškrtnutým „Použít na vše“.",
  "inZip": "Co je v ZIPu",
  "isBlk": "Soubor nastavení hry pro jeden účet. Ukládá také zaměřovač a barvy každé úrovně. Nový obsahuje tvoje úpravy, vše ostatní v něm zůstává stejné.",
@@ -152,5 +152,6 @@
  "setInGame": "Nastavit ve hře",
  "ownToo": "{n}. Dostanou stejný zaměřovač, barvy a nastavení jako jejich úroveň.",
  "closeGame": "Zavři War Thunder.",
- "finish": "Smaž ZIP i prázdnou složku a spusť War Thunder."
+ "finish": "Smaž ZIP i to, co z něj zbylo, a spusť War Thunder.",
+ "errFormat": "Tento soubor nastavení má řádky, které SightSyncer nezná. Zůstane beze změny, aby se nic neztratilo."
 }

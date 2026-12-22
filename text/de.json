@@ -76,7 +76,7 @@
  "same": "Alles ist bereits so eingestellt.",
  "howTitle": "Ins Spiel übernehmen",
  "download": "ZIP herunterladen",
- "extract": "Entpacke es und öffne den Ordner SightSyncer-….",
+ "extract": "Entpacke es. Die nummerierten Ordner darin sind deine Konten.",
  "zipDone": "ZIP heruntergeladen. Folge jetzt den Schritten unter der Schaltfläche.",
  "loaded": "Geladene Konten: {a}. Neue Visiere: {s}.",
  "skipped": "Übersprungene Dateien: {n}.",
@@ -139,7 +139,7 @@
  "noLinks": "Keine Links zu Beiträgen gefunden.",
  "errLive": "WT Live antwortet nicht. Versuche es später erneut.",
  "errPost": "Aus Beitrag {id} konnte kein Visier gelesen werden.",
- "move": "Verschiebe alles darin in deinen Ordner {saves}.",
+ "move": "Verschiebe alle nummerierten Ordner in deinen Ordner {saves}.",
  "overwrite": "Wenn du gefragt wirst, wähle Zusammenführen und Überschreiben, mit Haken bei „Auf alle anwenden“.",
  "inZip": "Was im ZIP ist",
  "isBlk": "Die Einstellungsdatei des Spiels für ein Konto. Sie speichert auch das Visier und die Farben jedes Rangs. Die neue enthält deine Änderungen, alles andere darin bleibt gleich.",
@@ -149,5 +149,6 @@
  "setInGame": "Im Spiel einstellen",
  "ownToo": "{n}. Sie bekommen dasselbe Visier, dieselben Farben und Einstellungen wie ihr Rang.",
  "closeGame": "Schließ War Thunder.",
- "finish": "Lösche das ZIP und den leeren Ordner und starte War Thunder."
+ "finish": "Lösche das ZIP und die Reste davon und starte War Thunder.",
+ "errFormat": "Diese Einstellungsdatei enthält Zeilen, die SightSyncer nicht kennt. Sie bleibt unverändert, damit nichts verloren geht."
 }

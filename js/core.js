@@ -78,6 +78,10 @@ export function openSettings(bin) {
   const setups = section ? childrenOf(lines, ends, section.start + 1, section.end).map((c) => ({
     name: c.name, raw: lines.slice(c.start, c.end + 1),
   })) : [];
+  if (section) {
+    const inside = lines.slice(section.start + 1, section.end).filter((l) => l.trim()).length;
+    if (inside !== setups.reduce((n, s) => n + s.raw.filter((l) => l.trim()).length, 0) || !setups.every(isPlain)) throw new Error('errFormat');
+  }
   return { eol, lines, parent, section, setups };
 }
 
@@ -126,6 +130,14 @@ export function writeSetup(name, map) {
   return out;
 }
 
+/** Whether readSetup and writeSetup keep every line of a setup. If not, the file is refused, so that nothing gets lost. */
+function isPlain({ name, raw }) {
+  const tidy = (lines) => lines.map((l) => l.replace(/\s|;\s*$/g, '').replace(/^"([^"]*)"\{/, '$1{')).filter(Boolean).sort().join('\n');
+  let depth = 0;
+  for (const l of raw) { if (OPEN.test(l)) { if (/\{\}\s*$/.test(l)) continue; if (++depth > 2) return false; } else if (l.trim() === '}') depth--; }
+  return tidy(raw) === tidy(writeSetup(name, readSetup(raw.slice(1, -1))));
+}
+
 export const setupOf = (setup) => readSetup(setup.raw.slice(1, -1));
 export const unquote = (v) => (v || '').replace(/^"([^]*)"$/, '$1');
 export const sightOf = (map) => utf8(unquote(map.get('crosshair:t')));
@@ -143,10 +155,10 @@ export function applyChange(bin, { slots, sight = null, fields = new Map() }) {
   const stats = { changed: 0, created: 0, tanks: 0, unknown: 0 };
   const seen = new Set(), next = [], everything = ALL_SLOTS.every((s) => slots.has(s));
   const work = sight !== null || fields.size > 0;
-  const merge = (map) => {
+  const merge = (map, isNew = false) => {
     const out = new Map(map);
     if (sight !== null) out.set('crosshair:t', `"${binOf(sight)}"`);
-    else if (!out.has('crosshair:t')) out.set('crosshair:t', '""'); // the default sight
+    else if (isNew) out.set('crosshair:t', '""'); // the default sight
     for (const [k, v] of fields) out.set(k, v);
     return out;
   };
@@ -168,7 +180,7 @@ export function applyChange(bin, { slots, sight = null, fields = new Map() }) {
   for (const slot of slots) {
     if (seen.has(slot) || !work) continue;
     stats.created++;
-    next.push({ name: slot, raw: writeSetup(slot, merge(new Map())) });
+    next.push({ name: slot, raw: writeSetup(slot, merge(new Map(), true)) });
   }
   const touched = stats.changed + stats.created + stats.tanks > 0;
   return { text: touched ? closeSettings(doc, next) : bin, touched, stats };

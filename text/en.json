@@ -76,7 +76,7 @@
  "same": "Everything is already set like this.",
  "howTitle": "Put it into the game",
  "download": "Download ZIP",
- "extract": "Unzip it and open the SightSyncer-… folder.",
+ "extract": "Unzip it. The numbered folders inside are your accounts.",
  "zipDone": "ZIP downloaded. Now follow the steps below the button.",
  "loaded": "Loaded accounts: {a}. New sights: {s}.",
  "skipped": "Skipped files: {n}.",
@@ -153,7 +153,7 @@
  "noLinks": "No post links found.",
  "errLive": "WT Live did not answer. Try again later.",
  "errPost": "No sight could be read from post {id}.",
- "move": "Move everything inside it into your {saves} folder.",
+ "move": "Move all the numbered folders into your {saves} folder.",
  "overwrite": "If asked, choose Merge (Write Into in KDE) and Overwrite, with \"Apply to all\" ticked.",
  "inZip": "What is in the ZIP",
  "isBlk": "The game's settings file for one account. It also stores the sight and the colors of every rank. The new one has your edits, and everything else in it stays the same.",
@@ -163,5 +163,6 @@
  "setInGame": "Set in game",
  "ownToo": "{n}. They get the same sight, colors and settings as their rank.",
  "closeGame": "Close War Thunder.",
- "finish": "Delete the ZIP and the empty folder, then start War Thunder."
+ "finish": "Delete the ZIP and what is left of it, then start War Thunder.",
+ "errFormat": "This settings file has lines that SightSyncer does not know. It is left alone, so that nothing gets lost."
 }

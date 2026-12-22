@@ -76,7 +76,7 @@
  "same": "Már minden így van beállítva.",
  "howTitle": "Tedd be a játékba",
  "download": "ZIP letöltése",
- "extract": "Csomagold ki, és nyisd meg a SightSyncer-… mappát.",
+ "extract": "Csomagold ki. A benne lévő számozott mappák a fiókjaid.",
  "zipDone": "A ZIP letöltve. Most kövesd a gomb alatti lépéseket.",
  "loaded": "Betöltött fiókok: {a}. Új célzókák: {s}.",
  "skipped": "Kihagyott fájlok: {n}.",
@@ -126,7 +126,7 @@
  "noLinks": "Nem található bejegyzéslink.",
  "errLive": "A WT Live nem válaszol. Próbáld újra később.",
  "errPost": "Nem sikerült célzókát olvasni ebből a bejegyzésből: {id}.",
- "move": "Helyezd át a teljes tartalmát a {saves} mappába.",
+ "move": "Helyezd át az összes számozott mappát a {saves} mappába.",
  "overwrite": "Ha rákérdez, válaszd az egyesítést és a felülírást, bejelölt „Alkalmazás mindre” mellett.",
  "inZip": "Mi van a ZIP-ben",
  "isBlk": "A játék beállításfájlja egy fiókhoz. Ez tárolja az egyes rangok célzókáját és színeit is. Az új fájlban benne vannak a módosításaid, minden más változatlan.",
@@ -136,5 +136,6 @@
  "setInGame": "Beállítás a játékban",
  "ownToo": "{n}. Ugyanazt a célzókát, színeket és beállításokat kapják, mint a rangjuk.",
  "closeGame": "Zárd be a War Thundert.",
- "finish": "Töröld a ZIP-et és az üres mappát, majd indítsd el a War Thundert."
+ "finish": "Töröld a ZIP-et és ami megmaradt belőle, majd indítsd el a War Thundert.",
+ "errFormat": "Ebben a beállításfájlban olyan sorok vannak, amelyeket a SightSyncer nem ismer. Változatlan marad, hogy semmi se vesszen el."
 }

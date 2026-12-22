@@ -6,7 +6,7 @@ const load = (c) => fetch(`text/${c}.json`).then((r) => r.json()).catch(() => ({
 let base = null, text = {}, wanted;
 
 /** The text for a key, with values such as {n} put in. A key without a text is returned as it is. */
-export const T = (k, v = {}) => (text[k] ?? k).replace(/\{(\w+)\}/g, (m, x) => v[x] ?? CODE[x] ?? m);
+export const T = (k, v = {}) => (Object.hasOwn(text, k) ? text[k] : k).replace(/\{(\w+)\}/g, (m, x) => v[x] ?? CODE[x] ?? m);
 
 /** The same text as nodes, with file and folder names as code. */
 export function nodes(k) {

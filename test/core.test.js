@@ -1,8 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../js/core.js';
-import { makeZip } from '../js/zip.js';
-import { readZip } from '../js/zip.js';
+import { makeZip, readZip } from '../js/zip.js';
 import { buildSight } from '../js/preview.js';
 
 const setup = (name, sight, extra = '') => `        ${name}{\n          crosshair:t="${sight}"\n          crosshairColor:c=0, 0, 0, 255\n${extra}        }\n`;
@@ -82,4 +81,22 @@ test('ZIP files survive a round trip', async () => {
   const [f] = readZip(new Uint8Array(await makeZip([{ path: 'a/ä.blk', bytes }]).arrayBuffer()));
   assert.equal(f.path, 'a/ä.blk');
   assert.deepEqual(await f.bytes(), bytes);
+});
+
+test('a file with lines that would get lost is refused', () => {
+  for (const extra of ['          // note\n', '          a{\n            b{\n              x:i=1\n            }\n          }\n', '          a{ x:i=1 }\n', '          x-y:i=1\n', '          x:i=1\n          x:i=2\n']) {
+    assert.throws(() => C.openSettings(file(section(setup('country_usa_1', 'mine', extra)))), extra);
+  }
+  assert.throws(() => C.openSettings(file(section('        x:i=1\n' + setup('country_usa_1', 'mine')))), /errFormat/);
+});
+
+test('a setup without a sight stays without one', () => {
+  const bare = settings.replace('          crosshair:t="short_range_sight"\r\n', '');
+  assert.equal(map(C.applyChange(bare, { fields: red, slots }).text).get('us_m2a4').has('crosshair:t'), false);
+});
+
+test('LF files and Cyrillic names work', () => {
+  const r = C.applyChange(settings.replaceAll('\r\n', '\n'), { slots, sight: 'Прицел 1' });
+  assert.ok(!r.text.includes('\r'));
+  assert.equal(C.sightOf(map(r.text).get('us_m2a4')), 'Прицел 1');
 });

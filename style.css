@@ -23,7 +23,7 @@ body.loaded #drop{padding:12px 16px}body.loaded #drop b{font-size:14px}body.load
 body.over #drop{border-color:var(--acc);background:var(--panel)}
 body.over{box-shadow:inset 0 0 0 3px var(--acc)}
 #err{color:var(--foe)}#note{color:var(--dim)}#zipNote{color:var(--ok);margin-left:8px}#err:empty,#note:empty{display:none}
-button,select,input[type=search],input[type=text],input[type=number]{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit;min-width:0;max-width:100%}
+button,select,input[type=search],input[type=number]{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit;min-width:0;max-width:100%}
 button{color:var(--acc);cursor:pointer;background:none}
 button:hover,select:hover{border-color:var(--acc)}
 button:disabled{opacity:.45;cursor:default}
@@ -63,7 +63,6 @@ textarea{flex:1;min-width:0;background:var(--bg);color:var(--tx);border:1px soli
 .seg button[aria-pressed=true]{color:var(--acc);border-color:var(--acc);z-index:1}
 
 .inline{display:flex;align-items:center;gap:8px;min-width:0}
-.block{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:10px}
 #settings{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;margin-top:12px}
 #tabs{display:flex;flex-direction:column;gap:4px}
 #tabs button{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;text-align:left;color:var(--tx);border-color:transparent;white-space:nowrap}
@@ -78,7 +77,7 @@ h3{font-size:15px;margin:0;flex:1;font-weight:600;overflow-wrap:anywhere}
 .edited{border-color:var(--acc)!important}
 .field{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border:1px solid transparent;border-bottom-color:var(--line);padding:7px 8px}
 .field.edited{border-radius:6px}
-.field>label,.field>.lab{flex:1;min-width:150px}
+.field>.lab{flex:1;min-width:150px}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ctl input[type=color]{width:52px;height:28px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;cursor:pointer}
 .ctl input[type=number]{width:78px;padding:3px 6px}
@@ -102,7 +101,6 @@ h3{font-size:15px;margin:0;flex:1;font-weight:600;overflow-wrap:anywhere}
 #summary dt{color:var(--dim)}#summary dd{margin:0;min-width:0;overflow-wrap:anywhere}
 #summary dd>div+div{margin-top:8px}#summary b{font-weight:600}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid #4a5361;vertical-align:-2px}
-.tick{display:flex;gap:10px;align-items:center;margin-top:12px}
 #review>h3{border-top:1px solid var(--line);padding-top:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{max-width:100%;padding:3px 10px;border-radius:14px;color:var(--tx);background:var(--bg);font-size:13px;overflow-wrap:anywhere}

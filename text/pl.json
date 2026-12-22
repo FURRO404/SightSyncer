@@ -76,7 +76,7 @@
  "same": "Wszystko jest już tak ustawione.",
  "howTitle": "Przenieś do gry",
  "download": "Pobierz ZIP",
- "extract": "Rozpakuj go i otwórz folder SightSyncer-….",
+ "extract": "Rozpakuj go. Foldery z numerami w środku to twoje konta.",
  "zipDone": "Pobrano ZIP. Teraz wykonaj kroki pod przyciskiem.",
  "loaded": "Wczytane konta: {a}. Nowe celowniki: {s}.",
  "skipped": "Pominięte pliki: {n}.",
@@ -142,7 +142,7 @@
  "noLinks": "Nie znaleziono linków do postów.",
  "errLive": "WT Live nie odpowiada. Spróbuj później.",
  "errPost": "Nie udało się odczytać celownika z posta {id}.",
- "move": "Przenieś całą jego zawartość do folderu {saves}.",
+ "move": "Przenieś wszystkie foldery z numerami do folderu {saves}.",
  "overwrite": "Na pytanie wybierz scalenie i zastąpienie, z zaznaczonym „Zastosuj do wszystkich”.",
  "inZip": "Co jest w ZIP",
  "isBlk": "Plik ustawień gry dla jednego konta. Przechowuje też celownik i kolory każdej rangi. Nowy zawiera twoje zmiany, a cała reszta pozostaje taka sama.",
@@ -152,5 +152,6 @@
  "setInGame": "Ustaw w grze",
  "ownToo": "{n}. Dostaną ten sam celownik, kolory i ustawienia co ich ranga.",
  "closeGame": "Zamknij War Thunder.",
- "finish": "Usuń ZIP i pusty folder, a potem uruchom War Thunder."
+ "finish": "Usuń ZIP i to, co z niego zostało, a potem uruchom War Thunder.",
+ "errFormat": "Ten plik ustawień ma wiersze, których SightSyncer nie zna. Pozostaje bez zmian, aby nic nie zginęło."
 }

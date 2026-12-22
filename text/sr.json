@@ -76,7 +76,7 @@
  "same": "Sve je već tako podešeno.",
  "howTitle": "Prebaci u igru",
  "download": "Preuzmi ZIP",
- "extract": "Raspakuj ga i otvori fasciklu SightSyncer-….",
+ "extract": "Raspakuj ga. Numerisane fascikle unutra su tvoji nalozi.",
  "zipDone": "ZIP je preuzet. Sada prati korake ispod dugmeta.",
  "loaded": "Učitani nalozi: {a}. Novi nišani: {s}.",
  "skipped": "Preskočene datoteke: {n}.",
@@ -126,7 +126,7 @@
  "noLinks": "Nema pronađenih linkova objava.",
  "errLive": "WT Live ne odgovara. Pokušaj kasnije.",
  "errPost": "Nijedan nišan nije mogao da se pročita iz objave {id}.",
- "move": "Premesti sav njen sadržaj u svoju fasciklu {saves}.",
+ "move": "Premesti sve numerisane fascikle u svoju fasciklu {saves}.",
  "overwrite": "Ako te pita, izaberi spajanje i zamenu, sa označenim „Primeni na sve“.",
  "inZip": "Šta je u ZIP-u",
  "isBlk": "Datoteka podešavanja igre za jedan nalog. Čuva i nišan i boje svakog ranga. Nova sadrži tvoje izmene, a sve ostalo u njoj ostaje isto.",
@@ -136,5 +136,6 @@
  "setInGame": "Postavi u igri",
  "ownToo": "{n}. Dobijaju isti nišan, boje i podešavanja kao njihov rang.",
  "closeGame": "Zatvori War Thunder.",
- "finish": "Obriši ZIP i praznu fasciklu, pa pokreni War Thunder."
+ "finish": "Obriši ZIP i ono što je od njega ostalo, pa pokreni War Thunder.",
+ "errFormat": "Ova datoteka podešavanja ima redove koje SightSyncer ne poznaje. Ne menja se, da se ništa ne izgubi."
 }

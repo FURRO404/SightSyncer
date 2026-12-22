@@ -76,7 +76,7 @@
  "same": "Her şey zaten böyle ayarlı.",
  "howTitle": "Oyuna aktar",
  "download": "ZIP indir",
- "extract": "Arşivi çıkar ve SightSyncer-… klasörünü aç.",
+ "extract": "Arşivi çıkar. İçindeki numaralı klasörler hesaplarındır.",
  "zipDone": "ZIP indirildi. Şimdi düğmenin altındaki adımları izle.",
  "loaded": "Yüklenen hesaplar: {a}. Yeni nişangahlar: {s}.",
  "skipped": "Atlanan dosyalar: {n}.",
@@ -142,7 +142,7 @@
  "noLinks": "Gönderi bağlantısı bulunamadı.",
  "errLive": "WT Live yanıt vermiyor. Daha sonra tekrar dene.",
  "errPost": "{id} numaralı gönderiden nişangah okunamadı.",
- "move": "İçindeki her şeyi {saves} klasörüne taşı.",
+ "move": "Tüm numaralı klasörleri {saves} klasörüne taşı.",
  "overwrite": "Sorulursa \"Tümüne uygula\" işaretliyken birleştirmeyi ve üzerine yazmayı seç.",
  "inZip": "ZIP içinde ne var",
  "isBlk": "Bir hesabın oyun ayarları dosyası. Her seviyenin nişangahını ve renklerini de saklar. Yenisinde senin değişikliklerin var, geri kalan her şey aynı kalır.",
@@ -152,5 +152,6 @@
  "setInGame": "Oyunda ayarla",
  "ownToo": "{n}. Seviyeleriyle aynı nişangahı, renkleri ve ayarları alırlar.",
  "closeGame": "War Thunder'ı kapat.",
- "finish": "ZIP dosyasını ve boş klasörü sil, sonra War Thunder'ı başlat."
+ "finish": "ZIP dosyasını ve ondan kalanları sil, sonra War Thunder'ı başlat.",
+ "errFormat": "Bu ayar dosyasında SightSyncer'ın bilmediği satırlar var. Hiçbir şey kaybolmasın diye değiştirilmez."
 }

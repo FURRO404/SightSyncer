@@ -76,7 +76,7 @@
  "same": "Totul este deja setat așa.",
  "howTitle": "Pune-l în joc",
  "download": "Descarcă ZIP",
- "extract": "Dezarhivează-l și deschide dosarul SightSyncer-….",
+ "extract": "Dezarhivează-l. Dosarele numerotate din el sunt conturile tale.",
  "zipDone": "ZIP descărcat. Acum urmează pașii de sub buton.",
  "loaded": "Conturi încărcate: {a}. Vizoare noi: {s}.",
  "skipped": "Fișiere omise: {n}.",
@@ -124,7 +124,7 @@
  "noLinks": "Nu s-au găsit linkuri către postări.",
  "errLive": "WT Live nu răspunde. Încearcă mai târziu.",
  "errPost": "Nu s-a putut citi niciun vizor din postarea {id}.",
- "move": "Mută tot conținutul lui în dosarul tău {saves}.",
+ "move": "Mută toate dosarele numerotate în dosarul tău {saves}.",
  "overwrite": "Dacă ești întrebat, alege îmbinarea și suprascrierea, cu „Aplică la toate” bifat.",
  "inZip": "Ce conține ZIP-ul",
  "isBlk": "Fișierul de setări al jocului pentru un cont. Păstrează și vizorul și culorile fiecărui rang. Cel nou conține modificările tale, iar restul rămâne la fel.",
@@ -134,5 +134,6 @@
  "setInGame": "Setează în joc",
  "ownToo": "{n}. Primesc același vizor, aceleași culori și setări ca rangul lor.",
  "closeGame": "Închide War Thunder.",
- "finish": "Șterge ZIP-ul și dosarul gol, apoi pornește War Thunder."
+ "finish": "Șterge ZIP-ul și ce a rămas din el, apoi pornește War Thunder.",
+ "errFormat": "Acest fișier de setări are linii pe care SightSyncer nu le cunoaște. Rămâne neschimbat, ca să nu se piardă nimic."
 }

@@ -2,7 +2,7 @@
 import { readZip } from './zip.js';
 
 const HOST = 'https://live.warthunder.com';
-const MAX_ZIP = 100e6, MAX_SIGHT = 64e6;
+const MAX_ZIP = 100e6, MAX_SIGHTS = 200e6, MAX_FILES = 200; // the limits of one post
 
 async function get(url, ms, init = {}) {
   let r;
@@ -31,18 +31,37 @@ export async function feed({ sort, search, page }) {
 }
 
 /** A file name that every system and the settings file accept. */
-export const cleanName = (path) => path.split('/').pop().replace(/\.blk$/i, '').replace(/[<>:"|?*\\\x00-\x1f]/g, '_').replace(/^[. ]+|[. ]+$/g, '') || 'sight';
+export const cleanName = (path) => path.split('/').pop().replace(/\.blk$/i, '').replace(/[<>:"|?*~\\\x00-\x1f]/g, '_').replace(/^[. ]+|[. ]+$/g, '') || 'sight';
+
+/** Stops at MAX_ZIP, whatever size the post claims. */
+async function download(r) {
+  const parts = [], reader = r.body.getReader();
+  for (let size = 0; ;) {
+    let step;
+    try { step = await reader.read(); } catch { throw new Error('errLive'); }
+    if (step.done) break;
+    size += step.value.length;
+    if (size > MAX_ZIP) { reader.cancel().catch(() => {}); throw new Error('errPost'); }
+    parts.push(step.value);
+  }
+  return new Uint8Array(await new Blob(parts).arrayBuffer());
+}
 
 /** The .blk files of a post, as [{ name, bytes }]. file is known when the post came from the feed. */
 export async function postFiles(id, file) {
   file ||= (await api('posts/get', { lang_group: id, language: 'en' }))?.file;
   if (!file?.link || file.size > MAX_ZIP) throw new Error('errPost');
   const r = await get(file.link, 90000);
-  let zip;
-  try { zip = new Uint8Array(await r.arrayBuffer()); } catch { throw new Error('errLive'); }
+  const zip = await download(r);
   try {
-    const out = [];
-    for (const f of readZip(zip)) if (/\.blk$/i.test(f.path) && !f.path.startsWith('__MACOSX/')) out.push({ name: cleanName(f.path), bytes: await f.bytes(MAX_SIGHT) });
+    const out = [], files = readZip(zip).filter((f) => /\.blk$/i.test(f.path) && !f.path.startsWith('__MACOSX/'));
+    if (files.length > MAX_FILES) throw new Error('errPost');
+    let left = MAX_SIGHTS;
+    for (const f of files) {
+      const bytes = await f.bytes(left);
+      left -= bytes.length;
+      out.push({ name: cleanName(f.path), bytes });
+    }
     return out;
   } catch { throw new Error('errPost'); }
 }

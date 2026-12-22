@@ -76,7 +76,7 @@
  "same": "Tudo já está configurado assim.",
  "howTitle": "Colocar no jogo",
  "download": "Baixar ZIP",
- "extract": "Descompacte e abra a pasta SightSyncer-….",
+ "extract": "Descompacte. As pastas numeradas são as suas contas.",
  "zipDone": "ZIP baixado. Agora siga os passos abaixo do botão.",
  "loaded": "Contas carregadas: {a}. Miras novas: {s}.",
  "skipped": "Arquivos ignorados: {n}.",
@@ -141,7 +141,7 @@
  "noLinks": "Nenhum link de publicação encontrado.",
  "errLive": "O WT Live não respondeu. Tente de novo mais tarde.",
  "errPost": "Não foi possível ler nenhuma mira da publicação {id}.",
- "move": "Mova todo o conteúdo dela para a sua pasta {saves}.",
+ "move": "Mova todas as pastas numeradas para a sua pasta {saves}.",
  "overwrite": "Se for perguntado, escolha Mesclar e Substituir, com \"Aplicar a todos\" marcado.",
  "inZip": "O que há no ZIP",
  "isBlk": "O arquivo de configurações do jogo para uma conta. Ele também guarda a mira e as cores de cada nível. O novo tem suas alterações, e todo o resto continua igual.",
@@ -151,5 +151,6 @@
  "setInGame": "Ativar no jogo",
  "ownToo": "{n}. Eles recebem a mesma mira, cores e configurações do seu nível.",
  "closeGame": "Feche o War Thunder.",
- "finish": "Exclua o ZIP e a pasta vazia e inicie o War Thunder."
+ "finish": "Exclua o ZIP e o que sobrou dele e inicie o War Thunder.",
+ "errFormat": "Este arquivo de configurações tem linhas que o SightSyncer não conhece. Ele não é alterado, para que nada se perca."
 }

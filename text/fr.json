@@ -76,7 +76,7 @@
  "same": "Tout est déjà réglé ainsi.",
  "howTitle": "Mettre dans le jeu",
  "download": "Télécharger le ZIP",
- "extract": "Décompressez-le et ouvrez le dossier SightSyncer-….",
+ "extract": "Décompressez-le. Les dossiers numérotés sont vos comptes.",
  "zipDone": "ZIP téléchargé. Suivez maintenant les étapes sous le bouton.",
  "loaded": "Comptes chargés : {a}. Nouveaux viseurs : {s}.",
  "skipped": "Fichiers ignorés : {n}.",
@@ -145,7 +145,7 @@
  "noLinks": "Aucun lien de publication trouvé.",
  "errLive": "WT Live ne répond pas. Réessayez plus tard.",
  "errPost": "Aucun viseur lisible dans la publication {id}.",
- "move": "Déplacez tout son contenu dans votre dossier {saves}.",
+ "move": "Déplacez tous les dossiers numérotés dans votre dossier {saves}.",
  "overwrite": "Si on vous le demande, choisissez Fusionner et Écraser, avec « Appliquer à tous » coché.",
  "inZip": "Contenu du ZIP",
  "isBlk": "Le fichier de réglages du jeu pour un compte. Il contient aussi le viseur et les couleurs de chaque rang. Le nouveau contient vos modifications, tout le reste est inchangé.",
@@ -155,5 +155,6 @@
  "setInGame": "Activer en jeu",
  "ownToo": "{n}. Ils reçoivent le même viseur, les mêmes couleurs et réglages que leur rang.",
  "closeGame": "Fermez War Thunder.",
- "finish": "Supprimez le ZIP et le dossier vide, puis lancez War Thunder."
+ "finish": "Supprimez le ZIP et ce qu'il en reste, puis lancez War Thunder.",
+ "errFormat": "Ce fichier de réglages contient des lignes inconnues de SightSyncer. Il reste intact pour ne rien perdre."
 }

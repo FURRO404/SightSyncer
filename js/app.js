@@ -6,6 +6,7 @@ import { buildSight, drawSight } from './preview.js';
 import { fromDrop, fromPicker, fromInput } from './files.js';
 import { makeZip } from './zip.js';
 import { feed, postFiles, postIds } from './live.js';
+import { addSight, fileFor, usableName } from './library.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -16,8 +17,8 @@ const el = (tag, props = {}, ...kids) => {
 const LABELS = new Map(BUILTIN);
 const label = (name) => (name === '' ? T('defaultSight') : !LABELS.has(name) || S.sights.has(name) ? name : T(name) === name ? LABELS.get(name) : T(name));
 const S = {
-  accounts: new Map(),  // uid -> { uid, read, modified, setups, sights: Set, picked, error }
-  sights: new Map(),    // name -> { name, read, model }
+  accounts: new Map(),  // uid -> { uid, read, modified, setups, sights: file name -> name in S.sights, picked, error }
+  sights: new Map(),    // name -> { name, base, bytes, live, model }
   presets: new Map(),   // name -> setup Map
   last: null,
   chosen: [],           // names of the selected sights
@@ -42,26 +43,32 @@ function say(id, ...lines) {
   if (id === 'err') $('err').scrollIntoView({ block: 'nearest' });
 }
 
-// The same sight is often in many accounts. One copy is enough.
-const kindKnown = (name, us, parts) => us >= 0 && parts[us + 1] === 'all_tanks' && S.sights.has(name);
+// One folder at a time, so that two drops cannot mix.
+let loading = Promise.resolve();
+function load(files) {
+  const job = loading.then(() => loadNow(files));
+  loading = job.catch(() => {});
+  return job;
+}
 
-async function load(files) {
-  let sights = 0, skipped = 0, accounts = 0;
+/** A folder with accounts replaces what was loaded before, except for sights from WT Live. Loose sights are added. */
+async function loadNow(files) {
+  const accounts = new Map(), found = [], presets = new Map();
+  let skipped = 0, last = null;
   for (const f of files) {
     const parts = f.path.split('/'), file = parts.pop();
     const at = parts.lastIndexOf('production');
     const uid = at >= 0 ? parts[at - 1] ?? '' : null;
     if (file === 'lastlogin.blk') {
-      S.last = /uid:i64\s*=\s*(\d+)/.exec(C.toBin(await f.read()))?.[1] || S.last;
+      last = /uid:i64\s*=\s*(\d+)/.exec(C.toBin(await f.read()))?.[1] || last;
       continue;
     }
+    // "last" is the game's own copy. Without its number an account has no place in the ZIP.
+    if (uid !== null && !/^\d+$/.test(uid)) continue;
     if (file === 'global.blk' && at === parts.length - 1) {
-      if (!/^\d*$/.test(uid)) continue; // "last" is the game's own copy
-      const id = uid || 'production';
-      const a = { uid: id, read: f.read, modified: f.modified, sights: S.accounts.get(id)?.sights || new Set(), picked: true, setups: new Map(), error: '' };
+      const a = { uid, read: f.read, modified: f.modified, sights: new Map(), picked: true, setups: new Map(), error: '' };
       try { a.setups = readSetups(C.toBin(await f.read())); } catch (e) { a.error = e.message; a.picked = false; }
-      S.accounts.set(id, a);
-      accounts++;
+      accounts.set(uid, a);
       continue;
     }
     if (!/\.blk$/i.test(file)) continue;
@@ -70,25 +77,38 @@ async function load(files) {
     if (parts.includes('dev') || parts.includes('last')) continue;
     const folder = us >= 0 ? parts[us + 1] : parts.at(-1);
     if (us >= 0 && folder && folder !== 'all_tanks' && folder !== 'tank_sight_presets') { skipped++; continue; }
-    const name = file.replace(/\.blk$/i, '');
-    if (kindKnown(name, us, parts)) { if (uid !== null) (S.pending ??= []).push([uid || 'production', name]); continue; }
-    const bytes = await f.read();
-    if (bytes.length > 64e6 || bytes[0] < 9) { skipped++; continue; }
-    const text = new TextDecoder().decode(bytes), kind = C.kindOf(text);
-    if (kind === 'preset') S.presets.set(name, C.readSetup(C.toBin(bytes).split(/\r?\n/)));
-    else if (kind === 'sight') {
-      if (!S.sights.has(name)) { S.sights.set(name, { name, bytes }); sights++; }
-      if (uid !== null && us >= 0) (S.pending ??= []).push([uid || 'production', name]);
-    } else skipped++;
+    const name = file.replace(/\.blk$/i, ''), bytes = await f.read();
+    if (bytes.length > 64e6 || bytes[0] < 9 || !usableName(name)) { skipped++; continue; }
+    const kind = C.kindOf(new TextDecoder().decode(bytes));
+    if (kind === 'preset') presets.set(name, C.readSetup(C.toBin(bytes).split(/\r?\n/)));
+    else if (kind === 'sight') found.push({ name, bytes, uid: us >= 0 ? uid : null });
+    else skipped++;
   }
-  for (const [uid, name] of S.pending || []) S.accounts.get(uid)?.sights.add(name);
-  if (S.last && accounts) for (const a of S.accounts.values()) a.picked = !a.error && (S.accounts.size === 1 || !S.accounts.has(S.last) || a.uid === S.last);
-  if (!S.accounts.size) { say('err', ['errNone']); return; }
+  if (!accounts.size && !(S.accounts.size && (found.length || presets.size))) { say('err', ['errNone']); return; }
+
+  const known = new Set(S.sights.keys());
+  if (accounts.size) {
+    for (const [name, s] of S.sights) if (!s.live) S.sights.delete(name);
+    S.presets.clear();
+    S.last = last;
+    for (const a of accounts.values()) {
+      const before = S.accounts.get(a.uid);
+      if (!a.error) a.picked = before && !before.error ? before.picked : accounts.size === 1 || !accounts.has(last) || a.uid === last;
+    }
+    S.accounts = accounts;
+  }
+  for (const [name, map] of presets) S.presets.set(name, map);
+  for (const { name, bytes, uid } of found) {
+    const listed = addSight(S.sights, name, bytes);
+    if (accounts.size) accounts.get(uid)?.sights.set(name, listed);
+  }
+  S.chosen = S.chosen.filter((n) => S.sights.has(n) || n === '' || LABELS.has(n));
+  for (const f of [...$('views').children]) dropView(f); // a file can have changed under the same name
   document.body.classList.add('loaded');
   $('work').hidden = false;
   $('paths').hidden = true;
   $('again').append($('pathList')); // needed again when the ZIP is extracted
-  say('note', ['loaded', { a: accounts, s: sights }], ...(skipped ? [['skipped', { n: skipped }]] : []));
+  say('note', ['loaded', { a: accounts.size, s: [...S.sights.keys()].filter((n) => !known.has(n)).length }], ...(skipped ? [['skipped', { n: skipped }]] : []));
   renderAll();
 }
 
@@ -115,7 +135,8 @@ $('pick').onclick = () => (window.showDirectoryPicker ? run(async () => load(awa
 $('dirInput').onchange = (e) => run(async () => { const list = await fromInput(e.target.files); e.target.value = ''; await load(list); });
 $('pathList').addEventListener('click', async (e) => {
   if (e.target.tagName !== 'BUTTON') return;
-  await navigator.clipboard.writeText(e.target.closest('tr').querySelector('code').textContent);
+  const code = e.target.closest('tr').querySelector('code');
+  try { await navigator.clipboard.writeText(code.textContent); } catch { getSelection().selectAllChildren(code); return; } // ready for Ctrl+C
   e.target.textContent = T('copied');
   setTimeout(() => { e.target.textContent = T('copy'); }, 1500);
 });
@@ -154,12 +175,15 @@ function markSights() {
   for (const b of document.querySelectorAll('[data-sight]')) b.setAttribute('aria-pressed', S.chosen.includes(b.dataset.sight));
   $('chosen').textContent = T('selected', { n: S.chosen.length });
 }
-$('allSights').onclick = () => choose([...new Set([...S.chosen, ...sortedSights().map((s) => s.name)])]);
+$('allSights').onclick = () => choose([...new Set([...S.chosen, ...foundSights().map((s) => s.name)])]);
 $('noSights').onclick = () => choose([]);
 const sortedSights = () => [...S.sights.values()].sort((a, b) => a.name.localeCompare(b.name));
 
+const query = () => $('find').value.trim().toLowerCase();
+const foundSights = () => sortedSights().filter((s) => s.name.toLowerCase().includes(query()));
+
 function renderSights() {
-  const q = $('find').value.trim().toLowerCase();
+  const q = query();
   seen.disconnect();
   const pick = (name, text, ...kids) => {
     const b = el('button', { type: 'button', title: text, onclick: () => toggleSight(name) }, ...kids);
@@ -167,8 +191,7 @@ function renderSights() {
     return b;
   };
   const cards = [];
-  for (const s of sortedSights()) {
-    if (!s.name.toLowerCase().includes(q)) continue;
+  for (const s of foundSights()) {
     const c = el('canvas', { width: 320, height: 180 });
     c.dataset.name = s.name;
     seen.observe(c);
@@ -184,17 +207,14 @@ $('find').oninput = renderSights;
 
 // ---- WT Live ----
 
-/** Adds the sights of a post and returns their names. A different sight with a taken name gets the post number. */
+/** Adds the sights of a post and returns their names. */
 async function addPost(id, file) {
   if (S.posts.has(id)) return S.posts.get(id);
   const names = [];
   for (const { name, bytes } of await postFiles(id, file)) {
     if (bytes[0] < 9 || C.kindOf(new TextDecoder().decode(bytes)) !== 'sight') continue;
-    const same = (n) => { const b = S.sights.get(n)?.bytes; return b?.length === bytes.length && b.every((x, i) => x === bytes[i]); };
-    let free = name;
-    for (let i = 1; (S.sights.has(free) || LABELS.has(free)) && !same(free); i++) free = `${name}_${id}${i > 1 ? `_${i}` : ''}`;
-    if (!S.sights.has(free)) S.sights.set(free, { name: free, bytes });
-    if (!names.includes(free)) names.push(free);
+    const listed = addSight(S.sights, name, bytes, { post: String(id), reserved: C.BUILTIN_NAMES });
+    if (!names.includes(listed)) names.push(listed);
   }
   if (!names.length) throw new Error('errPost');
   S.posts.set(id, names);
@@ -316,13 +336,20 @@ function drawViews() {
     }
   });
 }
+function dropView(f) { views.unobserve(f); visible.delete(f); f.remove(); }
+/** Redraws a row of buttons and keeps the keyboard focus on the same one. */
+function keepFocus(box, draw) {
+  const at = [...box.querySelectorAll('button')].indexOf(document.activeElement);
+  draw();
+  if (at >= 0) box.querySelectorAll('button')[at]?.focus({ preventScroll: true });
+}
 $('size').oninput = () => renderPreview();
 function renderPreview() {
   for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === S.mode);
   // One picture for each selected sight, or an empty scene.
   const names = S.chosen.length ? S.chosen : [null], several = names.length > 1;
   const have = new Map([...$('views').children].map((f) => [f.name, f]));
-  for (const [name, f] of have) if (!names.includes(name)) { views.unobserve(f); visible.delete(f); f.remove(); }
+  for (const [name, f] of have) if (!names.includes(name)) dropView(f);
   for (const name of names) {
     if (have.has(name)) continue;
     const f = el('figure', { name }, el('canvas'), el('figcaption'));
@@ -330,13 +357,13 @@ function renderPreview() {
     views.observe(f);
   }
   const active = activeSight();
-  for (const f of $('views').children) {
+  keepFocus($('views'), () => { for (const f of $('views').children) {
     if (f.name === null) continue;
     const on = f.name === active;
     const b = el('button', { type: 'button', textContent: T('setInGame'), onclick: () => { S.active = on ? null : f.name; renderPreview(); renderReview(); } });
     b.setAttribute('aria-pressed', on);
     f.lastChild.replaceChildren(el('span', { textContent: label(f.name), title: label(f.name) }), b);
-  }
+  } });
   $('size').hidden = !several;
   const columns = several ? 5 - $('size').value : 1;
   $('views').style.setProperty('--n', columns);
@@ -388,7 +415,7 @@ function readBase() {
     for (const [name, m] of a.setups) {
       tally(count, m);
       if (!name.startsWith('country_')) continue;
-      const sight = C.sightOf(m);
+      const file = C.sightOf(m), sight = a.sights.get(file) ?? file;
       used.set(sight, (used.get(sight) || 0) + 1);
       const id = [...m].filter(([key]) => key.includes('/')).join();
       kinds.set(id, { map: m, n: (kinds.get(id)?.n || 0) + 1 });
@@ -412,21 +439,31 @@ function showState(key) {
   if (!box) return;
   const on = S.edits.has(key);
   box.classList.toggle('edited', on);
-  if (on) note.replaceChildren(el('button', { type: 'button', textContent: T('undo'), onclick: () => { S.edits.delete(key); renderPane(); after(); } }));
+  if (on) note.replaceChildren(el('button', { type: 'button', textContent: T('undo'), onclick: () => { S.edits.delete(key); renderPane(); after(); states.get(key)?.box.querySelector('input, select')?.focus({ preventScroll: true }); } }));
   else note.replaceChildren(box.querySelector('select') ? '' : T('noChange')); // a list shows it itself
 }
 function edited(key) { showState(key); after(); }
 function after() { renderTabs(); renderPreview(); renderReview(); }
 
 function renderTabs() {
-  $('tabs').replaceChildren(...SECTIONS.map((sec, i) => {
+  keepFocus($('tabs'), () => $('tabs').replaceChildren(...SECTIONS.map((sec, i) => {
     const n = keysOf(sec).filter((k) => S.edits.has(k)).length;
     const b = el('button', { type: 'button', onclick: () => { S.tab = i; renderTabs(); renderPane(); renderPreview(); } }, T(sec.title), ...(n ? [el('i', { textContent: n })] : []));
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', S.tab === i);
+    b.setAttribute('aria-controls', 'pane');
+    b.tabIndex = S.tab === i ? 0 : -1;
     return b;
-  }));
+  })));
 }
+$('tabs').addEventListener('keydown', (e) => {
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  const b = $('tabs').children[(S.tab + step + SECTIONS.length) % SECTIONS.length];
+  b.focus();
+  b.click();
+});
 function renderPane() {
   const sec = SECTIONS[S.tab], out = [el('h3', { textContent: T(sec.title) }), el('p', { className: 'dim', textContent: T(sec.about) })];
   states.clear();
@@ -492,7 +529,7 @@ function flip(list) {
 }
 
 // Dragging covers the rectangle between the first and the current cell.
-let drag = null;
+let drag = null, dragEnd = -Infinity;
 const place = (slot) => { const [, n, r] = /^country_(\w+)_(\d)$/.exec(slot); return [C.NATIONS.findIndex(([x]) => x === n), +r]; };
 function dragTo(slot) {
   const [r1, c1] = place(drag.from), [r2, c2] = place(slot);
@@ -511,7 +548,7 @@ addEventListener('pointermove', (e) => {
   const slot = document.elementFromPoint(e.clientX, e.clientY)?.dataset?.slot;
   if (slot) dragTo(slot);
 });
-for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (drag) { drag = null; renderReview(); } });
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { if (drag) { drag = null; dragEnd = performance.now(); renderReview(); } });
 
 function renderGrid() {
   cells.clear();
@@ -523,7 +560,7 @@ function renderGrid() {
       if (!C.hasSlot(id, r)) return td;
       const slot = `country_${id}_${r}`;
       // The pointer events above handle the mouse. A click without one is the keyboard.
-      const b = el('button', { type: 'button', textContent: roman(r), className: 'cellb', ariaLabel: slotText(slot), onclick: (e) => { if (e.detail === 0) flip([slot]); } });
+      const b = el('button', { type: 'button', textContent: roman(r), className: 'cellb', ariaLabel: slotText(slot), onclick: (e) => { if (e.detail === 0 || performance.now() - dragEnd > 700) flip([slot]); } });
       b.dataset.slot = slot;
       cells.set(slot, b);
       td.append(b);
@@ -545,8 +582,12 @@ for (const [id, on] of [['allAcc', true], ['noAcc', false]]) $(id).onclick = () 
 
 // ---- result ----
 
-const change = () => ({ slots: S.slots, sight: activeSight(), fields: S.edits });
-const newSights = (a) => S.chosen.filter((n) => S.sights.has(n) && !a.sights.has(n));
+const change = () => ({ slots: new Set(S.slots), sight: activeSight(), fields: new Map(S.edits), sights: S.chosen.filter((n) => S.sights.has(n)) });
+/** The change for one account, with the file names it has or gets for the sights. */
+function changeFor(a, ch) {
+  const add = ch.sights.map((n) => ({ name: n, ...fileFor(a.sights, n) }));
+  return { ch: { ...ch, sight: add.find((x) => x.name === ch.sight)?.file ?? ch.sight }, add: add.filter((x) => x.copy) };
+}
 
 /** For example "USA I–III, V; Japan I–VIII". */
 function ranksText() {
@@ -577,7 +618,7 @@ function settingsText(sec) {
 }
 
 // A sight in the summary. Pointing at it shows a picture, and each click shows the next view.
-let tipFor = null, tipMode = 'day', wasOpen = false;
+let tipFor = null, tipMode = 'day', wasOpen = false, pressed = -Infinity;
 function showTip(b) {
   const s = S.sights.get(b.dataset.chip), tip = $('tip');
   tipFor = b;
@@ -591,6 +632,7 @@ function showTip(b) {
 function hideTip() { tipFor = null; $('tip').hidden = true; }
 addEventListener('scroll', hideTip, { passive: true });
 addEventListener('pointerdown', (e) => {
+  pressed = performance.now();
   wasOpen = !!tipFor && tipFor === e.target.closest?.('[data-chip]');
   if (!wasOpen) hideTip();
 }, true);
@@ -604,7 +646,7 @@ function chip(name, star) {
   b.onblur = hideTip;
   b.onclick = (e) => {
     // The first tap on a touch screen only opens the picture.
-    if (wasOpen || e.detail === 0) tipMode = MODES[(MODES.indexOf(tipMode) + 1) % MODES.length];
+    if (wasOpen || e.detail === 0 || performance.now() - pressed > 700) tipMode = MODES[(MODES.indexOf(tipMode) + 1) % MODES.length];
     showTip(b);
   };
   return b;
@@ -618,7 +660,7 @@ async function review() {
   let tanks = 0, copies = 0, unknown = 0, hit = 0;
   for (const a of missing ? [] : acc) {
     a.bin ??= C.toBin(await a.read());
-    const { stats: s, touched } = C.applyChange(a.bin, ch), add = newSights(a).length;
+    const mineOnly = changeFor(a, ch), { stats: s, touched } = C.applyChange(a.bin, mineOnly.ch), add = mineOnly.add.length;
     tanks += s.tanks; unknown += s.unknown; copies += add;
     hit += touched || add > 0;
   }
@@ -642,21 +684,22 @@ async function review() {
 const stamp = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
 
 /** Files are read again here, so a change made by the game since loading is not lost. */
-async function build(a, when) {
-  const old = await a.read(), { text, touched } = C.applyChange(C.toBin(old), change());
+async function build(a, when, change) {
+  const { ch, add } = changeFor(a, change), old = await a.read(), { text, touched } = C.applyChange(C.toBin(old), ch);
   return {
     settings: touched ? [[`global.blk.bak-${when}`, old], ['global.blk', C.fromBin(text)]] : [],
-    sights: newSights(a).map((n) => [n + '.blk', S.sights.get(n).bytes]),
+    sights: add.map((x) => [x.file + '.blk', S.sights.get(x.name).bytes]),
   };
 }
 
 $('zip').onclick = () => run(async () => {
-  const when = stamp(), files = [];
+  const when = stamp(), files = [], ch = change();
   for (const a of picked()) {
-    const base = a.uid === 'production' ? 'production/' : `${a.uid}/production/`, { settings, sights } = await build(a, when);
+    const base = `${a.uid}/production/`, { settings, sights } = await build(a, when, ch);
     for (const [n, bytes] of settings) files.push({ path: base + n, bytes });
     for (const [n, bytes] of sights) files.push({ path: `${base}UserSights/all_tanks/${n}`, bytes });
   }
+  if (!files.length) { renderReview(); return; }
   const url = URL.createObjectURL(makeZip(files));
   el('a', { href: url, download: `SightSyncer-${when}.zip` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);

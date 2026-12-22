@@ -76,7 +76,7 @@
  "same": "È già tutto impostato così.",
  "howTitle": "Mettilo nel gioco",
  "download": "Scarica ZIP",
- "extract": "Decomprimilo e apri la cartella SightSyncer-….",
+ "extract": "Decomprimilo. Le cartelle numerate all'interno sono i tuoi account.",
  "zipDone": "ZIP scaricato. Ora segui i passaggi sotto il pulsante.",
  "loaded": "Account caricati: {a}. Nuovi mirini: {s}.",
  "skipped": "File saltati: {n}.",
@@ -139,7 +139,7 @@
  "noLinks": "Nessun link a post trovato.",
  "errLive": "WT Live non risponde. Riprova più tardi.",
  "errPost": "Nessun mirino leggibile nel post {id}.",
- "move": "Sposta tutto il contenuto nella tua cartella {saves}.",
+ "move": "Sposta tutte le cartelle numerate nella tua cartella {saves}.",
  "overwrite": "Se richiesto, scegli Unisci e Sovrascrivi, con \"Applica a tutti\" spuntato.",
  "inZip": "Cosa contiene lo ZIP",
  "isBlk": "Il file delle impostazioni del gioco per un account. Contiene anche il mirino e i colori di ogni rango. Quello nuovo ha le tue modifiche, tutto il resto rimane uguale.",
@@ -149,5 +149,6 @@
  "setInGame": "Imposta nel gioco",
  "ownToo": "{n}. Ricevono lo stesso mirino, gli stessi colori e le stesse impostazioni del loro rango.",
  "closeGame": "Chiudi War Thunder.",
- "finish": "Elimina lo ZIP e la cartella vuota, poi avvia War Thunder."
+ "finish": "Elimina lo ZIP e ciò che ne resta, poi avvia War Thunder.",
+ "errFormat": "Questo file delle impostazioni contiene righe che SightSyncer non conosce. Non viene modificato, così non si perde nulla."
 }

@@ -16,7 +16,7 @@ test('translations use only known keys and the same values', () => {
   for (const c in LANGS) for (const [k, v] of Object.entries(read(c))) assert.ok(k in en && v && slots(v) === slots(en[k]), `${c}: ${k}`);
 });
 test('every text the page uses exists', () => {
-  const src = ['index.html', 'js/app.js', 'js/core.js', 'js/live.js'].map((f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')).join('\n');
+  const src = ['index.html', 'js/app.js', 'js/core.js', 'js/live.js', 'js/library.js'].map((f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')).join('\n');
   const used = [...src.matchAll(/data-(?:t|label)="(\w+)"|\bT\('(\w+)'|Error\('(err\w+)'|'((?:need|err)[A-Z]\w+)'/g)].map((m) => m[1] || m[2] || m[3] || m[4]);
   const fields = SECTIONS.flatMap((s) => [s.title, s.about, ...s.colors.map(([n]) => n), ...s.rows.map(([, n]) => n)]);
   for (const k of [...used, ...fields, ...MODES, ...NATIONS.map(([n]) => n)]) assert.ok(k in en, k);

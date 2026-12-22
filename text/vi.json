@@ -76,7 +76,7 @@
  "same": "Mọi thứ đã được đặt như vậy.",
  "howTitle": "Đưa vào trò chơi",
  "download": "Tải ZIP",
- "extract": "Giải nén và mở thư mục SightSyncer-….",
+ "extract": "Giải nén. Các thư mục đánh số bên trong là tài khoản của bạn.",
  "zipDone": "Đã tải ZIP. Bây giờ hãy làm theo các bước bên dưới nút.",
  "loaded": "Tài khoản đã nạp: {a}. Thước ngắm mới: {s}.",
  "skipped": "Tệp bị bỏ qua: {n}.",
@@ -141,7 +141,7 @@
  "noLinks": "Không tìm thấy liên kết bài đăng nào.",
  "errLive": "WT Live không phản hồi. Hãy thử lại sau.",
  "errPost": "Không đọc được thước ngắm nào từ bài đăng {id}.",
- "move": "Chuyển mọi thứ bên trong vào thư mục {saves}.",
+ "move": "Chuyển tất cả các thư mục đánh số vào thư mục {saves}.",
  "overwrite": "Nếu được hỏi, hãy chọn gộp và ghi đè, đánh dấu \"Áp dụng cho tất cả\".",
  "inZip": "Trong ZIP có gì",
  "isBlk": "Tệp cài đặt trò chơi của một tài khoản. Tệp này cũng lưu thước ngắm và màu của từng bậc. Tệp mới có các chỉnh sửa của bạn, mọi thứ khác giữ nguyên.",
@@ -151,5 +151,6 @@
  "setInGame": "Đặt trong trò chơi",
  "ownToo": "{n}. Chúng nhận cùng thước ngắm, màu và cài đặt như bậc của chúng.",
  "closeGame": "Đóng War Thunder.",
- "finish": "Xóa ZIP và thư mục trống, rồi mở War Thunder."
+ "finish": "Xóa ZIP và những gì còn lại của nó, rồi mở War Thunder.",
+ "errFormat": "Tệp cài đặt này có những dòng mà SightSyncer không biết. Tệp được giữ nguyên để không mất gì."
 }

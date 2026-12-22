@@ -65,6 +65,7 @@ export function readZip(buf) {
         const start = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
         const raw = buf.slice(start, start + size);
         if (locked || (method !== 0 && method !== 8) || raw.length !== size) throw new Error('unreadable ZIP');
+        if (!method && size > max) throw new Error('too large');
         return method ? inflate(raw, max) : raw;
       },
     });

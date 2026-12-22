@@ -76,7 +76,7 @@
  "same": "Todo está ya configurado así.",
  "howTitle": "Ponerlo en el juego",
  "download": "Descargar ZIP",
- "extract": "Descomprímelo y abre la carpeta SightSyncer-….",
+ "extract": "Descomprímelo. Las carpetas numeradas son tus cuentas.",
  "zipDone": "ZIP descargado. Ahora sigue los pasos debajo del botón.",
  "loaded": "Cuentas cargadas: {a}. Miras nuevas: {s}.",
  "skipped": "Archivos omitidos: {n}.",
@@ -137,7 +137,7 @@
  "noLinks": "No se encontraron enlaces a publicaciones.",
  "errLive": "WT Live no responde. Inténtalo más tarde.",
  "errPost": "No se pudo leer ninguna mira de la publicación {id}.",
- "move": "Mueve todo su contenido a tu carpeta {saves}.",
+ "move": "Mueve todas las carpetas numeradas a tu carpeta {saves}.",
  "overwrite": "Si se te pregunta, elige Combinar y Sobrescribir, con «Aplicar a todo» marcado.",
  "inZip": "Qué hay en el ZIP",
  "isBlk": "El archivo de ajustes del juego para una cuenta. También guarda la mira y los colores de cada rango. El nuevo tiene tus cambios y todo lo demás sigue igual.",
@@ -147,5 +147,6 @@
  "setInGame": "Activar en el juego",
  "ownToo": "{n}. Reciben la misma mira, los mismos colores y ajustes que su rango.",
  "closeGame": "Cierra War Thunder.",
- "finish": "Borra el ZIP y la carpeta vacía e inicia War Thunder."
+ "finish": "Borra el ZIP y lo que quede de él e inicia War Thunder.",
+ "errFormat": "Este archivo de ajustes tiene líneas que SightSyncer no conoce. No se modifica, para que no se pierda nada."
 }
