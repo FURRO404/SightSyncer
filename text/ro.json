@@ -113,5 +113,21 @@
  "multi": "Setările se aplică tuturor vizoarelor selectate. Niciun rang nu își schimbă vizorul. Alege unul mai târziu în joc, iar setările rămân.",
  "ownKept": "{n}. Se schimbă doar setările, vizorul lor rămâne.",
  "size": "Mărime",
- "single": "Rangurile alese trec la acest vizor."
+ "single": "Rangurile alese trec la acest vizor.",
+ "live": "Adaugă vizoare de pe WT Live",
+ "liveHelp": "Apasă pe postările dorite sau lipește unul ori mai multe linkuri. Vizoarele se încarcă direct de pe live.warthunder.com.",
+ "liveLinks": "Linkuri către postări",
+ "add": "Adaugă",
+ "sort": "Sortare",
+ "newest": "Cele mai noi",
+ "mostLiked": "Cele mai apreciate",
+ "mostDownloaded": "Cele mai descărcate",
+ "hashtag": "Caută hashtaguri",
+ "more": "Arată mai multe",
+ "loading": "Se încarcă…",
+ "liveAdded": "Vizoare adăugate și selectate: {n}.",
+ "noPosts": "Nu s-au găsit postări.",
+ "noLinks": "Nu s-au găsit linkuri către postări.",
+ "errLive": "WT Live nu răspunde. Încearcă mai târziu.",
+ "errPost": "Nu s-a putut citi niciun vizor din postarea {id}."
 }

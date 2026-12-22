@@ -6,6 +6,8 @@ Apply custom War Thunder tank sights and their settings to any mix of nations, r
 
 The game saves a sight for one nation and one rank at a time. SightSyncer edits all of them in one step. It runs in your browser and uploads nothing.
 
+It can also add sights from [WT Live](https://live.warthunder.com/feed/sights/). Click posts in the list or paste their links. The page contacts WT Live only when you open that list.
+
 ## Use
 
 1. Close War Thunder. The game overwrites its settings files while it runs.

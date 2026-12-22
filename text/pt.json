@@ -130,5 +130,21 @@
  "multi": "As configurações valem para todas as miras selecionadas. Nenhum nível muda de mira. Escolha uma delas depois no jogo, e as configurações continuam.",
  "ownKept": "{n}. Só as configurações mudam, a mira deles continua.",
  "size": "Tamanho",
- "single": "Os níveis escolhidos passam a usar esta mira."
+ "single": "Os níveis escolhidos passam a usar esta mira.",
+ "live": "Adicionar miras do WT Live",
+ "liveHelp": "Clique nas publicações que quiser ou cole um ou mais links. As miras são carregadas diretamente de live.warthunder.com.",
+ "liveLinks": "Links das publicações",
+ "add": "Adicionar",
+ "sort": "Ordenar",
+ "newest": "Mais recentes",
+ "mostLiked": "Mais curtidas",
+ "mostDownloaded": "Mais baixadas",
+ "hashtag": "Buscar hashtags",
+ "more": "Mostrar mais",
+ "loading": "Carregando…",
+ "liveAdded": "Miras adicionadas e selecionadas: {n}.",
+ "noPosts": "Nenhuma publicação encontrada.",
+ "noLinks": "Nenhum link de publicação encontrado.",
+ "errLive": "O WT Live não respondeu. Tente de novo mais tarde.",
+ "errPost": "Não foi possível ler nenhuma mira da publicação {id}."
 }

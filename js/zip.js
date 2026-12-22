@@ -1,4 +1,4 @@
-// A small ZIP writer. It stores files without compression.
+// A small ZIP writer and reader. The writer stores files without compression.
 
 const TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
   for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
@@ -42,4 +42,49 @@ export function makeZip(files, when = new Date()) {
   end.setUint32(12, size, true);
   end.setUint32(16, offset, true);
   return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
+}
+
+/** Uint8Array -> [{ path, bytes(max) }]. Throws on anything that is not a plain ZIP. */
+export function readZip(buf) {
+  const v = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+  let e = buf.length - 22;
+  while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('not a ZIP');
+  const out = [];
+  let p = v.getUint32(e + 16, true);
+  for (let i = v.getUint16(e + 10, true); i > 0; i--) {
+    if (v.getUint32(p, true) !== 0x02014b50) throw new Error('damaged ZIP');
+    const locked = v.getUint16(p + 8, true) & 1, method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true);
+    const n = v.getUint16(p + 28, true), at = v.getUint32(p + 42, true);
+    const path = zipName(buf.subarray(p + 46, p + 46 + n)).replaceAll('\\', '/');
+    p += 46 + n + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+    if (path.endsWith('/')) continue;
+    out.push({
+      path,
+      async bytes(max = Infinity) {
+        const start = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
+        const raw = buf.slice(start, start + size);
+        if (locked || (method !== 0 && method !== 8) || raw.length !== size) throw new Error('unreadable ZIP');
+        return method ? inflate(raw, max) : raw;
+      },
+    });
+  }
+  return out;
+}
+/** Old Windows tools write Cyrillic names in code page 866. */
+function zipName(bytes) {
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { return new TextDecoder('ibm866').decode(bytes); }
+}
+/** Stops at max bytes, whatever size the ZIP claims. */
+async function inflate(raw, max) {
+  const parts = [], reader = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > max) { reader.cancel().catch(() => {}); throw new Error('too large'); }
+    parts.push(value);
+  }
+  return new Uint8Array(await new Blob(parts).arrayBuffer());
 }

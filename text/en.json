@@ -142,5 +142,21 @@
  "multi": "The settings apply to all selected sights. No rank changes its sight. Pick any of them in game later, and the settings stay.",
  "ownKept": "{n}. Only their settings change, they keep their sight.",
  "size": "Size",
- "single": "The chosen ranks switch to this sight."
+ "single": "The chosen ranks switch to this sight.",
+ "live": "Add sights from WT Live",
+ "liveHelp": "Click the posts you want, or paste one or more links. Sights load straight from live.warthunder.com.",
+ "liveLinks": "Post links",
+ "add": "Add",
+ "sort": "Sort",
+ "newest": "Newest",
+ "mostLiked": "Most liked",
+ "mostDownloaded": "Most downloaded",
+ "hashtag": "Search hashtags",
+ "more": "Show more",
+ "loading": "Loading…",
+ "liveAdded": "Sights added and selected: {n}.",
+ "noPosts": "No posts found.",
+ "noLinks": "No post links found.",
+ "errLive": "WT Live did not answer. Try again later.",
+ "errPost": "No sight could be read from post {id}."
 }

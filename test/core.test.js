@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../js/core.js';
 import { makeZip } from '../js/zip.js';
-import { readZip } from './unzip.js';
+import { readZip } from '../js/zip.js';
 import { buildSight } from '../js/preview.js';
 
 const setup = (name, sight, extra = '') => `        ${name}{\n          crosshair:t="${sight}"\n          crosshairColor:c=0, 0, 0, 255\n${extra}        }\n`;

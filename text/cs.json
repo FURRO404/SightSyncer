@@ -131,5 +131,21 @@
  "multi": "Nastavení platí pro všechny vybrané zaměřovače. Žádná úroveň nezmění zaměřovač. Vyber si některý později ve hře, nastavení zůstane.",
  "ownKept": "{n}. Změní se jen nastavení, jejich zaměřovač zůstane.",
  "size": "Velikost",
- "single": "Vybrané úrovně přejdou na tento zaměřovač."
+ "single": "Vybrané úrovně přejdou na tento zaměřovač.",
+ "live": "Přidat zaměřovače z WT Live",
+ "liveHelp": "Klikni na příspěvky, které chceš, nebo vlož jeden či více odkazů. Zaměřovače se načítají přímo z live.warthunder.com.",
+ "liveLinks": "Odkazy na příspěvky",
+ "add": "Přidat",
+ "sort": "Řadit",
+ "newest": "Nejnovější",
+ "mostLiked": "Nejoblíbenější",
+ "mostDownloaded": "Nejstahovanější",
+ "hashtag": "Hledat hashtagy",
+ "more": "Zobrazit další",
+ "loading": "Načítání…",
+ "liveAdded": "Přidané a vybrané zaměřovače: {n}.",
+ "noPosts": "Žádné příspěvky nenalezeny.",
+ "noLinks": "Žádné odkazy na příspěvky nenalezeny.",
+ "errLive": "WT Live neodpovídá. Zkus to později.",
+ "errPost": "Z příspěvku {id} se nepodařilo načíst zaměřovač."
 }

@@ -131,5 +131,21 @@
  "multi": "Ustawienia dotyczą wszystkich wybranych celowników. Żadna ranga nie zmienia celownika. Wybierz jeden z nich później w grze, a ustawienia zostaną.",
  "ownKept": "{n}. Zmieniają się tylko ustawienia, ich celownik zostaje.",
  "size": "Rozmiar",
- "single": "Wybrane rangi przejdą na ten celownik."
+ "single": "Wybrane rangi przejdą na ten celownik.",
+ "live": "Dodaj celowniki z WT Live",
+ "liveHelp": "Kliknij wybrane posty lub wklej jeden albo więcej linków. Celowniki są pobierane bezpośrednio z live.warthunder.com.",
+ "liveLinks": "Linki do postów",
+ "add": "Dodaj",
+ "sort": "Sortuj",
+ "newest": "Najnowsze",
+ "mostLiked": "Najbardziej lubiane",
+ "mostDownloaded": "Najczęściej pobierane",
+ "hashtag": "Szukaj hashtagów",
+ "more": "Pokaż więcej",
+ "loading": "Wczytywanie…",
+ "liveAdded": "Dodane i wybrane celowniki: {n}.",
+ "noPosts": "Nie znaleziono postów.",
+ "noLinks": "Nie znaleziono linków do postów.",
+ "errLive": "WT Live nie odpowiada. Spróbuj później.",
+ "errPost": "Nie udało się odczytać celownika z posta {id}."
 }

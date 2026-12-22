@@ -115,5 +115,21 @@
  "multi": "Podešavanja važe za sve izabrane nišane. Nijedan rang ne menja nišan. Izaberi neki od njih kasnije u igri, a podešavanja ostaju.",
  "ownKept": "{n}. Menjaju se samo podešavanja, njihov nišan ostaje.",
  "size": "Veličina",
- "single": "Izabrani rangovi prelaze na ovaj nišan."
+ "single": "Izabrani rangovi prelaze na ovaj nišan.",
+ "live": "Dodaj nišane sa WT Live",
+ "liveHelp": "Klikni na objave koje želiš ili nalepi jedan ili više linkova. Nišani se učitavaju direktno sa live.warthunder.com.",
+ "liveLinks": "Linkovi objava",
+ "add": "Dodaj",
+ "sort": "Sortiraj",
+ "newest": "Najnovije",
+ "mostLiked": "Najomiljenije",
+ "mostDownloaded": "Najviše preuzimane",
+ "hashtag": "Traži heštegove",
+ "more": "Prikaži još",
+ "loading": "Učitavanje…",
+ "liveAdded": "Dodati i izabrani nišani: {n}.",
+ "noPosts": "Nema pronađenih objava.",
+ "noLinks": "Nema pronađenih linkova objava.",
+ "errLive": "WT Live ne odgovara. Pokušaj kasnije.",
+ "errPost": "Nijedan nišan nije mogao da se pročita iz objave {id}."
 }

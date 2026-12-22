@@ -141,5 +141,21 @@
  "multi": "設定會套用到所有選取的瞄具。不會變更任何等級目前的瞄具。之後可在遊戲中任選其一，設定保持不變。",
  "ownKept": "{n}。僅變更設定，瞄具保持不變。",
  "size": "大小",
- "single": "所選等級將改用此瞄具。"
+ "single": "所選等級將改用此瞄具。",
+ "live": "從 WT Live 新增瞄具",
+ "liveHelp": "點擊想要的帖子，或貼上一個或多個連結。瞄具直接從 live.warthunder.com 載入。",
+ "liveLinks": "帖子連結",
+ "add": "新增",
+ "sort": "排序",
+ "newest": "最新",
+ "mostLiked": "最多讚好",
+ "mostDownloaded": "最多下載",
+ "hashtag": "搜尋主題標籤",
+ "more": "顯示更多",
+ "loading": "載入中…",
+ "liveAdded": "已新增並選取的瞄具：{n}。",
+ "noPosts": "找不到帖子。",
+ "noLinks": "找不到帖子連結。",
+ "errLive": "WT Live 沒有回應。請稍後再試。",
+ "errPost": "無法從帖子 {id} 讀取瞄具。"
 }

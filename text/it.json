@@ -128,5 +128,21 @@
  "multi": "Le impostazioni valgono per tutti i mirini selezionati. Nessun rango cambia mirino. Scegline uno più tardi in gioco, le impostazioni restano.",
  "ownKept": "{n}. Cambiano solo le impostazioni, il loro mirino resta.",
  "size": "Dimensione",
- "single": "I ranghi scelti passano a questo mirino."
+ "single": "I ranghi scelti passano a questo mirino.",
+ "live": "Aggiungi mirini da WT Live",
+ "liveHelp": "Clicca sui post che vuoi o incolla uno o più link. I mirini vengono caricati direttamente da live.warthunder.com.",
+ "liveLinks": "Link dei post",
+ "add": "Aggiungi",
+ "sort": "Ordina",
+ "newest": "Più recenti",
+ "mostLiked": "Più apprezzati",
+ "mostDownloaded": "Più scaricati",
+ "hashtag": "Cerca hashtag",
+ "more": "Mostra altro",
+ "loading": "Caricamento…",
+ "liveAdded": "Mirini aggiunti e selezionati: {n}.",
+ "noPosts": "Nessun post trovato.",
+ "noLinks": "Nessun link a post trovato.",
+ "errLive": "WT Live non risponde. Riprova più tardi.",
+ "errPost": "Nessun mirino leggibile nel post {id}."
 }

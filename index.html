@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Apply custom War Thunder tank sights and their colors to any mix of nations, ranks and accounts. Runs in your browser.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://live.warthunder.com https://cdn-live.warthunder.com; connect-src 'self' https://live.warthunder.com https://cdn-live.warthunder.com; base-uri 'none'; form-action 'none'">
 <title>SightSyncer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23e8b04a' stroke-width='3'%3E%3Ccircle cx='16' cy='16' r='10'/%3E%3Cpath d='M16 1v11M16 20v11M1 16h11M20 16h11'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -34,6 +34,14 @@
 <div id="work" hidden>
 <section class="panel"><div class="head"><h2 data-t="s1"></h2><span id="chosen" class="dim"></span><button type="button" id="allSights" data-t="all"></button><button type="button" id="noSights" data-t="none"></button><input type="search" id="find" data-label="search"></div>
   <p class="dim" data-t="selectHelp"></p>
+  <details id="live"><summary data-t="live"></summary>
+    <p class="dim" data-t="liveHelp"></p>
+    <form id="linkForm"><textarea id="links" rows="2" spellcheck="false" data-label="liveLinks" placeholder="https://live.warthunder.com/post/1199604/en/"></textarea><button id="addLinks" data-t="add"></button></form>
+    <div class="head"><select id="liveSort" data-label="sort"><option value="created" data-t="newest"></option><option value="rating" data-t="mostLiked"></option><option value="downloads" data-t="mostDownloaded"></option></select>
+      <input type="search" id="liveFind" data-label="hashtag"></div>
+    <p id="liveNote" class="small" role="status"></p>
+    <div id="posts"></div>
+    <button type="button" id="more" data-t="more" hidden></button></details>
   <div class="cols"><div><div id="sights"></div>
     <details id="builtin"><summary data-t="builtin"></summary><div id="builtins"></div></details></div>
   <div><div class="head"><h3 data-t="preview"></h3><input type="range" id="size" min="1" max="4" value="3" data-label="size" hidden><div id="modes" class="seg"></div></div>

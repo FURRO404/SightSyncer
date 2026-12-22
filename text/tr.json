@@ -131,5 +131,21 @@
  "multi": "Ayarlar seçilen tüm nişangahlara uygulanır. Hiçbir seviyenin nişangahı değişmez. Daha sonra oyunda birini seç, ayarlar kalır.",
  "ownKept": "{n}. Yalnızca ayarları değişir, nişangahları kalır.",
  "size": "Boyut",
- "single": "Seçilen seviyeler bu nişangaha geçer."
+ "single": "Seçilen seviyeler bu nişangaha geçer.",
+ "live": "WT Live'dan nişangah ekle",
+ "liveHelp": "İstediğin gönderilere tıkla veya bir ya da daha fazla bağlantı yapıştır. Nişangahlar doğrudan live.warthunder.com adresinden yüklenir.",
+ "liveLinks": "Gönderi bağlantıları",
+ "add": "Ekle",
+ "sort": "Sırala",
+ "newest": "En yeni",
+ "mostLiked": "En beğenilen",
+ "mostDownloaded": "En çok indirilen",
+ "hashtag": "Etiket ara",
+ "more": "Daha fazla göster",
+ "loading": "Yükleniyor…",
+ "liveAdded": "Eklenen ve seçilen nişangahlar: {n}.",
+ "noPosts": "Gönderi bulunamadı.",
+ "noLinks": "Gönderi bağlantısı bulunamadı.",
+ "errLive": "WT Live yanıt vermiyor. Daha sonra tekrar dene.",
+ "errPost": "{id} numaralı gönderiden nişangah okunamadı."
 }

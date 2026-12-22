@@ -128,5 +128,21 @@
  "multi": "Die Einstellungen gelten für alle ausgewählten Visiere. Kein Rang wechselt sein Visier. Wähle später im Spiel eines davon, die Einstellungen bleiben erhalten.",
  "ownKept": "{n}. Nur ihre Einstellungen ändern sich, ihr Visier bleibt.",
  "size": "Größe",
- "single": "Die gewählten Ränge wechseln zu diesem Visier."
+ "single": "Die gewählten Ränge wechseln zu diesem Visier.",
+ "live": "Visiere von WT Live hinzufügen",
+ "liveHelp": "Klicke auf die gewünschten Beiträge oder füge einen oder mehrere Links ein. Die Visiere werden direkt von live.warthunder.com geladen.",
+ "liveLinks": "Links zu Beiträgen",
+ "add": "Hinzufügen",
+ "sort": "Sortieren",
+ "newest": "Neueste",
+ "mostLiked": "Beliebteste",
+ "mostDownloaded": "Meist heruntergeladen",
+ "hashtag": "Hashtags suchen",
+ "more": "Mehr anzeigen",
+ "loading": "Wird geladen…",
+ "liveAdded": "Hinzugefügte und ausgewählte Visiere: {n}.",
+ "noPosts": "Keine Beiträge gefunden.",
+ "noLinks": "Keine Links zu Beiträgen gefunden.",
+ "errLive": "WT Live antwortet nicht. Versuche es später erneut.",
+ "errPost": "Aus Beitrag {id} konnte kein Visier gelesen werden."
 }

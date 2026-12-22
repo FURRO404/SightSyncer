@@ -130,5 +130,21 @@
  "multi": "Cài đặt áp dụng cho mọi thước ngắm đã chọn. Không bậc nào đổi thước ngắm. Hãy chọn một thước ngắm sau trong trò chơi, cài đặt vẫn giữ nguyên.",
  "ownKept": "{n}. Chỉ cài đặt thay đổi, thước ngắm của chúng giữ nguyên.",
  "size": "Kích thước",
- "single": "Các bậc đã chọn sẽ chuyển sang thước ngắm này."
+ "single": "Các bậc đã chọn sẽ chuyển sang thước ngắm này.",
+ "live": "Thêm thước ngắm từ WT Live",
+ "liveHelp": "Nhấp vào các bài đăng bạn muốn hoặc dán một hay nhiều liên kết. Thước ngắm được tải trực tiếp từ live.warthunder.com.",
+ "liveLinks": "Liên kết bài đăng",
+ "add": "Thêm",
+ "sort": "Sắp xếp",
+ "newest": "Mới nhất",
+ "mostLiked": "Được thích nhiều nhất",
+ "mostDownloaded": "Được tải nhiều nhất",
+ "hashtag": "Tìm hashtag",
+ "more": "Xem thêm",
+ "loading": "Đang tải…",
+ "liveAdded": "Số thước ngắm đã thêm và chọn: {n}.",
+ "noPosts": "Không tìm thấy bài đăng nào.",
+ "noLinks": "Không tìm thấy liên kết bài đăng nào.",
+ "errLive": "WT Live không phản hồi. Hãy thử lại sau.",
+ "errPost": "Không đọc được thước ngắm nào từ bài đăng {id}."
 }

@@ -5,6 +5,7 @@ import { BUILTIN } from './data.js';
 import { buildSight, drawSight } from './preview.js';
 import { fromDrop, fromPicker, fromInput } from './files.js';
 import { makeZip } from './zip.js';
+import { feed, postFiles, postIds } from './live.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -26,6 +27,7 @@ const S = {
   hud: new Map(),       // the most common setup, for the preview
   tab: 0,
   mode: 'day',
+  posts: new Map(),     // WT Live post number -> names of its sights
 };
 
 // ---- loading ----
@@ -138,6 +140,7 @@ function toggleSight(name) {
   choose(S.chosen.includes(name) ? S.chosen.filter((n) => n !== name) : [...S.chosen, name]);
 }
 function markSights() {
+  markPosts();
   for (const b of document.querySelectorAll('[data-sight]')) b.setAttribute('aria-pressed', S.chosen.includes(b.dataset.sight));
   $('chosen').textContent = T('selected', { n: S.chosen.length });
 }
@@ -168,6 +171,111 @@ function renderSights() {
   markSights();
 }
 $('find').oninput = renderSights;
+
+// ---- WT Live ----
+
+/** Adds the sights of a post and returns their names. A different sight with a taken name gets the post number. */
+async function addPost(id, file) {
+  if (S.posts.has(id)) return S.posts.get(id);
+  const names = [];
+  for (const { name, bytes } of await postFiles(id, file)) {
+    if (bytes[0] < 9 || C.kindOf(new TextDecoder().decode(bytes)) !== 'sight') continue;
+    const same = (n) => { const b = S.sights.get(n)?.bytes; return b?.length === bytes.length && b.every((x, i) => x === bytes[i]); };
+    let free = name;
+    for (let i = 1; (S.sights.has(free) || LABELS.has(free)) && !same(free); i++) free = `${name}_${id}${i > 1 ? `_${i}` : ''}`;
+    if (!S.sights.has(free)) S.sights.set(free, { name: free, bytes });
+    if (!names.includes(free)) names.push(free);
+  }
+  if (!names.length) throw new Error('errPost');
+  S.posts.set(id, names);
+  return names;
+}
+
+let liveSaid = () => {};
+function liveSay(...lines) {
+  liveSaid = () => { $('liveNote').textContent = lines.map(([key, v]) => T(key, v)).join(' '); };
+  liveSaid();
+}
+
+/** Loads posts, three at a time, and selects what they hold. Returns the posts that failed. */
+const busy = new Set();
+async function addPosts(list) {
+  const queue = list.filter(([id]) => !busy.has(id)), got = [], failed = [];
+  for (const [id] of queue) busy.add(id);
+  markPosts();
+  liveSay(['loading']);
+  await Promise.all([1, 2, 3].map(async () => {
+    for (let next; (next = queue.shift());) {
+      const [id, file] = next;
+      try { got.push(...await addPost(id, file)); } catch (e) { failed.push([id, e.message]); }
+      busy.delete(id);
+      markPosts();
+    }
+  }));
+  const down = failed.some(([, m]) => m !== 'errPost'), bad = failed.filter(([, m]) => m === 'errPost').map(([id]) => id);
+  liveSay(...(got.length ? [['liveAdded', { n: got.length }]] : []), ...(bad.length ? [['errPost', { id: bad.join(', ') }]] : []), ...(down ? [['errLive']] : []));
+  if (got.length) {
+    S.chosen = [...new Set([...S.chosen, ...got])];
+    renderSights();
+    choose(S.chosen);
+  }
+  return failed.map(([id]) => id);
+}
+
+const postOn = (id) => S.posts.get(id)?.some((n) => S.chosen.includes(n)) || false;
+function markPosts() {
+  for (const b of document.querySelectorAll('[data-post]')) {
+    b.setAttribute('aria-pressed', postOn(+b.dataset.post));
+    b.disabled = busy.has(+b.dataset.post);
+  }
+}
+function postCard(p) {
+  const title = p.file.name.replace(/\.zip$/i, '');
+  const b = el('button', { type: 'button', className: 'sight', title, onclick: () => {
+    if (postOn(p.id)) choose(S.chosen.filter((n) => !S.posts.get(p.id).includes(n)));
+    else addPosts([[p.id, p.file]]);
+  } }, p.image ? el('img', { src: p.image, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' }) : el('span', { className: 'blank' }), el('b', { textContent: title }));
+  b.dataset.post = p.id;
+  return el('div', {}, b, el('a', { href: `https://live.warthunder.com/post/${p.id}/en/`, target: '_blank', rel: 'noreferrer', className: 'small', textContent: p.author || p.id }), el('span', { className: 'dim small', textContent: ` ♥ ${p.likes} ↓ ${p.downloads}` }));
+}
+
+let page = 0, asked = 0;
+async function showFeed(next) {
+  const mine = ++asked;
+  page = next ? page + 1 : 0;
+  if (!next) $('posts').replaceChildren();
+  $('more').hidden = true;
+  liveSay(['loading']);
+  try {
+    const list = await feed({ sort: $('liveSort').value, search: $('liveFind').value, page });
+    if (mine !== asked) return;
+    // New posts move the pages along, so a post can come twice.
+    const have = new Set([...document.querySelectorAll('[data-post]')].map((b) => +b.dataset.post));
+    $('posts').append(...list.filter((p) => !have.has(p.id)).map(postCard));
+    $('more').hidden = !list.length;
+    markPosts();
+    liveSay(...($('posts').children.length ? [] : [['noPosts']]));
+  } catch (e) {
+    if (mine !== asked) return;
+    if (next) { page--; $('more').hidden = false; }
+    liveSay([e.message]);
+  }
+}
+$('live').ontoggle = () => { if ($('live').open && !$('posts').children.length) showFeed(); };
+$('liveSort').onchange = () => showFeed();
+$('liveFind').onchange = () => showFeed();
+$('more').onclick = () => showFeed(true);
+$('linkForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const ids = postIds($('links').value);
+  if (!ids.length) { liveSay(['noLinks']); return; }
+  $('addLinks').disabled = true;
+  const failed = await addPosts(ids.map((id) => [id]));
+  $('addLinks').disabled = false;
+  $('links').value = failed.map((id) => `https://live.warthunder.com/post/${id}/en/`).join('\n');
+};
+
+// ---- preview ----
 
 function renderModes() {
   $('modes').replaceChildren(...MODES.map((id) => {
@@ -533,6 +641,7 @@ $('lang').value = firstLang();
 async function language() {
   if (!await setLang($('lang').value)) return;
   said();
+  liveSaid();
   renderModes();
   for (const f of $('views').children) if (f.name !== null) f.lastChild.textContent = label(f.name);
   renderAll();

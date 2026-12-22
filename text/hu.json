@@ -115,5 +115,21 @@
  "multi": "A beállítások minden kiválasztott célzókára érvényesek. Egyik rang célzókája sem változik. Később a játékban bármelyiket kiválaszthatod, a beállítások megmaradnak.",
  "ownKept": "{n}. Csak a beállításaik változnak, a célzókájuk marad.",
  "size": "Méret",
- "single": "A kiválasztott rangok erre a célzókára váltanak."
+ "single": "A kiválasztott rangok erre a célzókára váltanak.",
+ "live": "Célzókák hozzáadása a WT Live-ról",
+ "liveHelp": "Kattints a kívánt bejegyzésekre, vagy illessz be egy vagy több linket. A célzókák közvetlenül a live.warthunder.com oldalról töltődnek be.",
+ "liveLinks": "Bejegyzések linkjei",
+ "add": "Hozzáadás",
+ "sort": "Rendezés",
+ "newest": "Legújabb",
+ "mostLiked": "Legkedveltebb",
+ "mostDownloaded": "Legtöbbször letöltött",
+ "hashtag": "Hashtagek keresése",
+ "more": "Továbbiak",
+ "loading": "Betöltés…",
+ "liveAdded": "Hozzáadott és kiválasztott célzókák: {n}.",
+ "noPosts": "Nincs találat.",
+ "noLinks": "Nem található bejegyzéslink.",
+ "errLive": "A WT Live nem válaszol. Próbáld újra később.",
+ "errPost": "Nem sikerült célzókát olvasni ebből a bejegyzésből: {id}."
 }

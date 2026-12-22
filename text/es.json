@@ -126,5 +126,21 @@
  "multi": "Los ajustes se aplican a todas las miras seleccionadas. Ningún rango cambia de mira. Elige una más tarde en el juego y los ajustes se mantienen.",
  "ownKept": "{n}. Solo cambian sus ajustes, conservan su mira.",
  "size": "Tamaño",
- "single": "Los rangos elegidos cambian a esta mira."
+ "single": "Los rangos elegidos cambian a esta mira.",
+ "live": "Añadir miras de WT Live",
+ "liveHelp": "Haz clic en las publicaciones que quieras o pega uno o más enlaces. Las miras se cargan directamente desde live.warthunder.com.",
+ "liveLinks": "Enlaces de publicaciones",
+ "add": "Añadir",
+ "sort": "Ordenar",
+ "newest": "Más recientes",
+ "mostLiked": "Más gustadas",
+ "mostDownloaded": "Más descargadas",
+ "hashtag": "Buscar hashtags",
+ "more": "Mostrar más",
+ "loading": "Cargando…",
+ "liveAdded": "Miras añadidas y seleccionadas: {n}.",
+ "noPosts": "No se encontraron publicaciones.",
+ "noLinks": "No se encontraron enlaces a publicaciones.",
+ "errLive": "WT Live no responde. Inténtalo más tarde.",
+ "errPost": "No se pudo leer ninguna mira de la publicación {id}."
 }
