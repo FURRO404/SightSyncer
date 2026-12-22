@@ -135,5 +135,6 @@
  "isBak": "Setările tale vechi, ca rezervă. Ca să anulezi o modificare, închide jocul, șterge {blk} și redenumește {bak} în {blk}. Până atunci, jocul ignoră acest fișier.",
  "isSights": "Fișierele vizoarelor. Sunt în ZIP doar pentru conturile care nu au încă vizoarele selectate.",
  "noChange": "Neschimbat",
- "askFolders": "O fereastră poate întreba despre dosare care există deja. Bifează „Aplică la toate” și alege îmbinarea. Nimic din dosare nu se șterge."
+ "askFolders": "O fereastră poate întreba despre dosare care există deja. Bifează „Aplică la toate” și alege îmbinarea. Nimic din dosare nu se șterge.",
+ "cleanUp": "Șterge ZIP-ul și dosarul SightSyncer-… rămas."
 }

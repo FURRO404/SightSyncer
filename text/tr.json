@@ -153,5 +153,6 @@
  "isBak": "Eski ayarlarının yedeği. Değişikliği geri almak için oyunu kapat, {blk} dosyasını sil ve yeniden adlandır: {bak} → {blk}. O zamana kadar oyun bu dosyayı yok sayar.",
  "isSights": "Nişangah dosyaları. Yalnızca seçilen nişangahlara henüz sahip olmayan hesaplar için ZIP içindedir.",
  "noChange": "Değişiklik yok",
- "askFolders": "Bir pencere zaten var olan klasörleri sorabilir. \"Tümüne uygula\" kutusunu işaretle ve birleştirmeyi seç. Klasörlerdeki hiçbir şey silinmez."
+ "askFolders": "Bir pencere zaten var olan klasörleri sorabilir. \"Tümüne uygula\" kutusunu işaretle ve birleştirmeyi seç. Klasörlerdeki hiçbir şey silinmez.",
+ "cleanUp": "ZIP dosyasını ve geriye kalan SightSyncer-… klasörünü sil."
 }

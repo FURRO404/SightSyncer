@@ -148,5 +148,6 @@
  "isBak": "Tus ajustes anteriores, como copia de seguridad. Para deshacer un cambio, cierra el juego, borra {blk} y cambia el nombre de {bak} a {blk}. Hasta entonces, el juego ignora este archivo.",
  "isSights": "Los archivos de las miras. Solo están en el ZIP para las cuentas que aún no tienen las miras seleccionadas.",
  "noChange": "Sin cambios",
- "askFolders": "Puede que una ventana pregunte por carpetas que ya existen. Marca «Aplicar a todo» y elige Combinar. No se borra nada en las carpetas."
+ "askFolders": "Puede que una ventana pregunte por carpetas que ya existen. Marca «Aplicar a todo» y elige Combinar. No se borra nada en las carpetas.",
+ "cleanUp": "Borra el ZIP y la carpeta SightSyncer-… que queda."
 }

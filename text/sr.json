@@ -137,5 +137,6 @@
  "isBak": "Tvoja stara podešavanja kao rezervna kopija. Da poništiš izmenu, zatvori igru, obriši {blk} i preimenuj {bak} u {blk}. Do tada igra zanemaruje ovu datoteku.",
  "isSights": "Datoteke nišana. U ZIP-u su samo za naloge koji još nemaju izabrane nišane.",
  "noChange": "Bez izmene",
- "askFolders": "Prozor može da pita za fascikle koje već postoje. Označi „Primeni na sve“ i izaberi spajanje. Ništa se u fasciklama ne briše."
+ "askFolders": "Prozor može da pita za fascikle koje već postoje. Označi „Primeni na sve“ i izaberi spajanje. Ništa se u fasciklama ne briše.",
+ "cleanUp": "Obriši ZIP i preostalu fasciklu SightSyncer-…."
 }

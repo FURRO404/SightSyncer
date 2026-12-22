@@ -153,5 +153,6 @@
  "isBak": "Twoje stare ustawienia jako kopia zapasowa. Aby cofnąć zmianę, zamknij grę, usuń {blk} i zmień nazwę {bak} na {blk}. Do tego czasu gra ignoruje ten plik.",
  "isSights": "Pliki celowników. Są w ZIP tylko dla kont, które nie mają jeszcze wybranych celowników.",
  "noChange": "Bez zmian",
- "askFolders": "Okno może zapytać o foldery, które już istnieją. Zaznacz „Zastosuj do wszystkich” i wybierz scalenie. Nic w folderach nie zostanie usunięte."
+ "askFolders": "Okno może zapytać o foldery, które już istnieją. Zaznacz „Zastosuj do wszystkich” i wybierz scalenie. Nic w folderach nie zostanie usunięte.",
+ "cleanUp": "Usuń ZIP i pozostały folder SightSyncer-…."
 }

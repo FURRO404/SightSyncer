@@ -153,5 +153,6 @@
  "isBak": "Tvoje staré nastavení jako záloha. Chceš-li změnu vrátit, zavři hru, smaž {blk} a přejmenuj {bak} na {blk}. Do té doby hra tento soubor ignoruje.",
  "isSights": "Soubory zaměřovačů. V ZIPu jsou jen pro účty, které vybrané zaměřovače ještě nemají.",
  "noChange": "Beze změny",
- "askFolders": "Okno se může zeptat na složky, které už existují. Zaškrtni „Použít na vše“ a zvol sloučení. Ve složkách se nic nesmaže."
+ "askFolders": "Okno se může zeptat na složky, které už existují. Zaškrtni „Použít na vše“ a zvol sloučení. Ve složkách se nic nesmaže.",
+ "cleanUp": "Smaž ZIP a zbylou složku SightSyncer-…."
 }

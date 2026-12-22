@@ -150,5 +150,6 @@
  "isBak": "Deine alten Einstellungen als Sicherung. Um eine Änderung rückgängig zu machen, schließ das Spiel, lösche {blk} und benenne {bak} in {blk} um. Bis dahin ignoriert das Spiel diese Datei.",
  "isSights": "Die Visierdateien. Sie sind nur für Konten im ZIP, die die ausgewählten Visiere noch nicht haben.",
  "noChange": "Unverändert",
- "askFolders": "Vielleicht fragt ein Fenster nach bereits vorhandenen Ordnern. Setze den Haken bei „Auf alle anwenden“ und wähle Zusammenführen. In den Ordnern wird nichts gelöscht."
+ "askFolders": "Vielleicht fragt ein Fenster nach bereits vorhandenen Ordnern. Setze den Haken bei „Auf alle anwenden“ und wähle Zusammenführen. In den Ordnern wird nichts gelöscht.",
+ "cleanUp": "Lösche das ZIP und den übrig gebliebenen Ordner SightSyncer-…."
 }

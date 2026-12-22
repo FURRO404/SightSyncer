@@ -164,5 +164,6 @@
  "isBak": "Your old settings, as a backup. To undo a change, close the game, delete {blk} and rename {bak} to {blk}. The game ignores this file until then.",
  "isSights": "The sight files. They are in the ZIP only for accounts that do not have the selected sights yet.",
  "noChange": "No change",
- "askFolders": "A window may ask about folders that already exist. Tick \"Apply to all\" and choose Merge (in KDE it is called Write Into). Nothing in the folders gets deleted."
+ "askFolders": "A window may ask about folders that already exist. Tick \"Apply to all\" and choose Merge (in KDE it is called Write Into). Nothing in the folders gets deleted.",
+ "cleanUp": "Delete the ZIP and the leftover SightSyncer-… folder."
 }

@@ -156,5 +156,6 @@
  "isBak": "Vos anciens réglages, en sauvegarde. Pour annuler, fermez le jeu, supprimez {blk} et renommez {bak} en {blk}. D'ici là, le jeu ignore ce fichier.",
  "isSights": "Les fichiers de viseurs. Ils ne sont dans le ZIP que pour les comptes qui n'ont pas encore les viseurs sélectionnés.",
  "noChange": "Inchangé",
- "askFolders": "Une fenêtre peut signaler des dossiers qui existent déjà. Cochez « Appliquer à tous » et choisissez Fusionner. Rien n'est supprimé dans les dossiers."
+ "askFolders": "Une fenêtre peut signaler des dossiers qui existent déjà. Cochez « Appliquer à tous » et choisissez Fusionner. Rien n'est supprimé dans les dossiers.",
+ "cleanUp": "Supprimez le ZIP et le dossier SightSyncer-… restant."
 }

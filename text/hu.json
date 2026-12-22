@@ -137,5 +137,6 @@
  "isBak": "A régi beállításaid biztonsági mentése. A visszavonáshoz zárd be a játékot, töröld ezt: {blk}, majd nevezd át: {bak} → {blk}. Addig a játék figyelmen kívül hagyja ezt a fájlt.",
  "isSights": "A célzókafájlok. Csak azokhoz a fiókokhoz vannak a ZIP-ben, amelyekben még nincsenek meg a kiválasztott célzókák.",
  "noChange": "Változatlan",
- "askFolders": "Egy ablak rákérdezhet a már létező mappákra. Jelöld be az „Alkalmazás mindre” lehetőséget, és válaszd az egyesítést. A mappákból semmi sem törlődik."
+ "askFolders": "Egy ablak rákérdezhet a már létező mappákra. Jelöld be az „Alkalmazás mindre” lehetőséget, és válaszd az egyesítést. A mappákból semmi sem törlődik.",
+ "cleanUp": "Töröld a ZIP-et és a megmaradt SightSyncer-… mappát."
 }

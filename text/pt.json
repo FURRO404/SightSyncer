@@ -152,5 +152,6 @@
  "isBak": "Suas configurações antigas, como backup. Para desfazer uma alteração, feche o jogo, exclua {blk} e renomeie {bak} para {blk}. Até lá, o jogo ignora este arquivo.",
  "isSights": "Os arquivos das miras. Só estão no ZIP para contas que ainda não têm as miras selecionadas.",
  "noChange": "Sem alteração",
- "askFolders": "Uma janela pode perguntar sobre pastas que já existem. Marque \"Aplicar a todos\" e escolha Mesclar. Nada nas pastas é excluído."
+ "askFolders": "Uma janela pode perguntar sobre pastas que já existem. Marque \"Aplicar a todos\" e escolha Mesclar. Nada nas pastas é excluído.",
+ "cleanUp": "Exclua o ZIP e a pasta SightSyncer-… que sobrou."
 }

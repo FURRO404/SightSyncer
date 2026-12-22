@@ -152,5 +152,6 @@
  "isBak": "Cài đặt cũ của bạn, dùng làm bản sao lưu. Để hoàn tác, hãy đóng trò chơi, xóa {blk} và đổi tên {bak} thành {blk}. Cho đến lúc đó, trò chơi bỏ qua tệp này.",
  "isSights": "Các tệp thước ngắm. Chúng chỉ có trong ZIP cho những tài khoản chưa có thước ngắm đã chọn.",
  "noChange": "Không đổi",
- "askFolders": "Có thể có cửa sổ hỏi về các thư mục đã tồn tại. Đánh dấu \"Áp dụng cho tất cả\" và chọn gộp. Không có gì trong các thư mục bị xóa."
+ "askFolders": "Có thể có cửa sổ hỏi về các thư mục đã tồn tại. Đánh dấu \"Áp dụng cho tất cả\" và chọn gộp. Không có gì trong các thư mục bị xóa.",
+ "cleanUp": "Xóa ZIP và thư mục SightSyncer-… còn lại."
 }
